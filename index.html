@@ -189,7 +189,8 @@ main.trabalho{min-width:0;padding-bottom:calc(64px + max(env(safe-area-inset-bot
 
 /* ===== Acesso rápido (início) ===== */
 .acesso-titulo{font-size:25px;margin:2px 0 14px}
-.acesso-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.acesso-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:1020px){.acesso-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .acesso-card{text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:118px;
   display:flex;flex-direction:column;gap:4px;color:var(--ink);transition:transform .14s,border-color .14s}
 .acesso-card:hover{transform:translateY(-2px);border-color:var(--navy2)}
@@ -487,6 +488,30 @@ details.proc .prog{float:right;background:var(--pastel-verde);color:var(--emeral
 .borbo-fab>span:last-child{display:none}
 #topoTitulo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
 html,body,.shell,.conteudo{background:#ffffff}
+/* Central de mensagens + Fórum completo */
+.central-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0 4px}
+.central-tools .grow{flex:2 1 260px}
+.tom-box{display:flex;gap:6px;flex-wrap:wrap}
+.tom-box button{min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:15px}
+.tom-box button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.situacao{background:var(--pastel-azul);border-radius:10px;padding:8px 12px;font-size:14.5px;margin:6px 0}
+.situacao b{color:var(--navy2)}
+.fav-titulo{margin:18px 0 10px}
+.forum-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.forum-nav button{min-height:46px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:15px}
+.forum-nav button:hover{border-color:var(--navy2)}
+.forum-nav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.criterios{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.criterio{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--paper)}
+.criterio.sim{background:var(--green-soft);border-color:var(--green)}
+.criterio.nao{background:var(--amber-soft);border-color:var(--amber)}
+.criterio h3{margin-top:0}
+.criterio ul{margin:0;padding-left:20px}
+.criterio li{margin:8px 0}
+.check-linha{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:9px 0;background:var(--surface2)}
+.check-linha.done{opacity:.65}.check-linha.done .step-txt{text-decoration:line-through}
+@media(max-width:640px){.criterios{grid-template-columns:1fr}.forum-nav button{flex:1 1 42%}}
+
 </style>
 </head>
 <body>
@@ -553,6 +578,7 @@ html,body,.shell,.conteudo{background:#ffffff}
   <div class="acesso-grid">
     <button type="button" class="acesso-card c-azul" data-acesso="atend"><span class="selo selo-atend" data-selo="atend"></span><span class="ac-txt"><b>Mensagens</b><span id="acessoMsgsTxt">28 modelos de resposta</span></span></button>
     <button type="button" class="acesso-card c-verde" data-acesso="contatos"><span class="selo selo-contatos" data-selo="contatos"></span><span class="ac-txt"><b>Contatos</b><span>Telefones e endereços</span></span></button>
+    <button type="button" class="acesso-card c-areia" data-acesso="forum"><span class="selo selo-forum" data-selo="forum"></span><span class="ac-txt"><b>Fórum</b><span>Demanda do fórum e DOL</span></span></button>
     <button type="button" class="acesso-card c-pessego" data-acesso="agenda"><span class="selo selo-agenda" data-selo="agenda"></span><span class="ac-txt"><b>Agenda</b><span>Compromissos e prazos</span></span></button>
   </div>
 </section>
@@ -931,6 +957,12 @@ Após a renovação, a indicação será providenciada.` + ASS_F},
 ];
 const POR_ID = Object.fromEntries(MSGS.map(m=>[m.id,m]));
 const NOME_ABA = {atend:'Atendimento', recl:'Reclamação', advs:'Advogados', cobr:'Cobrança', forum:'Fórum'};
+var SITUACOES={bv:'cliente chegou agora, primeira mensagem, oi',doc_san:'onde fica, endereço santana, quais documentos levar, senha',doc_pira:'pirapora, cic, sexta, documentos',aval:'avaliação vencida, renovar, um ano',aguardo:'esperando retorno, verificando',audio:'mandou áudio, não consigo ouvir',rec1:'quero reclamar, pedir cpf',recA:'advogado recusou, nomeação recusada, nova triagem',recB:'advogado não responde, sem contato, não atende',recC:'quero formalizar reclamação, presencial',adv_cad:'consulta cadastro advogado oab',adv_insc:'andamento inscrição cpf',adv_insc_pp:'como me inscrever oab passo a passo',adv_cert:'certificado digital',adv_token:'retirar token',adv_anu:'anuidade dúvida',cob1:'cobrar advogado retorno assistido primeira',cob2:'segunda cobrança sem resposta',cob3:'urgente audiência prazo próximo',cob4:'notificação formal última etapa prazo',f_nom:'confirmar nomeação juízo fórum',f_cur_ativa:'curador já nomeado ativo não permite nova',f_cur_canc:'curador cancelada nova indicação',f_cur_dados:'faltam dados verificar curador',f_cur_envio:'enviar ofício curador anexo',f_inv:'inventário alvará falecido herdeiros',f_aval:'avaliação vencida intimar assistido fórum',f_acuse:'acuse recebimento ofício'};
+var tomMsg='formal', msgBusca={atend:'',recl:'',advs:'',cobr:'',forum:''};
+function aplicarTom(txt){if(tomMsg!=='cordial')return txt;return txt.replace('Atenciosamente,','Com carinho e à disposição,').replace(/Fico à disposição\.$/,'Fico à disposição, com carinho.');}
+function textoMsg(m){return aplicarTom(m.build(V()));}
+var DOCS_CHECK=['RG original e CPF','Comprovante de residência atualizado','Comprovante de renda de todos da família','Comprovante de patrimônio, se houver','Alimentos: documento da criança e endereço da outra parte','Divórcio: certidão de casamento atualizada'];
+
 
 
 var TAGCLS={"tag":"","tag-verde":"green","tag-vermelho":"red","tag-amarelo":"amber","tag-roxo":"rosa"};
@@ -1121,7 +1153,8 @@ var CONTATOS=[
 ];
 
 /* ===== Estado da sessão ===== */
-var estado={foco:"",prioridades:[],agenda:[],enviadas:[],envios:[],favoritas:[],passos:{},triagemFeitos:[],cotacaoFeitos:[],notas:[]};
+var estado={foco:"",prioridades:[],agenda:[],enviadas:[],envios:[],favoritas:[],passos:{},checks:{},docsFeitos:[],triagemFeitos:[],cotacaoFeitos:[],notas:[]};
+var forumSecao='depoimento', forumResp='geral', forumObs='';
 var moduloAtual="inicio", buscaQ="", ferFiltro="todos", agFiltro="todas", agQ="", agEditId=null, salvarObs=true;
 var catFiltro={atend:"Todas",recl:"Todas",advs:"Todas",cobr:"Todas",forum:"Todas"};
 var abertos={}, editandoPrio=null, proximoId=1000, textoGerado="", msgCotacao="", confirmarLimparHist=false;
@@ -1256,13 +1289,14 @@ function renderPainel(){
 
 /* ===== Cartões de mensagem ===== */
 function cardMsg(m,comOrigem){
- var v=V(),txt=m.build(v),falta=faltam(m.needs);
+ var txt=textoMsg(m),falta=faltam(m.needs);
  var env=estado.enviadas.indexOf(m.id)>=0,fav=estado.favoritas.indexOf(m.id)>=0,aberto=!!abertos[m.id];
  return '<article class="msgcard'+(env?" enviada":"")+'">'
   +(comOrigem?'<div class="origem">Aba: '+NOME_ABA[m.tab]+"</div>":"")
   +'<div class="cardhead"><span class="tag '+(TAGCLS[m.tc]||"")+'">'+esc(m.cat)+'</span>'
   +'<button class="star'+(fav?" on":"")+'" type="button" data-fav="'+m.id+'" aria-label="'+(fav?"Remover dos favoritos":"Marcar como favorita")+'">★</button></div>'
   +"<h3>"+esc(m.titulo)+"</h3>"
+  +(SITUACOES[m.id]?'<div class="situacao"><b>Quando usar:</b> '+esc(SITUACOES[m.id].split(',').slice(0,2).join(','))+'</div>':"")
   +(m.pede?'<div class="pede"><b>Pedir:</b> '+esc(m.pede)+"</div>":"")
   +'<div class="msgtxt'+(aberto?" aberto":"")+'">'+esc(txt)+"</div>"
   +'<div class="actions" style="margin-top:10px"><button class="btn ghost small" type="button" data-mais="'+m.id+'">'+(aberto?"Recolher":"Ver mensagem completa")+"</button></div>"
@@ -1271,7 +1305,7 @@ function cardMsg(m,comOrigem){
   +'<button class="btn small '+(env?"ghost":"green")+'" type="button" data-enviada="'+m.id+'">'+(env?"Enviada ✓ (desmarcar)":"Marcar enviada")+"</button></div></article>";
 }
 function bindCards(){
- bindLista("[data-copia-msg]",function(id){copiar(POR_ID[id].build(V()),"Mensagem copiada. Cole onde for enviar.");});
+ bindLista("[data-copia-msg]",function(id){copiar(textoMsg(POR_ID[id]),"Mensagem copiada. Cole no WhatsApp ou e-mail.");});
  bindLista("[data-mais]",function(id){abertos[id]=!abertos[id];render();});
  bindLista("[data-fav]",function(id){var i=estado.favoritas.indexOf(id);if(i>=0)estado.favoritas.splice(i,1);else estado.favoritas.push(id);render();});
  bindLista("[data-enviada]",function(id){
@@ -1289,34 +1323,192 @@ var INFO_ABA={
  cobr:["Contato com Advogado Nomeado","Preencha os Dados do caso aqui em cima. Os campos entram nas mensagens automaticamente, da 1ª cobrança cordial até a notificação formal.",''],
  forum:["Fórum · Nomeações Especiais","Confira o que tem em mãos, marque cada passo no DOL e use as mensagens. Os Dados do caso ficam aqui em cima.",'']
 };
+
+function checklistMarcavel(chave,itens){
+ var marc=estado.checks[chave]||[],feitos=itens.filter(function(_,i){return marc[i];}).length;
+ var pct=itens.length?Math.round(feitos/itens.length*100):0;
+ return '<b>'+feitos+' de '+itens.length+' — '+pct+'%</b><div class="progress" style="margin:8px 0 12px"><div style="width:'+pct+'%"></div></div>'
+ +itens.map(function(t,i){return '<div class="check-linha'+(marc[i]?' done':'')+'"><div class="num" style="flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--pastel-azul);color:var(--navy2);font-weight:800;display:grid;place-items:center">'+(marc[i]?'✓':i+1)+'</div><div class="step-txt">'+t+'</div><button class="btn small '+(marc[i]?'ghost':'')+'" type="button" data-check2="'+chave+':'+i+'">'+(marc[i]?'Desmarcar':'Feito')+'</button></div>';}).join('')
+ +'<div class="actions"><button class="btn ghost" type="button" data-check2-reset="'+chave+'">Reiniciar checklist</button></div>';
+}
+function bindChecklists(){
+ bindLista("[data-check2]",function(v){var p=v.split(":");estado.checks[p[0]]=estado.checks[p[0]]||[];estado.checks[p[0]][Number(p[1])]=!estado.checks[p[0]][Number(p[1])];render();});
+ bindLista("[data-check2-reset]",function(k){estado.checks[k]=[];render();toast("Checklist reiniciado.");});
+}
+function docsChecklistHtml(){
+ return '<details class="proc"><summary>Checklist de documentos do atendimento<span class="prog">'+estado.docsFeitos.length+'/'+DOCS_CHECK.length+'</span></summary><div class="proc-body">'
+ +'<p class="sub">Confira com a pessoa antes de ela vir. Sem a documentação completa, o atendimento não é realizado.</p>'
+ +DOCS_CHECK.map(function(t,i){var done=estado.docsFeitos.indexOf(i)>=0;
+   return '<div class="check-linha'+(done?' done':'')+'"><div class="step-txt">'+esc(t)+'</div><button class="btn small '+(done?'ghost':'')+'" type="button" data-doc-check="'+i+'">'+(done?'Desmarcar':'Tem ✓')+'</button></div>';}).join('')
+ +'<div class="actions"><button class="btn ghost" type="button" id="docsReset">Reiniciar checklist</button>'
+ +'<button class="btn ghost" type="button" data-copia-msg="doc_san">Copiar lista de documentos</button></div></div></details>';
+}
+function centralToolsHtml(tab){
+ return '<div class="central-tools"><div class="grow"><label for="msgBuscaInput">Buscar pela situação (o que a pessoa fala)</label>'
+ +'<input type="search" id="msgBuscaInput" placeholder="Ex.: advogado não responde, documentos, áudio…" value="'+esc(msgBusca[tab]||'')+'"></div>'
+ +'<div><label>Tom da mensagem</label><div class="tom-box">'
+ +'<button type="button" data-tom="formal" class="'+(tomMsg==='formal'?'on':'')+'">Formal</button>'
+ +'<button type="button" data-tom="cordial" class="'+(tomMsg==='cordial'?'on':'')+'">Cordial</button></div></div></div>'
+ +'<p class="sub">Dados do caso (ao lado) entram sozinhos. Copiar é 1 clique, para WhatsApp ou e-mail. ★ favorita fica no topo. “Marcar enviada” grava no histórico.</p>';
+}
+function filtraMsgs(tab,doTab){
+ var q=(msgBusca[tab]||'').toLowerCase().trim();
+ return doTab.filter(function(m){return catFiltro[tab]==="Todas"||m.cat===catFiltro[tab];})
+  .filter(function(m){if(!q)return true;return (m.titulo+' '+m.cat+' '+(m.pede||'')+' '+(SITUACOES[m.id]||'')+' '+m.build(V())).toLowerCase().indexOf(q)>=0;})
+  .sort(function(a,b){return (estado.favoritas.indexOf(b.id)>=0?1:0)-(estado.favoritas.indexOf(a.id)>=0?1:0);});
+}
 function viewMensagens(tab){
+ if(tab==="forum")return viewForum();
  var info=INFO_ABA[tab],doTab=MSGS.filter(function(m){return m.tab===tab;});
  var cats=["Todas"];doTab.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat);});
- var lista=doTab.filter(function(m){return catFiltro[tab]==="Todas"||m.cat===catFiltro[tab];})
-  .sort(function(a,b){return (estado.favoritas.indexOf(b.id)>=0?1:0)-(estado.favoritas.indexOf(a.id)>=0?1:0);});
- var extra="";
- if(tab==="forum"){
-  extra="<h3>Passo a passo no DOL</h3>"+PROC.map(function(p){
-   var marc=estado.passos[p.key]||[],feitos=p.passos.filter(function(_,i){return marc[i];}).length;
-   return '<details class="proc"'+(p.aberto?" open":"")+'><summary>'+esc(p.titulo)+'<span class="prog">'+feitos+"/"+p.passos.length+'</span></summary><div class="proc-body">'
-    +'<div class="aviso"><b>Tenha em mãos:</b><ul style="margin:6px 0 0;padding-left:22px">'+p.tenha.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul></div>"
-    +'<p class="sub">'+esc(p.quando)+"</p>"
-    +p.passos.map(function(t,i){return '<div class="step'+(marc[i]?" done":"")+'"><div class="num">'+(marc[i]?"✓":i+1)+'</div><div class="step-txt">'+t+'</div><button class="btn small '+(marc[i]?"ghost":"")+'" type="button" data-passo="'+p.key+":"+i+'">'+(marc[i]?"Desmarcar":"Feito")+"</button></div>";}).join("")
-    +'<div class="actions"><button class="btn ghost" type="button" data-passo-reset="'+p.key+'">Reiniciar passos</button></div></div></details>';}).join("")
-   +"<h3>Mensagens para o Fórum</h3>";
- }
- var fim=tab==="forum"?'<h3>Telefones e e-mails do Fórum e da DPESP</h3>'+blocoContatos(CONTATOS.slice(1)):"";
- return '<div class="card"><h2>'+info[0]+'</h2><p class="sub">'+info[1]+"</p>"+info[2]+extra
+ var lista=filtraMsgs(tab,doTab);
+ var favs=lista.filter(function(m){return estado.favoritas.indexOf(m.id)>=0;});
+ var resto=lista.filter(function(m){return estado.favoritas.indexOf(m.id)<0;});
+ return '<div class="card"><h2>'+info[0]+'</h2><p class="sub">'+info[1]+"</p>"+info[2]
+  +centralToolsHtml(tab)
+  +((tab==="atend"||tab==="recl")?docsChecklistHtml():"")
   +'<div class="chips">'+cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(catFiltro[tab]===c?"on":"")+'">'+esc(c)+"</button>";}).join("")+"</div>"
-  +(lista.length?'<div class="grid">'+lista.map(function(m){return cardMsg(m,false);}).join("")+"</div>":'<div class="empty">Nenhuma mensagem nesta categoria.</div>')
-  +fim+"</div>";
+  +(favs.length?'<h3 class="fav-titulo">★ Favoritas — mais usadas</h3><div class="grid">'+favs.map(function(m){return cardMsg(m,false);}).join("")+'</div><h3 class="fav-titulo">Todas</h3>':"")
+  +((favs.length?resto:lista).length?'<div class="grid">'+(favs.length?resto:lista).map(function(m){return cardMsg(m,false);}).join("")+"</div>":'<div class="empty">Nenhuma mensagem com essa busca. Tente outra palavra da situação.</div>')
+  +"</div>";
+}
+/* ===== Fórum completo (demanda do fórum incorporada) ===== */
+var FORUM_SECOES=[['depoimento','Depoimento Especial'],['inventario','Inventário / Alvará'],['curador','Curador Especial'],['avaliacao','Avaliação Financeira'],['gerar','Gerar Resposta'],['mensagens','Mensagens'],['emails','E-mails UPJ'],['criterios','Critérios e Regras'],['historico','Histórico']];
+function forumStats(){
+ var hoje=estado.envios.filter(function(e){return e.data===hojeISO()&&String(e.cat).indexOf('Fórum')>=0;}).length;
+ var total=estado.envios.filter(function(e){return String(e.cat).indexOf('Fórum')>=0;}).length;
+ var conta={};estado.envios.forEach(function(e){if(String(e.cat).indexOf('Fórum')>=0)conta[e.titulo]=(conta[e.titulo]||0)+1;});
+ var top='—',max=0;Object.keys(conta).forEach(function(k){if(conta[k]>max){max=conta[k];top=k;}});
+ return '<div class="stats"><div class="stat"><b>'+hoje+'</b>respostas hoje</div><div class="stat"><b>'+total+'</b>total no histórico</div><div class="stat destaque"><span>Tipo mais usado</span><b>'+esc(top)+'</b></div></div>';
+}
+function procHtml(p){
+ var marc=estado.passos[p.key]||[],feitos=p.passos.filter(function(_,i){return marc[i];}).length;
+ return '<div class="aviso"><b>Regra:</b> '+esc(p.quando)+'</div>'
+ +'<h3>Checklist — antes de abrir o DOL</h3>'
+ +checklistMarcavel('forum-'+p.key,p.tenha.map(function(t){return esc(t);}))
+ +'<h3>Passo a passo no DOL — '+feitos+'/'+p.passos.length+'</h3>'
+ +p.passos.map(function(t,i){return '<div class="step'+(marc[i]?" done":"")+'"><div class="num">'+(marc[i]?"✓":i+1)+'</div><div class="step-txt">'+t+'</div><button class="btn small '+(marc[i]?"ghost":"")+'" type="button" data-passo="'+p.key+":"+i+'">'+(marc[i]?"Desmarcar":"Feito")+"</button></div>";}).join("")
+ +'<div class="actions"><button class="btn ghost" type="button" data-passo-reset="'+p.key+'">Reiniciar passos</button></div>';
+}
+var FORUM_RESP={
+ geral:{nome:'Geral — acuse',msg:'f_acuse'},
+ nomeacao:{nome:'Nomeação confirmada',msg:'f_nom'},
+ pendencia:{nome:'Pendência — faltam dados',msg:'f_cur_dados'},
+ rapido:{nome:'Rápido — envio de ofício',msg:'f_cur_envio'},
+ cur_ativa:{nome:'Curador — nomeação ativa',msg:'f_cur_ativa'},
+ cur_canc:{nome:'Curador — cancelada',msg:'f_cur_canc'},
+ inventario:{nome:'Inventário / Alvará — dados',msg:'f_inv'},
+ avaliacao:{nome:'Avaliação vencida',msg:'f_aval'}};
+function textoForumResp(){
+ var m=POR_ID[FORUM_RESP[forumResp].msg],txt=textoMsg(m);
+ if(forumObs.trim())txt=txt.replace(/\n\n(Atenciosamente|Com carinho)/,'\n\nObservação: '+forumObs.trim()+'\n\n$1');
+ return txt;
+}
+function viewForum(){
+ var head='<div class="card"><h2>Fórum · Demanda do Fórum — OAB 247</h2>'
+ +'<p class="sub">Depoimento Especial, Inventário/Alvará, Curador Especial, Avaliação Financeira, respostas ao juízo, e-mails UPJ e critérios. Dados do caso entram sozinhos.</p>'
+ +forumStats()
+ +'<nav class="forum-nav" aria-label="Seções do Fórum">'+FORUM_SECOES.map(function(sec){return '<button type="button" data-forum-sec="'+sec[0]+'" class="'+(forumSecao===sec[0]?'on':'')+'">'+sec[1]+'</button>';}).join('')+'</nav>';
+ var corpo='';
+ if(forumSecao==='depoimento'){
+  corpo='<h3>Nomeação — Depoimento Especial (Lei 13.431/17)</h3>'
+  +'<div class="aviso"><b>Presunção de vulnerabilidade — não exige avaliação financeira.</b><br>Vítima de violência (Lei 13.431/17), acolhidos institucionalmente, em cumprimento de internação e proteção de identidade de gênero com oposição dos responsáveis. A indicação ocorre independentemente de avaliação financeira e da presença de responsável.</div>'
+  +procHtml(PROC[0])
+  +'<p class="sub">Convênio DPESP/OAB-SP · Criminal — Vara Singular · Depoimento Especial da Vítima</p>';
+ }else if(forumSecao==='inventario'){
+  corpo='<h3>Nomeação — Inventário / Alvará de pessoa falecida</h3>'
+  +'<div class="aviso red"><b>Inclusão do falecido obrigatória.</b> O sistema não conclui sem o falecido como envolvido na posição “Falecido”. Ele não aparece no ofício final — mas deve estar no sistema. CAJ nº 017/2023.</div>'
+  +procHtml(PROC[1]);
+ }else if(forumSecao==='curador'){
+  corpo='<h3>Curador Especial</h3>'
+  +'<div class="aviso red"><b>Nomeação ativa: o sistema NÃO permite nova indicação.</b> O advogado já nomeado atua como curador de todos os réus que necessitem de curador naquele processo. Informe o fórum com nome, OAB e data. Nova indicação só com a anterior cancelada.</div>'
+  +procHtml(PROC[2])
+  +'<h3>Respostas prontas — Curador Especial</h3><div class="grid">'
+  +['f_cur_ativa','f_cur_envio','f_cur_canc','f_cur_dados'].map(function(id){return cardMsg(POR_ID[id],false);}).join('')+'</div>';
+ }else if(forumSecao==='avaliacao'){
+  corpo='<h3>Avaliação Financeira</h3>'
+  +'<div class="aviso amber"><b>Validade: 1 (um) ano — indicação bloqueada com avaliação vencida.</b><br>O fórum deve intimar o assistido a comparecer presencialmente ao Poupatempo com documentos atualizados, para renovar e só então indicar.</div>'
+  +'<p><b>Local:</b> '+esc(END_SANT)+'<br><b>Horário:</b> segunda a sexta, das 9h às 12h · até 30 senhas por dia, no local, sem agendamento<br><b>Telefone:</b> (11) 4154-5191</p>'
+  +docsChecklistHtml()
+  +'<h3>Resposta pronta — avaliação vencida</h3><div class="grid">'+cardMsg(POR_ID.f_aval,false)+'</div>';
+ }else if(forumSecao==='gerar'){
+  var m=POR_ID[FORUM_RESP[forumResp].msg],falta=faltam(m.needs);
+  corpo='<h3>Gerar Resposta ao Fórum</h3><p class="sub">Escolha o tipo, confira os Dados do caso ao lado e a prévia. Copiar ou salvar no histórico em 1 clique.</p>'
+  +centralToolsHtml('forum')
+  +'<div class="chips">'+Object.keys(FORUM_RESP).map(function(k){return '<button type="button" data-forum-resp="'+k+'" class="'+(forumResp===k?'on':'')+'">'+FORUM_RESP[k].nome+'</button>';}).join('')+'</div>'
+  +'<label for="forumObs">Observação adicional (opcional)</label><textarea id="forumObs" placeholder="Entra na mensagem antes da assinatura">'+esc(forumObs)+'</textarea>'
+  +(falta.length?'<div class="faltam">Falta preencher nos Dados do caso: '+esc(falta.join(', '))+'</div>':'')
+  +'<div class="preview" id="forumPreview">'+esc(textoForumResp())+'</div>'
+  +'<div class="actions"><button class="btn" type="button" id="forumCopiar">Copiar resposta</button>'
+  +'<button class="btn green" type="button" id="forumSalvar">Salvar no histórico</button></div>';
+ }else if(forumSecao==='mensagens'){
+  var doTab=MSGS.filter(function(m){return m.tab==='forum';});
+  var cats=["Todas"];doTab.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat);});
+  var lista=filtraMsgs('forum',doTab);
+  corpo='<h3>Mensagens para o Fórum</h3>'+centralToolsHtml('forum')
+  +'<div class="chips">'+cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(catFiltro.forum===c?"on":"")+'">'+esc(c)+"</button>";}).join("")+"</div>"
+  +(lista.length?'<div class="grid">'+lista.map(function(m){return cardMsg(m,false);}).join("")+"</div>":'<div class="empty">Nenhuma mensagem com essa busca.</div>');
+ }else if(forumSecao==='emails'){
+  corpo='<h3>E-mails institucionais — UPJ Cível e Família</h3><p class="sub">Unidade de Processamento Judicial de Santana de Parnaíba. Copiar ou abrir e-mail em 1 clique.</p>'
+  +blocoContatos(CONTATOS.slice(1));
+ }else if(forumSecao==='criterios'){
+  corpo='<h3>Critérios e Regras</h3><p class="sub">Quem tem direito à nomeação, com ou sem avaliação financeira.</p>'
+  +'<div class="criterios"><div class="criterio sim"><h3>Com presunção de vulnerabilidade</h3><ul>'
+  +'<li><b>Vítima de violência (Lei 13.431/17):</b> criança/adolescente para o depoimento especial</li>'
+  +'<li><b>Acolhidos institucionalmente</b> ou em cumprimento de medida de internação</li>'
+  +'<li><b>Identidade de gênero:</b> oposição ou omissão dos responsáveis legais</li></ul>'
+  +'<p><b>Não exige avaliação financeira.</b></p></div>'
+  +'<div class="criterio nao"><h3>Sem presunção — verificar avaliação</h3><ul>'
+  +'<li><b>Violência patrimonial</b> que não repercuta em outros direitos fundamentais</li>'
+  +'<li><b>Guarda, alimentos ou divórcio</b> dos pais/representantes — salvo intervenção direta da criança</li>'
+  +'<li><b>Violência psicológica esporádica</b> (xingamentos, bullying não sistemático)</li>'
+  +'<li><b>Inventário/Alvará:</b> herdeiros com avaliação financeira válida</li></ul></div></div>'
+  +'<h3>Fundamentação</h3><ul>'
+  +'<li><b>Lei nº 13.431/2017</b> — garantia de direitos da criança e adolescente vítima ou testemunha de violência.</li>'
+  +'<li><b>CAJ nº 017/2023</b> — tutorial obrigatório de Inventário/Arrolamento e Alvará: inclusão do falecido.</li>'
+  +'<li><b>Deliberação 89/08 do CSDP, art. 2º, §20</b> (Deliberação 409/23) — presunção de usuário da Defensoria no depoimento especial.</li></ul>'
+  +'<div class="aviso"><b>Assessoria de Convênios DPESP:</b> (11) 4802-9622 · (11) 4802-9623 · ssi@defensoria.sp.def.br</div>'
+  +'<label for="criterioBusca">Buscar nos critérios</label><input type="search" id="criterioBusca" placeholder="Ex.: inventário, gênero, patrimonial…"><div id="criterioResultado" class="sub" style="margin-top:10px"></div>';
+ }else if(forumSecao==='historico'){
+  var listaH=estado.envios.filter(function(e){return String(e.cat).indexOf('Fórum')>=0;});
+  corpo='<h3>Histórico de respostas ao Fórum</h3><p class="sub">Respostas salvas e mensagens do Fórum marcadas como enviadas, nesta sessão. Guarde com o backup.</p>'
+  +(listaH.length?listaH.map(function(e){return '<div class="hist-item"><div class="grow"><div class="ag-titulo">'+esc(e.titulo)+'</div><div class="meta">'+fmtData(e.data)+' às '+esc(e.hora)+' · '+esc(e.cat)+(e.dest?' · Para: '+esc(e.dest):'')+'</div>'+(e.texto?'<div class="msgtxt" style="margin-top:8px">'+esc(e.texto)+'</div>':'')+'</div>'+(e.texto?'<button class="btn ghost small" type="button" data-copy="'+esc(e.texto)+'">Copiar</button>':'')+'</div>';}).join('')
+   :'<div class="empty">Nenhuma resposta salva ainda. Gere uma resposta e toque em “Salvar no histórico”.</div>')
+  +'<div class="actions"><button class="btn ghost" type="button" data-ir="hist">Ver histórico geral</button></div>';
+ }
+ var dpesp='<div class="aviso" style="margin-top:18px"><b>Assessoria de Convênios DPESP:</b> (11) 4802-9622 · (11) 4802-9623 · ssi@defensoria.sp.def.br · CAJ nº 017/2023</div>';
+ return head+corpo+dpesp+'</div>';
 }
 function bindMensagens(tab){
  Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){b.addEventListener("click",function(){catFiltro[tab]=b.getAttribute("data-cat");render();});});
- bindCards();bindCopyBtns();
+ bindCards();bindCopyBtns();bindChecklists();
+ bindLista("[data-tom]",function(t){tomMsg=t;render();toast(t==='cordial'?'Tom cordial nas mensagens.':'Tom formal nas mensagens.');});
+ var busca=$("msgBuscaInput");
+ if(busca)busca.addEventListener("input",function(){msgBusca[tab]=this.value;var pos=this.selectionStart;render();var el=$("msgBuscaInput");if(el){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}});
+ bindLista("[data-doc-check]",function(i){i=Number(i);var p=estado.docsFeitos.indexOf(i);if(p>=0)estado.docsFeitos.splice(p,1);else estado.docsFeitos.push(i);render();});
+ var dr=$("docsReset");if(dr)dr.addEventListener("click",function(){estado.docsFeitos=[];render();toast("Checklist de documentos reiniciado.");});
  bindLista("[data-passo]",function(v){var p=v.split(":");estado.passos[p[0]]=estado.passos[p[0]]||[];estado.passos[p[0]][Number(p[1])]=!estado.passos[p[0]][Number(p[1])];render();});
  bindLista("[data-passo-reset]",function(k){estado.passos[k]=[];render();toast("Passos reiniciados.");});
+ if(tab==="forum"){
+  bindLista("[data-forum-sec]",function(sec){forumSecao=sec;render();});
+  bindLista("[data-forum-resp]",function(k){forumResp=k;render();});
+  var obs=$("forumObs");
+  if(obs)obs.addEventListener("input",function(){forumObs=this.value;var pv=$("forumPreview");if(pv)pv.textContent=textoForumResp();});
+  var fc=$("forumCopiar");if(fc)fc.addEventListener("click",function(){copiar(textoForumResp(),"Resposta ao Fórum copiada.");});
+  var fs=$("forumSalvar");if(fs)fs.addEventListener("click",function(){
+   var m=POR_ID[FORUM_RESP[forumResp].msg],agora=new Date();
+   estado.envios.unshift({id:m.id,titulo:FORUM_RESP[forumResp].nome,cat:"Fórum · "+m.cat,dest:bruto("vara")||bruto("ass")||"",data:hojeISO(),hora:pad(agora.getHours())+":"+pad(agora.getMinutes()),texto:textoForumResp()});
+   if(estado.enviadas.indexOf(m.id)<0)estado.enviadas.push(m.id);
+   render();toast("Resposta salva no histórico do Fórum.");});
+  var cb=$("criterioBusca");
+  if(cb)cb.addEventListener("input",function(){
+   var q=this.value.toLowerCase().trim(),itens=Array.prototype.slice.call(document.querySelectorAll(".criterio li"));
+   var achou=itens.filter(function(li){return !q||li.textContent.toLowerCase().indexOf(q)>=0;});
+   itens.forEach(function(li){li.style.display=(!q||li.textContent.toLowerCase().indexOf(q)>=0)?"":"none";});
+   $("criterioResultado").textContent=q?(achou.length+" critério(s) com “"+this.value.trim()+"”."):"";});
+ }
 }
+
 function bindCopyBtns(){Array.prototype.forEach.call(document.querySelectorAll("#conteudoTrabalho [data-copy]"),function(b){b.addEventListener("click",function(){copiar(b.getAttribute("data-copy"),"Copiado: "+b.getAttribute("data-copy"));});});}
 
 /* ===== Contatos ===== */
@@ -1344,12 +1536,14 @@ function viewContatos(){
 /* ===== Busca global ===== */
 function viewBusca(){
  var q=buscaQ.toLowerCase(),v=V();
- var msgs=MSGS.filter(function(m){return (m.titulo+" "+(m.pede||"")+" "+NOME_ABA[m.tab]+" "+m.build(v)).toLowerCase().indexOf(q)>=0;});
+ var msgs=MSGS.filter(function(m){return (m.titulo+" "+(m.pede||"")+" "+(SITUACOES[m.id]||"")+" "+NOME_ABA[m.tab]+" "+m.build(v)).toLowerCase().indexOf(q)>=0;});
+ var forumHit=/depoimento|inventario|inventário|alvara|alvará|curador|dol|criterio|critério|presuncao|presunção|upj|gerar resposta|demanda do forum|demanda do fórum/.test(q);
  var conts=[];
  CONTATOS.forEach(function(g){g.itens.forEach(function(it){if((g.grupo+" "+it.rot+" "+it.val+" "+(it.sub||"")).toLowerCase().indexOf(q)>=0)conts.push({grupo:g.grupo,it:it});});});
  $("buscaInfo").textContent=(msgs.length+conts.length)+" resultado(s) para “"+buscaQ+"”";
  return '<div class="card"><h2>Resultados da busca</h2><p class="sub">Mensagens de todas as abas e telefones/endereços que combinam com “'+esc(buscaQ)+'”. Cada cartão mostra a aba de origem.</p>'
   +(conts.length?"<h3>Telefones, endereços e e-mails</h3>"+conts.map(function(c){return '<div class="contato"><div class="origem">'+esc(c.grupo)+"</div>"+linhaContato(c.it)+"</div>";}).join(""):"")
+  +(forumHit?'<div class="aviso"><b>Demanda do Fórum:</b> depoimento especial, inventário, curador, gerar resposta, critérios e e-mails UPJ estão na área Fórum.<div class="actions"><button class="btn small" type="button" data-ir="forum">Abrir Fórum completo</button></div></div>':"")
   +(msgs.length?"<h3>Mensagens</h3>"+'<div class="grid">'+msgs.map(function(m){return cardMsg(m,true);}).join("")+"</div>":"")
   +(!msgs.length&&!conts.length?'<div class="empty">Nada encontrado. Tente outra palavra: curador, token, documentos, Fórum, 4154…</div>':"")
   +"</div>";
@@ -1697,7 +1891,7 @@ $("btnBackup").addEventListener("click",function(){
  estado.foco=$("foco").value;
  var dados={versao:4,data:hojeISO(),foco:estado.foco,prioridades:estado.prioridades,agenda:estado.agenda,
   enviadas:estado.enviadas,envios:estado.envios,favoritas:estado.favoritas,passos:estado.passos,
-  triagemFeitos:estado.triagemFeitos,cotacaoFeitos:estado.cotacaoFeitos,notas:estado.notas,salvarObs:salvarObs};
+  triagemFeitos:estado.triagemFeitos,cotacaoFeitos:estado.cotacaoFeitos,notas:estado.notas,checks:estado.checks,docsFeitos:estado.docsFeitos,salvarObs:salvarObs};
  baixar("backup-painel-premium-cassia-"+hojeISO()+".json",JSON.stringify(dados,null,2),"application/json");
  toast("Backup baixado. Guarde esse arquivo. Sem CPF nele.");});
 $("btnAbrir").addEventListener("click",function(){$("fileBackup").click();});
@@ -1707,7 +1901,7 @@ $("fileBackup").addEventListener("change",function(){
  reader.onload=function(){
   try{var d=JSON.parse(reader.result);
    if(!Array.isArray(d.agenda)&&!Array.isArray(d.prioridades))throw new Error("formato");
-   ["foco","prioridades","agenda","enviadas","envios","favoritas","passos","triagemFeitos","cotacaoFeitos","notas"]
+   ["foco","prioridades","agenda","enviadas","envios","favoritas","passos","triagemFeitos","cotacaoFeitos","notas","checks","docsFeitos"]
     .forEach(function(k){if(d[k]!==undefined)estado[k]=d[k];});
    if(d.salvarObs!==undefined)salvarObs=d.salvarObs;
    $("foco").value=estado.foco||"";agEditId=null;editandoPrio=null;rascunhos={};render();
