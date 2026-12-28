@@ -559,7 +559,7 @@ html,body,.shell,.conteudo{background:#ffffff}
     <div class="hero-conteudo">
       <div class="olho"><span>OAB SP · 247ª Subseção</span></div>
       <h1>Painel de Atendimento<br>Exclusivo da <em>Cássia</em></h1>
-      <p class="saudacao-linha"><span id="saudacao">Bom dia.</span> <span class="detalhe">Atendimento de segunda a sexta, das 9h às 12h, até 30 senhas por dia.</span></p>
+      <p class="saudacao-linha"><span class="detalhe">Atendimento de segunda a sexta, das 9h às 18h.</span></p>
       <div class="busca-topo">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input type="search" id="buscaGlobal" placeholder="Buscar mensagens, contatos e tarefas" autocomplete="off" aria-label="Buscar em tudo"><span class="ctrlk" aria-hidden="true">Ctrl K</span>
@@ -735,7 +735,7 @@ Seja bem-vindo(a). Como posso te ajudar hoje? Me conte sua necessidade e eu te o
 `Segue o endereço e a documentação para o atendimento.
 
 Endereço: ${END_SANT}
-Atendimento: segunda a sexta-feira, das 9h às 12h. Distribuímos até 30 senhas por dia, no local, sem agendamento.
+Atendimento: segunda a sexta-feira, das 9h às 18h.
 Telefone: (11) 4154-5191
 
 Documentos necessários:
@@ -744,7 +744,7 @@ ${DOCS}
 Sem a documentação completa, o atendimento não é realizado.` + FECHO},
 
   {id:'doc_pira', tab:'atend', cat:'Documentos', pede:'Documentação completa e presença na sexta-feira', titulo:'Endereço e documentos — Pirapora (CIC)', tc:'tag-roxo', needs:[], build:()=>
-`Em Pirapora do Bom Jesus, o atendimento é somente às sextas-feiras, das 9h às 12h, no CIC, com até 30 senhas por dia, distribuídas no local.
+`Em Pirapora do Bom Jesus, o atendimento é somente às sextas-feiras, das 9h às 12h, no CIC.
 
 Endereço: ${END_PIRA}
 
@@ -757,7 +757,7 @@ Nos demais dias da semana não há atendimento no local.` + FECHO},
 `Verifiquei que a sua avaliação financeira está vencida. A validade é de 1 (um) ano, e a renovação é feita presencialmente.
 
 Endereço: ${END_SANT}
-Atendimento: segunda a sexta-feira, das 9h às 12h (até 30 senhas por dia)
+Atendimento: segunda a sexta-feira, das 9h às 18h
 
 Documentos necessários:
 ${DOCS}
@@ -782,7 +782,7 @@ Para verificar a nomeação do seu caso, preciso do seu CPF. Pode me enviar, por
 Verifiquei que a nomeação do seu caso consta como recusada pelo advogado. Por isso, será necessária uma nova triagem presencial.
 
 Endereço: ${END_SANT}
-Atendimento: segunda a sexta-feira, das 9h às 12h
+Atendimento: segunda a sexta-feira, das 9h às 18h
 
 Documentos necessários:
 ${DOCS}` + FECHO},
@@ -810,7 +810,7 @@ Ao comparecer, leve:
 — RG e CPF;
 — demais documentos do caso.
 
-Atendimento: segunda a sexta-feira, das 9h às 12h
+Atendimento: segunda a sexta-feira, das 9h às 18h
 Endereço: ${END_RECL}
 Telefone: (11) 4154-5191` + FECHO},
 
@@ -944,7 +944,7 @@ Assim que recebermos os dados, daremos seguimento ao encaminhamento.` + ASS_F},
 
 Solicito que o(a) assistido(a) seja intimado(a) a comparecer presencialmente a:
 ${END_SANT}
-Horário: segunda a sexta-feira, das 9h às 12h (até 30 senhas por dia, sem agendamento)
+Horário: segunda a sexta-feira, das 9h às 18h
 
 Documentos necessários:
 ${DOCS}
@@ -982,7 +982,7 @@ ${DOCS}
 Endereço para atendimento presencial:
 ${END_SANT}
 
-O atendimento é realizado de segunda a sexta-feira, das 9h às 12h, com distribuição de até 30 senhas por dia, no local e sem agendamento. O atendimento só é realizado com a documentação completa.
+O atendimento é realizado de segunda a sexta-feira, das 9h às 18h. O atendimento só é realizado com a documentação completa.
 
 Caso tenha dúvidas, fico à disposição.`;
 
@@ -996,15 +996,13 @@ Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de 
 Santana de Parnaíba
 Endereço: ${END_SANT}
 Dias: segunda a sexta-feira
-Horário: das 9h às 12h
-Senhas: até 30 por dia, distribuídas no local, sem agendamento
+Horário: das 9h às 18h
 Telefone: (11) 4154-5191
 
 Pirapora do Bom Jesus (CIC)
 Endereço: ${END_PIRA}
 Dia: somente às sextas-feiras
 Horário: das 9h às 12h
-Senhas: até 30 por dia, distribuídas no local
 
 Caso tenha dúvidas, fico à disposição.`;
 
@@ -1024,15 +1022,13 @@ ${DOCS}
 Santana de Parnaíba
 Endereço: ${END_SANT}
 Dias: segunda a sexta-feira
-Horário: das 9h às 12h
-Senhas: até 30 por dia, distribuídas no local, sem agendamento
+Horário: das 9h às 18h
 Telefone: (11) 4154-5191
 
 Pirapora do Bom Jesus (CIC)
 Endereço: ${END_PIRA}
 Dia: somente às sextas-feiras
 Horário: das 9h às 12h
-Senhas: até 30 por dia, distribuídas no local
 
 O atendimento só é realizado com a documentação completa.
 
@@ -1050,7 +1046,7 @@ Pedimos que traga, no dia do atendimento:
 ${DOCS}
 
 Endereço: ${END_SANT}
-Atendimento: segunda a sexta-feira, das 9h às 12h, com até 30 senhas por dia.
+Atendimento: segunda a sexta-feira, das 9h às 18h.
 
 Se já tiver providenciado os documentos, pode desconsiderar este lembrete. Caso tenha dúvidas, fico à disposição.`;
 
@@ -1130,9 +1126,9 @@ const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Ag
 var CONTATOS=[
  {grupo:"OAB — Assistência Judiciária",itens:[
   {rot:"Telefone OAB",val:"(11) 4154-5191",tipo:"tel"},
-  {rot:"Atendimento — Santana de Parnaíba",val:END_SANT,tipo:"end",sub:"Segunda a sexta, das 9h às 12h · até 30 senhas por dia, no local, sem agendamento"},
-  {rot:"Reclamação contra advogado — presencial",val:END_RECL,tipo:"end",sub:"Segunda a sexta, das 9h às 12h · telefone (11) 4154-5191"},
-  {rot:"Atendimento — Pirapora do Bom Jesus (CIC)",val:END_PIRA,tipo:"end",sub:"Somente às sextas-feiras, das 9h às 12h · até 30 senhas por dia, no local"}]},
+  {rot:"Atendimento — Santana de Parnaíba",val:END_SANT,tipo:"end",sub:"Segunda a sexta, das 9h às 18h"},
+  {rot:"Reclamação contra advogado — presencial",val:END_RECL,tipo:"end",sub:"Segunda a sexta, das 9h às 18h · telefone (11) 4154-5191"},
+  {rot:"Atendimento — Pirapora do Bom Jesus (CIC)",val:END_PIRA,tipo:"end",sub:"Somente às sextas-feiras, das 9h às 12h"}]},
  {grupo:"Fórum de Santana de Parnaíba",itens:[
   {rot:"Endereço do Fórum",val:"R. Prof. Eugênio Teani, 215 — Jardim Prof. Benoa, Santana de Parnaíba/SP",tipo:"end",sub:"Atendimento ao público: seg. a sex., 13h às 17h · Advogado (com carteira OAB): seg. a sex., 9h às 17h"},
   {rot:"1ª e 2ª Vara Cível",val:"(11) 4322-9839",tipo:"tel"},
@@ -1241,9 +1237,9 @@ function renderPainel(){
   $("atalhosRapidos").innerHTML=
   linhaQuick("Telefone OAB — Assistência Judiciária","(11) 4154-5191","","tel")
   +linhaQuick("Fórum — 1ª e 2ª Vara Cível","(11) 4322-9839","R. Prof. Eugênio Teani, 215","tel")
-  +linhaQuick("Santana de Parnaíba — atendimento",END_SANT,"Seg. a sex., 9h às 12h · até 30 senhas/dia","end")
-  +linhaQuick("Reclamação — só presencial",END_RECL,"Seg. a sex., 9h às 12h","end")
-  +linhaQuick("Pirapora do Bom Jesus — CIC",END_PIRA,"Sextas, 9h às 12h · até 30 senhas/dia","end")
+  +linhaQuick("Santana de Parnaíba — atendimento",END_SANT,"Seg. a sex., 9h às 18h","end")
+  +linhaQuick("Reclamação — só presencial",END_RECL,"Seg. a sex., 9h às 18h","end")
+  +linhaQuick("Pirapora do Bom Jesus — CIC",END_PIRA,"Sextas, 9h às 12h","end")
   +linhaQuick("Fórum de Santana de Parnaíba","R. Prof. Eugênio Teani, 215 — Jardim Prof. Benoa","Público seg.–sex. 13h–17h · Advogado 9h–17h","end");
   function grupoAtivo(g){if(moduloAtual===g.id)return true;for(var i=0;i<g.subs.length;i++)if(g.subs[i][0]===moduloAtual)return true;return false;}
  function btnGrupo(g){var ativo=grupoAtivo(g);
@@ -1427,7 +1423,7 @@ function viewForum(){
  }else if(forumSecao==='avaliacao'){
   corpo='<h3>Avaliação Financeira</h3>'
   +'<div class="aviso amber"><b>Validade: 1 (um) ano — indicação bloqueada com avaliação vencida.</b><br>O fórum deve intimar o assistido a comparecer presencialmente ao Poupatempo com documentos atualizados, para renovar e só então indicar.</div>'
-  +'<p><b>Local:</b> '+esc(END_SANT)+'<br><b>Horário:</b> segunda a sexta, das 9h às 12h · até 30 senhas por dia, no local, sem agendamento<br><b>Telefone:</b> (11) 4154-5191</p>'
+  +'<p><b>Local:</b> '+esc(END_SANT)+'<br><b>Horário:</b> segunda a sexta, das 9h às 18h<br><b>Telefone:</b> (11) 4154-5191</p>'
   +docsChecklistHtml()
   +'<h3>Resposta pronta — avaliação vencida</h3><div class="grid">'+cardMsg(POR_ID.f_aval,false)+'</div>';
  }else if(forumSecao==='gerar'){
@@ -1528,7 +1524,7 @@ function blocoContatos(grupos){
 function viewContatos(){
  return '<div class="card"><h2>Telefones e endereços</h2>'
   +'<p class="sub">Tudo num lugar só, copiar ou ligar num toque. Use também a busca no topo: digite 4154, Fórum, Pirapora, DPESP…</p>'
-  +'<div class="aviso"><b>OAB — Assistência Judiciária: (11) 4154-5191</b><br>Santana: seg. a sex., 9h às 12h, até 30 senhas/dia. Pirapora (CIC): só sextas, 9h às 12h, até 30 senhas/dia. Reclamação: só presencial.</div>'
+  +'<div class="aviso"><b>OAB — Assistência Judiciária: (11) 4154-5191</b><br>Santana: seg. a sex., 9h às 18h. Pirapora (CIC): só sextas, 9h às 12h. Reclamação: só presencial.</div>'
   +blocoContatos(CONTATOS)+"</div>";
 }
 
@@ -1988,7 +1984,7 @@ function borboResponder(pergunta){
   if(borboTem(q,["pedir cpf","pedir o cpf","primeiro passo"]))return borboRespMsg(POR_ID.rec1,"Reclamação começa pedindo o CPF para verificar a nomeação:");
   if(borboTem(q,["recusada","recusado","nova triagem"]))return borboRespMsg(POR_ID.recA,"Nomeação recusada pede nova triagem presencial:");
   if(borboTem(q,["sem contato","nao atende","nao responde","relato"]))return borboRespMsg(POR_ID.recB,"Sem contato com o advogado, peça o relato por escrito:");
-  return borboRespMsg(POR_ID.recC,"Reclamação contra advogado só é aceita presencialmente. Não aceitamos por WhatsApp, e-mail, áudio ou outro meio eletrônico.\n\nEndereço: "+END_RECL+"\nSegunda a sexta, das 9h às 12h · telefone (11) 4154-5191");}
+  return borboRespMsg(POR_ID.recC,"Reclamação contra advogado só é aceita presencialmente. Não aceitamos por WhatsApp, e-mail, áudio ou outro meio eletrônico.\n\nEndereço: "+END_RECL+"\nSegunda a sexta, das 9h às 18h · telefone (11) 4154-5191");}
  /* Cobrança com os Dados do caso */
  if(borboTem(q,["cobranca","cobrar","cobre","advogado nomeado","notificacao formal"])){
   var id="cob1",rot="1ª cobrança (cordial)";
@@ -2088,10 +2084,10 @@ function borboResponder(pergunta){
   var telsForum=CONTATOS[1].itens.filter(function(it){return it.tipo==="tel";});
   return borboRespContatos("Telefones do Fórum de Santana de Parnaíba (R. Prof. Eugênio Teani, 215):",telsForum);}
  if(borboTem(q,["pirapora"])||borboPalavra(q,"cic")){
-  return borboRespContatos("Pirapora do Bom Jesus (CIC): atendimento somente às sextas-feiras, das 9h às 12h, até 30 senhas por dia, no local. Nos demais dias não há atendimento no local.",
+  return borboRespContatos("Pirapora do Bom Jesus (CIC): atendimento somente às sextas-feiras, das 9h às 12h. Nos demais dias não há atendimento no local.",
    [borboContato("oab","pirapora")]);}
  if(borboTem(q,["santana","poupatempo","fazendinha","tenente marques"])){
-  return borboRespContatos("Santana de Parnaíba: segunda a sexta, das 9h às 12h, até 30 senhas por dia, no local e sem agendamento.",
+  return borboRespContatos("Santana de Parnaíba: segunda a sexta, das 9h às 18h.",
    [borboContato("oab","santana"),borboContato("oab","telefone oab")]);}
  if(borboTem(q,["4154"])||(borboTem(q,["telefone","numero","ligar"])&&borboTem(q,["oab","assistencia"])))
   return borboRespContatos("Telefone da OAB — Assistência Judiciária:",[borboContato("oab","telefone oab")]);
@@ -2100,7 +2096,7 @@ function borboResponder(pergunta){
    borboContato("oab","santana"),borboContato("oab","reclamacao"),
    borboContato("oab","pirapora"),borboContato("forum","endereco do forum")]);}
  if(borboTem(q,["horario","que horas","abre","fecha","senha","senhas"])){
-  return borboRespContatos("Horários de atendimento:\nSantana de Parnaíba: segunda a sexta, das 9h às 12h, até 30 senhas por dia.\nPirapora do Bom Jesus (CIC): somente às sextas, das 9h às 12h, até 30 senhas por dia.",
+  return borboRespContatos("Horários de atendimento:\nSantana de Parnaíba: segunda a sexta, das 9h às 18h.\nPirapora do Bom Jesus (CIC): somente às sextas, das 9h às 12h.",
    [borboContato("oab","santana"),borboContato("oab","pirapora")]);}
  if(borboTem(q,["telefone","numero","ligar","contato"])){
   return borboRespContatos("Telefones principais. Se for de um setor específico, me fala qual: fórum, vara, juizado, criminal, DPESP…",[
@@ -2196,8 +2192,7 @@ $("btnOrganizar").addEventListener("click",function(){var w=$("focoWrap");w.hidd
 function tickRelogio(){var d=new Date(),h=d.getHours();
  $("relogio").textContent=pad(h)+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
  var dt=d.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"});
- $("dataTopo").textContent=dt;
- $("saudacao").textContent=h<12?"Bom dia.":h<18?"Boa tarde.":"Boa noite.";}
+ $("dataTopo").textContent=dt;}
 tickRelogio();setInterval(tickRelogio,1000);
 function ajustaBusca(){$("buscaGlobal").placeholder=window.innerWidth<=640?"Buscar mensagens e contatos":"Buscar mensagens, contatos e tarefas";}
 ajustaBusca();window.addEventListener("resize",ajustaBusca);
