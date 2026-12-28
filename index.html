@@ -512,6 +512,15 @@ html,body,.shell,.conteudo{background:#ffffff}
 .check-linha.done{opacity:.65}.check-linha.done .step-txt{text-decoration:line-through}
 @media(max-width:640px){.criterios{grid-template-columns:1fr}.forum-nav button{flex:1 1 42%}}
 
+.alerta-prazo{background:var(--red-soft);border:1.5px solid var(--red);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.alerta-prazo h2{margin:0 0 6px;font-size:21px;color:var(--red)}
+.alerta-prazo ul{margin:6px 0 0;padding-left:20px;font-weight:700}
+.salvo-auto{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:10px;line-height:1.45}
+.mais-provavel{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;margin-bottom:8px}
+.btn.whats{background:#128c4a;border-color:#128c4a;color:#fff}
+.btn.whats:hover{background:#0d6e39;border-color:#0d6e39}
+.modelo-linha{flex-wrap:wrap}
+@media(max-width:640px){.msgcard .actions .btn{flex:1 1 42%}.modelo-linha .btn{flex:1 1 42%}}
 </style>
 </head>
 <body>
@@ -562,7 +571,7 @@ html,body,.shell,.conteudo{background:#ffffff}
       <p class="saudacao-linha"><span class="detalhe">Atendimento de segunda a sexta, das 9h às 18h.</span></p>
       <div class="busca-topo">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input type="search" id="buscaGlobal" placeholder="Buscar mensagens, contatos e tarefas" autocomplete="off" aria-label="Buscar em tudo"><span class="ctrlk" aria-hidden="true">Ctrl K</span>
+        <input type="search" id="buscaGlobal" placeholder="Buscar: sumiu, documentos, telefone do fórum…" autocomplete="off" aria-label="Buscar em tudo"><span class="ctrlk" aria-hidden="true">Ctrl K</span>
         <div id="buscaInfo" aria-live="polite"></div>
       </div>
     </div>
@@ -603,6 +612,7 @@ html,body,.shell,.conteudo{background:#ffffff}
       </div>
       <div id="listaDemanda"></div>
       <div class="actions" id="acoesDemanda"></div>
+      <div class="salvo-auto" id="salvoAuto" aria-live="polite"></div>
     </section>
 </aside>
 
@@ -621,7 +631,7 @@ html,body,.shell,.conteudo{background:#ffffff}
 
     <footer class="rodape">
       <div class="assinatura">Feito por Cassia Kelly Lins Reis</div>
-      <p>Dados do caso e CPF não são gravados. Agenda, histórico e demanda ficam nesta sessão: guarde com o backup e abra o backup para voltar.</p>
+      <p>Demanda, agenda, histórico, favoritas, recentes, notas e checklists salvam sozinhos neste aparelho. Dados do caso e CPF não são gravados. O backup continua para trocar de aparelho ou guardar uma cópia.</p>
       <div class="actions">
         <button class="btn ghost" id="btnBackup" type="button">Baixar backup</button>
         <button class="btn ghost" id="btnAbrir" type="button">Abrir backup</button>
@@ -632,7 +642,7 @@ html,body,.shell,.conteudo{background:#ffffff}
 <aside class="direita" aria-label="Dados do caso e telefones rápidos">
     <section class="card caso-card" id="casoCard" aria-label="Dados do caso">
       <h2><span data-selo="caso"></span>Dados do caso</h2>
-      <p class="sub">Preencha uma vez: entra sozinho nas mensagens. Não são gravados. CPF nunca entra no backup.</p>
+      <p class="sub">Preencha uma vez: entra sozinho nas mensagens, na cobrança, no e-mail e na resposta ao Fórum. Não são gravados. CPF nunca entra no salvar automático nem no backup.</p>
       <div class="caso-grid">
         <div><label for="cs-adv">Advogado(a)</label><input type="text" id="cs-adv" data-k="adv" placeholder="Nome completo"></div>
         <div><label for="cs-oab">Nº OAB</label><input type="text" id="cs-oab" data-k="oab" placeholder="123.456/SP" inputmode="numeric"><div class="erro" id="err-oab"></div></div>
@@ -968,7 +978,7 @@ var TAGCLS={"tag":"","tag-verde":"green","tag-vermelho":"red","tag-amarelo":"amb
 
 /* ===== E-mail padronizado ===== */
 var emState={dest:"",para:"",assunto:"",modelo:"docs",assinatura:"formal"};
-function saudacaoEm(){return emState.dest?"Prezada(o) "+emState.dest+",":"Prezada(o),";}
+function saudacaoEm(){if(emState.dest)return "Prezada(o) "+emState.dest+",";if(bruto("adv"))return "Olá, Dr(a). "+bruto("adv")+",";if(bruto("ass"))return "Prezada(o) "+bruto("ass")+",";return "Prezada(o),";}
 function assinaturaEm(){var fecho=emState.assinatura==="cordial"?"Com carinho e à disposição,":"Atenciosamente,";return "\n\n"+fecho+"\nCássia\nAssistência Judiciária — OAB SP · Subseção Santana de Parnaíba\n(11) 4154-5191";}
 const EM_DOCS_CORPO = () =>
 `${saudacaoEm()}
@@ -1056,7 +1066,16 @@ var EM_MODELOS={
  dias:{nome:"Dias e horários de atendimento",desc:"Atendimento ao público em Santana de Parnaíba e Pirapora.",assunto:"Dias e horários de atendimento ao público — Assistência Judiciária",corpo:EM_DIAS_CORPO},
  ambos:{nome:"Documentação e dias de atendimento",desc:"Os dois assuntos em um único e-mail.",assunto:"Documentação e dias de atendimento — Assistência Judiciária",corpo:EM_AMBOS_CORPO},
  reforco:{nome:"Lembrete de documentação",desc:"Reforço para quem já recebeu a orientação e ainda não enviou.",assunto:"Lembrete: documentação para atendimento — Assistência Judiciária",corpo:EM_REFORCO_CORPO}};
-function textoEmail(){var m=EM_MODELOS[emState.modelo];return{para:emState.para,assunto:emState.assunto||m.assunto,corpo:m.corpo()+assinaturaEm()};}
+function referenciaCaso(){var partes=[];
+ if(bruto("ass"))partes.push("assistido(a): "+bruto("ass"));
+ if(bruto("proc"))partes.push("processo nº "+bruto("proc"));
+ if(bruto("vara"))partes.push(bruto("vara"));
+ if(bruto("adv"))partes.push("advogado(a): Dr(a). "+bruto("adv")+(bruto("oab")?" (OAB "+bruto("oab")+")":""));
+ if(bruto("tipo")&&bruto("data"))partes.push(bruto("tipo")+" em "+fmtData(bruto("data")));
+ return partes.length?"\n\nReferente ao caso — "+partes.join(" · ")+".":"";}
+function textoEmail(){var m=EM_MODELOS[emState.modelo];
+ var assunto=emState.assunto||(m.assunto+(bruto("proc")?" — processo nº "+bruto("proc"):""));
+ return{para:emState.para,assunto:assunto,corpo:m.corpo()+referenciaCaso()+assinaturaEm()};}
 
 const PROC = [
   {key:'dep', aberto:true, titulo:'Depoimento Especial (Lei 13.431/17)',
@@ -1148,7 +1167,7 @@ var CONTATOS=[
 ];
 
 /* ===== Estado da sessão ===== */
-var estado={foco:"",prioridades:[],agenda:[],enviadas:[],envios:[],favoritas:[],passos:{},checks:{},docsFeitos:[],triagemFeitos:[],cotacaoFeitos:[],notas:[]};
+var estado={foco:"",prioridades:[],agenda:[],enviadas:[],envios:[],favoritas:[],recentes:[],passos:{},checks:{},docsFeitos:[],triagemFeitos:[],cotacaoFeitos:[],notas:[]};
 var forumSecao='depoimento', forumResp='geral', forumObs='';
 var moduloAtual="inicio", buscaQ="", ferFiltro="todos", agFiltro="todas", agQ="", agEditId=null, salvarObs=true;
 var catFiltro={atend:"Todas",recl:"Todas",advs:"Todas",cobr:"Todas",forum:"Todas"};
@@ -1203,6 +1222,101 @@ function capturarRascunhos(){Array.prototype.forEach.call(document.querySelector
 function restaurarRascunhos(){Object.keys(rascunhos).forEach(function(id){var el=$(id);if(el&&el.type!=="file")el.value=rascunhos[id];});}
 function limparRascunho(ids){ids.forEach(function(id){ignorarRascunho[id]=true;delete rascunhos[id];});}
 
+/* ===== Salvar automático neste aparelho (sem dados do caso, sem CPF) ===== */
+var CHAVE_AUTO="painel-premium-cassia-v1",salvarTimer=null;
+function enviosSeguros(){return estado.envios.map(function(e){return{id:e.id,titulo:e.titulo,cat:e.cat,data:e.data,hora:e.hora};});}
+function dadosSalvar(){return{versao:5,salvoEm:new Date().toISOString(),foco:estado.foco,prioridades:estado.prioridades,
+ agenda:estado.agenda,enviadas:estado.enviadas,envios:enviosSeguros(),favoritas:estado.favoritas,recentes:estado.recentes,
+ passos:estado.passos,checks:estado.checks,docsFeitos:estado.docsFeitos,triagemFeitos:estado.triagemFeitos,
+ cotacaoFeitos:estado.cotacaoFeitos,notas:estado.notas,salvarObs:salvarObs,tomMsg:tomMsg};}
+function marcarSalvo(txt){var el=$("salvoAuto");if(el)el.textContent=txt;}
+function salvarAuto(){try{localStorage.setItem(CHAVE_AUTO,JSON.stringify(dadosSalvar()));
+ var d=new Date();marcarSalvo("Salvo automaticamente neste aparelho às "+pad(d.getHours())+":"+pad(d.getMinutes())+". Dados do caso e CPF não são gravados.");
+ }catch(e){marcarSalvo("Salvar automático indisponível aqui. Use Baixar backup para guardar.");}}
+function agendarSalvar(){clearTimeout(salvarTimer);salvarTimer=setTimeout(salvarAuto,250);}
+function aplicarDados(d){
+ if(!d||typeof d!=="object")return false;
+ ["prioridades","agenda","enviadas","envios","favoritas","recentes","docsFeitos","triagemFeitos","cotacaoFeitos","notas"]
+  .forEach(function(k){if(Array.isArray(d[k]))estado[k]=d[k];});
+ ["passos","checks"].forEach(function(k){if(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))estado[k]=d[k];});
+ if(typeof d.foco==="string")estado.foco=d.foco;
+ if(typeof d.salvarObs==="boolean")salvarObs=d.salvarObs;
+ if(d.tomMsg==="formal"||d.tomMsg==="cordial")tomMsg=d.tomMsg;
+ estado.favoritas=estado.favoritas.filter(function(id){return !!POR_ID[id];});
+ estado.recentes=estado.recentes.filter(function(id){return !!POR_ID[id];}).slice(0,8);
+ /* Backup/autosave nunca injeta HTML: IDs viram inteiros únicos e textos viram texto puro. */
+ var usados={},seq=900000;
+ function idSeguro(x){var n=Number(x&&x.id);
+  if(!Number.isInteger(n)||n<0||usados[n])n=seq++;
+  usados[n]=1;return n;}
+ function txt(v){return typeof v==="string"?v:"";}
+ estado.prioridades=estado.prioridades.filter(function(x){return x&&typeof x==="object"&&txt(x.texto);})
+  .map(function(x){return{id:idSeguro(x),texto:txt(x.texto),feito:!!x.feito};});
+ estado.agenda=estado.agenda.filter(function(x){return x&&typeof x==="object"&&txt(x.titulo)&&/^\d{4}-\d{2}-\d{2}$/.test(txt(x.data));})
+  .map(function(x){return{id:idSeguro(x),data:txt(x.data),hora:/^\d{2}:\d{2}$/.test(txt(x.hora))?txt(x.hora):"",
+   tipo:txt(x.tipo)||"Outro",titulo:txt(x.titulo),obs:txt(x.obs),feito:!!x.feito};});
+ estado.notas=estado.notas.filter(function(x){return x&&typeof x==="object"&&txt(x.texto);})
+  .map(function(x){return{id:idSeguro(x),texto:txt(x.texto),quando:txt(x.quando)};});
+ estado.envios=estado.envios.filter(function(x){return x&&typeof x==="object"&&txt(x.titulo);})
+  .map(function(x){return{id:POR_ID[x.id]?x.id:"",titulo:txt(x.titulo),cat:txt(x.cat),
+   data:/^\d{4}-\d{2}-\d{2}$/.test(txt(x.data))?txt(x.data):hojeISO(),
+   hora:/^\d{2}:\d{2}$/.test(txt(x.hora))?txt(x.hora):""};});
+ estado.enviadas=estado.enviadas.filter(function(id){return !!POR_ID[id];});
+ estado.docsFeitos=estado.docsFeitos.filter(function(n){return Number.isInteger(n)&&n>=0&&n<50;});
+ estado.triagemFeitos=estado.triagemFeitos.filter(function(n){return Number.isInteger(n)&&n>=0&&n<50;});
+ estado.cotacaoFeitos=estado.cotacaoFeitos.filter(function(n){return Number.isInteger(n)&&n>=0&&n<50;});
+ var maior=999;
+ [estado.prioridades,estado.agenda,estado.notas].forEach(function(arr){arr.forEach(function(x){if(Number(x.id)>maior)maior=Number(x.id);});});
+ proximoId=maior+1;return true;}
+function carregarAuto(){
+ try{var raw=localStorage.getItem(CHAVE_AUTO);
+  if(!raw){marcarSalvo("Demanda, agenda, histórico, favoritas e notas salvam sozinhos neste aparelho.");return;}
+  if(aplicarDados(JSON.parse(raw)))marcarSalvo("Tudo restaurado deste aparelho. Dados do caso e CPF não são gravados.");
+ }catch(e){marcarSalvo("Salvar automático indisponível aqui. Use Baixar backup para guardar.");}}
+function registrarRecente(id){if(!POR_ID[id])return;
+ estado.recentes=[id].concat(estado.recentes.filter(function(x){return x!==id;})).slice(0,8);agendarSalvar();}
+
+/* ===== Busca inteligente: sinônimo da situação + ranking ===== */
+var SINONIMOS=[
+ ["sumiu","sem contato nao responde nao atende relato"],["desapareceu","sem contato nao responde relato"],
+ ["ignorando","sem contato nao responde relato"],["nao responde","sem contato relato cobranca"],
+ ["nao atende","sem contato relato"],["papel","documentos documentacao"],["papeis","documentos documentacao"],
+ ["zap","whatsapp"],["whats","whatsapp"],["voz","audio"],["reclamar","reclamacao"],["cobrar","cobranca retorno"],
+ ["cobre","cobranca"],["venceu","avaliacao vencida renovar"],["expirou","avaliacao vencida renovar"],
+ ["juiz","forum juizo nomeacao"],["crianca","depoimento especial vitima"],["vitima","depoimento especial"],
+ ["falecido","inventario alvara herdeiros"],["herdeiro","inventario alvara"],["onde","endereco"],["fica","endereco"],
+ ["numero","telefone"],["ligar","telefone"],["abre","horario atendimento"],["fecha","horario atendimento"],
+ ["sexta","pirapora cic"],["dinheiro","avaliacao financeira"],["pagamento","anuidade"],
+ ["carteira","token certificado cadastro"],["assinatura","certificado token"],["chegou","boas vindas primeira mensagem"],
+ ["esperando","aguardando retorno verificando"],["demora","aguardando retorno"]];
+function expandirBusca(q){var n=borboNorm(q),extra=[];
+ SINONIMOS.forEach(function(par){if((" "+n+" ").indexOf(" "+par[0]+" ")>=0)extra.push(par[1]);});
+ return n+(extra.length?" "+extra.join(" "):"");}
+function tokensBusca(q){var parar={a:1,o:1,e:1,de:1,da:1,do:1,das:1,dos:1,para:1,pra:1,que:1,qual:1,como:1,me:1,manda:1,mande:1,quero:1,preciso:1,mensagem:1,texto:1,pronta:1,pronto:1,um:1,uma:1,no:1,na:1,em:1,ao:1,aos:1,por:1,com:1,sem:1,se:1,nao:1,os:1,as:1};
+ var vistos={},out=[];
+ expandirBusca(q).split(" ").forEach(function(t){if(t.length>2&&!parar[t]&&!vistos[t]){vistos[t]=1;out.push(t);}});
+ return out;}
+function pontuaTexto(texto,q){var n=borboNorm(texto),nota=0;
+ tokensBusca(q).forEach(function(t){if(n.indexOf(t)>=0)nota+=4;});return nota;}
+function pontuaMsg(m,q){var nq=borboNorm(q),tokens=tokensBusca(q);if(!tokens.length)return 0;
+ var titulo=borboNorm(m.titulo),sit=borboNorm(SITUACOES[m.id]||""),
+ meta=borboNorm(m.cat+" "+(m.pede||"")+" "+NOME_ABA[m.tab]),corpo=borboNorm(m.build(V())),nota=0;
+ if(nq.length>2){if(titulo.indexOf(nq)>=0)nota+=14;if(sit.indexOf(nq)>=0)nota+=12;}
+ tokens.forEach(function(t){
+  if(titulo.indexOf(t)>=0)nota+=8;else if(sit.indexOf(t)>=0)nota+=6;
+  else if(meta.indexOf(t)>=0)nota+=4;else if(corpo.indexOf(t)>=0)nota+=1;});
+ if(estado.favoritas.indexOf(m.id)>=0)nota+=3;
+ var r=estado.recentes.indexOf(m.id);if(r>=0&&r<3)nota+=2;
+ return nota;}
+function ordenarMsgs(lista,q){var buscando=!!String(q||"").trim();
+ return lista.map(function(m,i){return{m:m,i:i,nota:buscando?pontuaMsg(m,q):0};})
+  .filter(function(x){return !buscando||x.nota>0;})
+  .sort(function(a,b){return b.nota-a.nota
+   ||((estado.favoritas.indexOf(b.m.id)>=0?1:0)-(estado.favoritas.indexOf(a.m.id)>=0?1:0))
+   ||((estado.recentes.indexOf(a.m.id)<0?99:estado.recentes.indexOf(a.m.id))-(estado.recentes.indexOf(b.m.id)<0?99:estado.recentes.indexOf(b.m.id)))
+   ||a.i-b.i;})
+  .map(function(x){return x.m;});}
+
 /* ===== Painel esquerdo ===== */
 function agendaUrgente(){var h=hojeISO();return estado.agenda.filter(function(x){return !x.feito&&x.data<=h;});}
 function proxima(){for(var i=0;i<estado.prioridades.length;i++)if(!estado.prioridades[i].feito)return estado.prioridades[i];return null;}
@@ -1233,7 +1347,10 @@ function renderPainel(){
   :prox?'<div class="proxima">'+selo("demanda")+'<div><div class="rot">Próxima tarefa</div><div class="txt">'+esc(prox.texto)+'</div><div class="actions"><button class="btn small" type="button" data-prio-feito="'+prox.id+'">Concluir esta</button></div></div></div>'
   :'<div class="proxima">'+selo("demanda")+'<div><div class="txt">Tudo feito.<small>Demanda do dia cumprida.</small></div></div></div>';
  $("agoraTxt").textContent=prox?("Agora: "+prox.texto):(total?"Demanda do dia cumprida":"Sem tarefa na demanda ainda");
- $("alertaAgenda").innerHTML=urg?'<div class="alertbox">Agenda: '+urg+" demanda(s) para hoje ou atrasada(s)."+'<div class="actions"><button class="btn red small" type="button" data-ir="agenda">Abrir agenda</button></div></div>':"";
+ var urgLista=agendaUrgente().slice().sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;});
+ $("alertaAgenda").innerHTML=urg?'<div class="alertbox">Prazo: '+urg+" demanda(s) atrasada(s) ou para hoje.<ul style=\"margin:8px 0 0;padding-left:18px\">"
+  +urgLista.slice(0,3).map(function(x){return "<li>"+esc(x.titulo)+" — "+(x.data<hojeISO()?"atrasada desde "+fmtData(x.data):"hoje"+(x.hora?" às "+esc(x.hora):""))+"</li>";}).join("")
+  +'</ul><div class="actions"><button class="btn red small" type="button" data-ir="agenda">Abrir agenda</button></div></div>':"";
   $("atalhosRapidos").innerHTML=
   linhaQuick("Telefone OAB — Assistência Judiciária","(11) 4154-5191","","tel")
   +linhaQuick("Fórum — 1ª e 2ª Vara Cível","(11) 4322-9839","R. Prof. Eugênio Teani, 215","tel")
@@ -1283,10 +1400,11 @@ function renderPainel(){
 }
 
 /* ===== Cartões de mensagem ===== */
-function cardMsg(m,comOrigem){
+function cardMsg(m,comOrigem,destaque){
  var txt=textoMsg(m),falta=faltam(m.needs);
  var env=estado.enviadas.indexOf(m.id)>=0,fav=estado.favoritas.indexOf(m.id)>=0,aberto=!!abertos[m.id];
  return '<article class="msgcard'+(env?" enviada":"")+'">'
+  +(destaque?'<div><span class="mais-provavel">Mais provável para essa busca</span></div>':"")
   +(comOrigem?'<div class="origem">Aba: '+NOME_ABA[m.tab]+"</div>":"")
   +'<div class="cardhead"><span class="tag '+(TAGCLS[m.tc]||"")+'">'+esc(m.cat)+'</span>'
   +'<button class="star'+(fav?" on":"")+'" type="button" data-fav="'+m.id+'" aria-label="'+(fav?"Remover dos favoritos":"Marcar como favorita")+'">★</button></div>'
@@ -1296,17 +1414,22 @@ function cardMsg(m,comOrigem){
   +'<div class="msgtxt'+(aberto?" aberto":"")+'">'+esc(txt)+"</div>"
   +'<div class="actions" style="margin-top:10px"><button class="btn ghost small" type="button" data-mais="'+m.id+'">'+(aberto?"Recolher":"Ver mensagem completa")+"</button></div>"
   +(falta.length?'<div class="faltam">Falta preencher nos Dados do caso: '+esc(falta.join(", "))+"</div>":"")
-  +'<div class="actions"><button class="btn" type="button" data-copia-msg="'+m.id+'" style="flex:1">Copiar mensagem</button>'
+  +'<div class="actions"><button class="btn" type="button" data-copia-msg="'+m.id+'" style="flex:1">Copiar p/ WhatsApp</button>'
+  +'<button class="btn whats" type="button" data-whats-msg="'+m.id+'" style="flex:1">Abrir no WhatsApp</button>'
   +'<button class="btn small '+(env?"ghost":"green")+'" type="button" data-enviada="'+m.id+'">'+(env?"Enviada ✓ (desmarcar)":"Marcar enviada")+"</button></div></article>";
 }
 function bindCards(){
- bindLista("[data-copia-msg]",function(id){copiar(textoMsg(POR_ID[id]),"Mensagem copiada. Cole no WhatsApp ou e-mail.");});
+ bindLista("[data-copia-msg]",function(id){registrarRecente(id);copiar(textoMsg(POR_ID[id]),"Mensagem copiada. Cole no WhatsApp ou e-mail.");});
+ bindLista("[data-whats-msg]",function(id){registrarRecente(id);
+  window.open("https://wa.me/?text="+encodeURIComponent(textoMsg(POR_ID[id]))," _blank".trim(),"noopener");
+  toast("WhatsApp aberto com a mensagem pronta. Escolha o contato e confira antes de enviar.");});
  bindLista("[data-mais]",function(id){abertos[id]=!abertos[id];render();});
  bindLista("[data-fav]",function(id){var i=estado.favoritas.indexOf(id);if(i>=0)estado.favoritas.splice(i,1);else estado.favoritas.push(id);render();});
  bindLista("[data-enviada]",function(id){
   var i=estado.enviadas.indexOf(id);
   if(i>=0){estado.enviadas.splice(i,1);toast("Marca de enviada retirada.");}
   else{estado.enviadas.push(id);var m=POR_ID[id],agora=new Date();
+   registrarRecente(id);
    estado.envios.unshift({id:id,titulo:m.titulo,cat:NOME_ABA[m.tab]+" · "+m.cat,dest:bruto("adv")||bruto("ass")||"",data:hojeISO(),hora:pad(agora.getHours())+":"+pad(agora.getMinutes())});
    toast("Registrada no Histórico de envios.");}
   render();});
@@ -1340,31 +1463,33 @@ function docsChecklistHtml(){
 }
 function centralToolsHtml(tab){
  return '<div class="central-tools"><div class="grow"><label for="msgBuscaInput">Buscar pela situação (o que a pessoa fala)</label>'
- +'<input type="search" id="msgBuscaInput" placeholder="Ex.: advogado não responde, documentos, áudio…" value="'+esc(msgBusca[tab]||'')+'"></div>'
+ +'<input type="search" id="msgBuscaInput" placeholder="1 palavra basta: sumiu, papéis, áudio, cobrar…" value="'+esc(msgBusca[tab]||'')+'"></div>'
  +'<div><label>Tom da mensagem</label><div class="tom-box">'
  +'<button type="button" data-tom="formal" class="'+(tomMsg==='formal'?'on':'')+'">Formal</button>'
  +'<button type="button" data-tom="cordial" class="'+(tomMsg==='cordial'?'on':'')+'">Cordial</button></div></div></div>'
- +'<p class="sub">Dados do caso (ao lado) entram sozinhos. Copiar é 1 clique, para WhatsApp ou e-mail. ★ favorita fica no topo. “Marcar enviada” grava no histórico.</p>';
+ +'<p class="sub">Dados do caso entram sozinhos. Busca entende o jeito que a pessoa fala e põe a mensagem certa primeiro. Copiar ou abrir no WhatsApp é 1 toque. ★ favoritas e recentes ficam no topo e salvam sozinhas.</p>';
 }
 function filtraMsgs(tab,doTab){
- var q=(msgBusca[tab]||'').toLowerCase().trim();
- return doTab.filter(function(m){return catFiltro[tab]==="Todas"||m.cat===catFiltro[tab];})
-  .filter(function(m){if(!q)return true;return (m.titulo+' '+m.cat+' '+(m.pede||'')+' '+(SITUACOES[m.id]||'')+' '+m.build(V())).toLowerCase().indexOf(q)>=0;})
-  .sort(function(a,b){return (estado.favoritas.indexOf(b.id)>=0?1:0)-(estado.favoritas.indexOf(a.id)>=0?1:0);});
+ var lista=doTab.filter(function(m){return catFiltro[tab]==="Todas"||m.cat===catFiltro[tab];});
+ return ordenarMsgs(lista,msgBusca[tab]||'');
 }
 function viewMensagens(tab){
  if(tab==="forum")return viewForum();
  var info=INFO_ABA[tab],doTab=MSGS.filter(function(m){return m.tab===tab;});
  var cats=["Todas"];doTab.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat);});
- var lista=filtraMsgs(tab,doTab);
- var favs=lista.filter(function(m){return estado.favoritas.indexOf(m.id)>=0;});
- var resto=lista.filter(function(m){return estado.favoritas.indexOf(m.id)<0;});
+ var lista=filtraMsgs(tab,doTab),buscando=!!String(msgBusca[tab]||'').trim();
+ var favs=buscando?[]:lista.filter(function(m){return estado.favoritas.indexOf(m.id)>=0;});
+ var recs=buscando?[]:lista.filter(function(m){return estado.favoritas.indexOf(m.id)<0&&estado.recentes.indexOf(m.id)>=0;});
+ var resto=lista.filter(function(m){return favs.indexOf(m)<0&&recs.indexOf(m)<0;});
  return '<div class="card"><h2>'+info[0]+'</h2><p class="sub">'+info[1]+"</p>"+info[2]
   +centralToolsHtml(tab)
   +((tab==="atend"||tab==="recl")?docsChecklistHtml():"")
   +'<div class="chips">'+cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(catFiltro[tab]===c?"on":"")+'">'+esc(c)+"</button>";}).join("")+"</div>"
-  +(favs.length?'<h3 class="fav-titulo">★ Favoritas — mais usadas</h3><div class="grid">'+favs.map(function(m){return cardMsg(m,false);}).join("")+'</div><h3 class="fav-titulo">Todas</h3>':"")
-  +((favs.length?resto:lista).length?'<div class="grid">'+(favs.length?resto:lista).map(function(m){return cardMsg(m,false);}).join("")+"</div>":'<div class="empty">Nenhuma mensagem com essa busca. Tente outra palavra da situação.</div>')
+  +(favs.length?'<h3 class="fav-titulo">★ Favoritas — mais usadas</h3><div class="grid">'+favs.map(function(m){return cardMsg(m,false);}).join("")+"</div>":"")
+  +(recs.length?'<h3 class="fav-titulo">Usadas há pouco</h3><div class="grid">'+recs.map(function(m){return cardMsg(m,false);}).join("")+"</div>":"")
+  +((favs.length||recs.length)?'<h3 class="fav-titulo">Todas</h3>':"")
+  +(resto.length?'<div class="grid">'+resto.map(function(m,i){return cardMsg(m,false,buscando&&i===0);}).join("")+"</div>"
+    :(buscando?'<div class="empty">Nenhuma mensagem com essa busca. Tente 1 palavra da situação: sumiu, papéis, áudio, cobrar.</div>':""))
   +"</div>";
 }
 /* ===== Fórum completo (demanda do fórum incorporada) ===== */
@@ -1442,7 +1567,7 @@ function viewForum(){
   var lista=filtraMsgs('forum',doTab);
   corpo='<h3>Mensagens para o Fórum</h3>'+centralToolsHtml('forum')
   +'<div class="chips">'+cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(catFiltro.forum===c?"on":"")+'">'+esc(c)+"</button>";}).join("")+"</div>"
-  +(lista.length?'<div class="grid">'+lista.map(function(m){return cardMsg(m,false);}).join("")+"</div>":'<div class="empty">Nenhuma mensagem com essa busca.</div>');
+  +(lista.length?'<div class="grid">'+lista.map(function(m,i){return cardMsg(m,false,!!String(msgBusca.forum||'').trim()&&i===0);}).join("")+"</div>":'<div class="empty">Nenhuma mensagem com essa busca.</div>');
  }else if(forumSecao==='emails'){
   corpo='<h3>E-mails institucionais — UPJ Cível e Família</h3><p class="sub">Unidade de Processamento Judicial de Santana de Parnaíba. Copiar ou abrir e-mail em 1 clique.</p>'
   +blocoContatos(CONTATOS.slice(1));
@@ -1466,7 +1591,7 @@ function viewForum(){
   +'<label for="criterioBusca">Buscar nos critérios</label><input type="search" id="criterioBusca" placeholder="Ex.: inventário, gênero, patrimonial…"><div id="criterioResultado" class="sub" style="margin-top:10px"></div>';
  }else if(forumSecao==='historico'){
   var listaH=estado.envios.filter(function(e){return String(e.cat).indexOf('Fórum')>=0;});
-  corpo='<h3>Histórico de respostas ao Fórum</h3><p class="sub">Respostas salvas e mensagens do Fórum marcadas como enviadas, nesta sessão. Guarde com o backup.</p>'
+  corpo='<h3>Histórico de respostas ao Fórum</h3><p class="sub">Respostas salvas e mensagens do Fórum marcadas como enviadas. Salvam sozinhas neste aparelho, sem o texto com dados do caso.</p>'
   +(listaH.length?listaH.map(function(e){return '<div class="hist-item"><div class="grow"><div class="ag-titulo">'+esc(e.titulo)+'</div><div class="meta">'+fmtData(e.data)+' às '+esc(e.hora)+' · '+esc(e.cat)+(e.dest?' · Para: '+esc(e.dest):'')+'</div>'+(e.texto?'<div class="msgtxt" style="margin-top:8px">'+esc(e.texto)+'</div>':'')+'</div>'+(e.texto?'<button class="btn ghost small" type="button" data-copy="'+esc(e.texto)+'">Copiar</button>':'')+'</div>';}).join('')
    :'<div class="empty">Nenhuma resposta salva ainda. Gere uma resposta e toque em “Salvar no histórico”.</div>')
   +'<div class="actions"><button class="btn ghost" type="button" data-ir="hist">Ver histórico geral</button></div>';
@@ -1530,17 +1655,26 @@ function viewContatos(){
 
 /* ===== Busca global ===== */
 function viewBusca(){
- var q=buscaQ.toLowerCase(),v=V();
- var msgs=MSGS.filter(function(m){return (m.titulo+" "+(m.pede||"")+" "+(SITUACOES[m.id]||"")+" "+NOME_ABA[m.tab]+" "+m.build(v)).toLowerCase().indexOf(q)>=0;});
- var forumHit=/depoimento|inventario|inventário|alvara|alvará|curador|dol|criterio|critério|presuncao|presunção|upj|gerar resposta|demanda do forum|demanda do fórum/.test(q);
+ var msgs=ordenarMsgs(MSGS,buscaQ).slice(0,12);
+ var forumHit=/depoimento|inventario|alvara|curador|dol|criterio|presuncao|upj|gerar resposta|demanda do forum|juiz|crianca|vitima|falecido/.test(borboNorm(buscaQ));
  var conts=[];
- CONTATOS.forEach(function(g){g.itens.forEach(function(it){if((g.grupo+" "+it.rot+" "+it.val+" "+(it.sub||"")).toLowerCase().indexOf(q)>=0)conts.push({grupo:g.grupo,it:it});});});
- $("buscaInfo").textContent=(msgs.length+conts.length)+" resultado(s) para “"+buscaQ+"”";
- return '<div class="card"><h2>Resultados da busca</h2><p class="sub">Mensagens de todas as abas e telefones/endereços que combinam com “'+esc(buscaQ)+'”. Cada cartão mostra a aba de origem.</p>'
+ CONTATOS.forEach(function(g){g.itens.forEach(function(it){
+  var nota=pontuaTexto(g.grupo+" "+it.rot+" "+it.val+" "+(it.sub||""),buscaQ);
+  if(borboNorm(it.val).indexOf(borboNorm(buscaQ))>=0&&borboNorm(buscaQ).length>2)nota+=12;
+  if(nota>0)conts.push({grupo:g.grupo,it:it,nota:nota});});});
+ conts.sort(function(a,b){return b.nota-a.nota;});conts=conts.slice(0,8);
+ var tarefas=[];
+ estado.prioridades.forEach(function(p){if(pontuaTexto(p.texto,buscaQ)>0)tarefas.push({rot:"Demanda do dia",txt:p.texto+(p.feito?" (concluída)":"")});});
+ estado.agenda.forEach(function(x){if(pontuaTexto(x.titulo+" "+x.tipo,buscaQ)>0)
+  tarefas.push({rot:"Agenda · "+fmtData(x.data)+(x.hora?" às "+x.hora:""),txt:x.titulo+(x.feito?" (concluída)":"")});});
+ $("buscaInfo").textContent=(msgs.length+conts.length+tarefas.length)+" resultado(s) para “"+buscaQ+"” — o mais provável vem primeiro";
+ return '<div class="card"><h2>Resultados da busca</h2><p class="sub">Entendo o jeito que a pessoa fala: “sumiu”, “papéis”, “cobrar”, “onde fica”. A mensagem certa vem primeiro.</p>'
+  +(tarefas.length?"<h3>Suas tarefas e prazos</h3>"+tarefas.map(function(t){return '<div class="contato"><div class="origem">'+esc(t.rot)+'</div><div class="ag-titulo">'+esc(t.txt)+'</div></div>';}).join("")
+   +'<div class="actions"><button class="btn small" type="button" data-ir="agenda">Abrir agenda</button></div>':"")
   +(conts.length?"<h3>Telefones, endereços e e-mails</h3>"+conts.map(function(c){return '<div class="contato"><div class="origem">'+esc(c.grupo)+"</div>"+linhaContato(c.it)+"</div>";}).join(""):"")
   +(forumHit?'<div class="aviso"><b>Demanda do Fórum:</b> depoimento especial, inventário, curador, gerar resposta, critérios e e-mails UPJ estão na área Fórum.<div class="actions"><button class="btn small" type="button" data-ir="forum">Abrir Fórum completo</button></div></div>':"")
-  +(msgs.length?"<h3>Mensagens</h3>"+'<div class="grid">'+msgs.map(function(m){return cardMsg(m,true);}).join("")+"</div>":"")
-  +(!msgs.length&&!conts.length?'<div class="empty">Nada encontrado. Tente outra palavra: curador, token, documentos, Fórum, 4154…</div>':"")
+  +(msgs.length?"<h3>Mensagens</h3>"+'<div class="grid">'+msgs.map(function(m,i){return cardMsg(m,true,i===0);}).join("")+"</div>":"")
+  +(!msgs.length&&!conts.length&&!tarefas.length?'<div class="empty">Nada encontrado. Tente 1 palavra: sumiu, papéis, token, cobrar, 4154…</div>':"")
   +"</div>";
 }
 
@@ -1548,7 +1682,7 @@ function viewBusca(){
 function viewEmail(){
  var t=textoEmail();
  return '<div class="card"><h2>E-mail padronizado — Outlook</h2>'
-  +'<p class="sub">Escolha o modelo, preencha o destinatário e copie ou abra no Outlook. Confira o texto antes de enviar.</p>'
+  +'<p class="sub">Escolha o modelo e copie ou abra no Outlook. Os Dados do caso (nome, processo, vara, advogado) entram sozinhos na prévia. CPF não entra. Confira antes de enviar.</p>'
   +'<div class="row"><div><label for="emDest">Nome do destinatário (opcional)</label><input type="text" id="emDest" value="'+esc(emState.dest)+'" placeholder="Ex.: Dr(a). Maria da Silva"></div>'
   +'<div><label for="emPara">E-mail do destinatário (opcional)</label><input type="email" id="emPara" value="'+esc(emState.para)+'" placeholder="nome@exemplo.com"></div></div>'
   +'<label for="emAssunto">Assunto (opcional, troca o padrão)</label><input type="text" id="emAssunto" value="'+esc(emState.assunto)+'">'
@@ -1578,7 +1712,7 @@ function bindEmail(){
 /* ===== Histórico ===== */
 function viewHist(){
  return '<div class="card"><h2>Histórico de envios</h2>'
-  +'<p class="sub">Registro de cada mensagem marcada como “Enviada”, com data, hora e destinatário (advogado ou assistido dos Dados do caso). Guarde com o backup do painel.</p>'
+  +'<p class="sub">Registro de cada mensagem marcada como “Enviada”, com data, hora e destinatário (advogado ou assistido dos Dados do caso). Salva sozinho neste aparelho; o backup continua para trocar de aparelho.</p>'
   +'<div class="actions" style="margin:0 0 8px"><button class="btn" type="button" id="btnExportHist">Exportar .txt</button>'
   +(confirmarLimparHist?'<button class="btn red" type="button" id="btnLimparHist2">Confirmar: limpar histórico</button><button class="btn ghost" type="button" id="btnLimparHistNao">Não limpar</button>'
     :'<button class="btn ghost" type="button" id="btnLimparHist">Limpar histórico</button>')+"</div>"
@@ -1670,7 +1804,7 @@ function viewAgenda(){
    +'<button class="btn ghost small" type="button" data-ag-edita="'+x.id+'">Editar</button>'
    +'<button class="btn ghost small" type="button" data-ag-apaga="'+x.id+'">Remover</button></div>';});
  return '<div class="card"><h2>Agenda — Demandas da Subseção</h2>'
-  +'<p class="sub">Anote as demandas do calendário da Subseção. Evite CPF e número completo de processo nas observações. Guarde com o backup do painel.</p>'
+  +'<p class="sub">Anote as demandas do calendário da Subseção. Evite CPF e número completo de processo nas observações. Salva sozinho neste aparelho; o backup continua para trocar de aparelho.</p>'
   +'<div class="stats"><div class="stat"><b>'+pend.filter(function(x){return x.data===h;}).length+"</b>para hoje</div>"
   +'<div class="stat"><b>'+pend.filter(function(x){return x.data>h&&x.data<=fim;}).length+"</b>próximos 7 dias</div>"
   +'<div class="stat'+(atras?" alerta":"")+'"><b>'+atras+"</b>atrasadas</div>"
@@ -1694,7 +1828,7 @@ function viewAgenda(){
 function bindAgenda(){
  function mostraAviso(){var a=avisoDia($("agData").value);$("agAviso").innerHTML=a?'<div class="aviso amber" style="margin-top:12px">'+esc(a)+"</div>":"";}
  $("agData").addEventListener("input",mostraAviso);mostraAviso();
- $("btnSalvarObs").addEventListener("click",function(){salvarObs=!salvarObs;render();toast(salvarObs?"Observações serão guardadas no backup.":"Observações não serão guardadas.");});
+ $("btnSalvarObs").addEventListener("click",function(){salvarObs=!salvarObs;render();toast(salvarObs?"Observações serão guardadas no salvar automático e no backup.":"Observações não serão guardadas.");});
  $("btnSalvarAg").addEventListener("click",function(){
   var data=$("agData").value,titulo=$("agTitulo").value.trim();
   if(!data||!titulo){toast("Preencha a data e a demanda.");return;}
@@ -1794,22 +1928,32 @@ function bindFerramentas(){
 /* ===== Início: modelos, próximo atendimento, 1 clique ===== */
 function viewInicio(){
  var h=hojeISO();
- var pend=estado.agenda.filter(function(x){return !x.feito&&x.data>=h;})
+ var pend=estado.agenda.filter(function(x){return !x.feito;})
   .sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;});
  var proxAg=pend[0],prox=proxima();
  var proxHtml=proxAg
   ?'<div class="ag-titulo">'+esc(proxAg.titulo)+'</div><div class="meta">'+fmtData(proxAg.data)+(proxAg.hora?" às "+esc(proxAg.hora):"")+" · "+esc(proxAg.tipo)+(proxAg.data===h?" · hoje":"")+"</div>"
   :prox?'<div class="ag-titulo">'+esc(prox.texto)+'</div><div class="meta">Próxima tarefa da demanda do dia.</div>'
   :'<div class="ag-titulo">Nenhum compromisso marcado.</div><div class="meta">Quando marcar na Agenda, o próximo aparece aqui.</div>';
- var modelos=[["bv","Boas-vindas ao atendimento"],["doc_san","Documentos para a triagem em Santana"],
-  ["cob1","Solicitar retorno ao advogado"],["doc_pira","Documentos — Pirapora (CIC)"],["aguardo","Aguardando retorno"]];
- return '<section class="card"><div class="card-cab"><h2>Modelos de mensagem</h2>'
+ var urgentes=agendaUrgente().slice().sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;});
+ var alertaHtml=urgentes.length?'<section class="alerta-prazo" role="alert"><h2>Prazo pedindo atenção</h2>'
+  +'<div>'+urgentes.filter(function(x){return x.data<h;}).length+' atrasada(s) · '+urgentes.filter(function(x){return x.data===h;}).length+' para hoje</div><ul>'
+  +urgentes.slice(0,4).map(function(x){return "<li>"+esc(x.titulo)+" — "+(x.data<h?"atrasada desde "+fmtData(x.data):"hoje"+(x.hora?" às "+esc(x.hora):""))+"</li>";}).join("")
+  +'</ul><div class="actions"><button class="btn red" type="button" data-ir="agenda">Abrir agenda e resolver</button></div></section>':"";
+ var padrao=["bv","doc_san","cob1","doc_pira","aguardo"],idsModelos=[];
+ estado.favoritas.concat(estado.recentes).concat(padrao).forEach(function(id){
+  if(POR_ID[id]&&idsModelos.indexOf(id)<0&&idsModelos.length<5)idsModelos.push(id);});
+ var modelos=idsModelos.map(function(id){return[id,POR_ID[id].titulo];});
+ return alertaHtml+'<section class="card"><div class="card-cab"><h2>Modelos de mensagem</h2>'
   +'<button type="button" class="ver-todos" data-ir="atend">Ver todos</button></div>'
   +modelos.map(function(mo){var m=POR_ID[mo[0]];if(!m)return"";
     var falta=faltam(m.needs);
     return '<div class="modelo-linha">'+selo(m.tab)
-     +'<div class="grow"><b>'+esc(mo[1])+'</b><span>'+NOME_ABA[m.tab]+(falta.length?" · falta: "+esc(falta.join(", ")):"")+"</span></div>"
-     +'<button class="btn small" type="button" data-copia-msg="'+m.id+'">Copiar</button></div>';}).join("")
+     +'<div class="grow"><b>'+esc(mo[1])+'</b><span>'+NOME_ABA[m.tab]
+     +(estado.favoritas.indexOf(m.id)>=0?" · ★ favorita":estado.recentes.indexOf(m.id)>=0?" · usada há pouco":"")
+     +(falta.length?" · falta: "+esc(falta.join(", ")):"")+"</span></div>"
+     +'<button class="btn small" type="button" data-copia-msg="'+m.id+'">Copiar</button>'
+     +'<button class="btn small whats" type="button" data-whats-msg="'+m.id+'">WhatsApp</button></div>';}).join("")
   +"</section>"
   +'<section class="card"><h2>Próximo atendimento</h2><div class="prox-atend">'+selo("agenda")
   +'<div class="grow">'+proxHtml+'</div>'
@@ -1831,6 +1975,7 @@ function viewInicio(){
 
 /* ===== Render geral ===== */
 function render(){
+ agendarSalvar();
  capturarRascunhos();
  renderPainel();
  $("moduloAtual").textContent=nomeModulo(moduloAtual);document.querySelector(".trabalho-topo").style.display=moduloAtual==="inicio"?"none":"";$("migalhas").style.display=moduloAtual==="inicio"?"none":"";
@@ -1875,7 +2020,7 @@ $("buscaGlobal").addEventListener("input",function(){
  if(!buscaQ){$("buscaInfo").textContent="";if(moduloAtual==="busca")moduloAtual="inicio";render();return;}
  moduloAtual="busca";render();
 });
-$("foco").addEventListener("input",function(){estado.foco=this.value;});
+$("foco").addEventListener("input",function(){estado.foco=this.value;agendarSalvar();});
 function adicionarTarefa(){
  var v=$("novaPrio").value.trim();if(!v){toast("Escreva a tarefa primeiro.");return;}
  estado.prioridades.push({id:proximoId++,texto:v,feito:false});$("novaPrio").value="";render();
@@ -1884,9 +2029,7 @@ $("addPrio").addEventListener("click",adicionarTarefa);
 $("novaPrio").addEventListener("keydown",function(e){if(e.key==="Enter")adicionarTarefa();});
 $("btnBackup").addEventListener("click",function(){
  estado.foco=$("foco").value;
- var dados={versao:4,data:hojeISO(),foco:estado.foco,prioridades:estado.prioridades,agenda:estado.agenda,
-  enviadas:estado.enviadas,envios:estado.envios,favoritas:estado.favoritas,passos:estado.passos,
-  triagemFeitos:estado.triagemFeitos,cotacaoFeitos:estado.cotacaoFeitos,notas:estado.notas,checks:estado.checks,docsFeitos:estado.docsFeitos,salvarObs:salvarObs};
+ var dados=dadosSalvar();dados.data=hojeISO();
  baixar("backup-painel-premium-cassia-"+hojeISO()+".json",JSON.stringify(dados,null,2),"application/json");
  toast("Backup baixado. Guarde esse arquivo. Sem CPF nele.");});
 $("btnAbrir").addEventListener("click",function(){$("fileBackup").click();});
@@ -1896,11 +2039,9 @@ $("fileBackup").addEventListener("change",function(){
  reader.onload=function(){
   try{var d=JSON.parse(reader.result);
    if(!Array.isArray(d.agenda)&&!Array.isArray(d.prioridades))throw new Error("formato");
-   ["foco","prioridades","agenda","enviadas","envios","favoritas","passos","triagemFeitos","cotacaoFeitos","notas","checks","docsFeitos"]
-    .forEach(function(k){if(d[k]!==undefined)estado[k]=d[k];});
-   if(d.salvarObs!==undefined)salvarObs=d.salvarObs;
+   if(!aplicarDados(d))throw new Error("formato");
    $("foco").value=estado.foco||"";agEditId=null;editandoPrio=null;rascunhos={};render();
-   toast("Backup aberto. Tudo voltou.");
+   salvarAuto();toast("Backup aberto. Tudo voltou e já salvou neste aparelho.");
   }catch(e){toast("Esse arquivo não é um backup do painel.");}};
  reader.readAsText(f);this.value="";});
 /* ===== Agente borboletude: interno, gratuito, sem login e sem API =====
@@ -1931,8 +2072,10 @@ function borboRespMsg(m,intro){
  var texto=(intro||("Achei na base do painel: "+m.titulo+" (aba "+NOME_ABA[m.tab]+")."))
   +(falta.length?"\n\nFalta preencher nos Dados do caso: "+falta.join(", ")+". Por enquanto a mensagem vai com [colchetes] nesses pontos.":"")
   +"\n\nMensagem pronta para copiar:";
- return{texto:texto,copia:m.build(V()),copiaRotulo:"Copiar mensagem",
-  acoes:[borboActMod(m.tab,"Abrir "+NOME_ABA[m.tab])]};}
+ registrarRecente(m.id);
+ return{texto:texto,copia:textoMsg(m),copiaRotulo:"Copiar mensagem",
+  acoes:[{rotulo:"Abrir no WhatsApp",tipo:"link",novaAba:true,valor:"https://wa.me/?text="+encodeURIComponent(textoMsg(m))},
+         borboActMod(m.tab,"Abrir "+NOME_ABA[m.tab])]};}
 function borboRespDemanda(){
  var total=estado.prioridades.length,feitas=estado.prioridades.filter(function(p){return p.feito;}).length;
  var pct=total?Math.round(feitas/total*100):0,prox=proxima(),urg=agendaUrgente();
@@ -1954,21 +2097,8 @@ function borboRespDemanda(){
  if(futuras.length)linhas.push("Próximos prazos: "+futuras.map(function(x){
   return x.titulo+" — "+fmtData(x.data)+(x.hora?" às "+x.hora:"");}).join(" · "));
  return{texto:linhas.join("\n\n"),acoes:[borboActMod("agenda","Abrir agenda")]};}
-function borboBuscarMsg(q){
- var parar={a:1,o:1,e:1,de:1,da:1,do:1,das:1,dos:1,para:1,pra:1,que:1,qual:1,como:1,me:1,manda:1,mande:1,quero:1,preciso:1,mensagem:1,texto:1,pronta:1,pronto:1,um:1,uma:1,no:1,na:1,em:1,ao:1,aos:1,por:1,com:1,sem:1,se:1};
- var tokens=q.split(" ").filter(function(t){return t.length>2&&!parar[t];});
- if(!tokens.length)return null;
- var v=V(),melhor=null,melhorNota=0,melhorTitulo=false;
- MSGS.forEach(function(m){
-  var titulo=borboNorm(m.titulo),meta=borboNorm(m.cat+" "+(m.pede||"")+" "+NOME_ABA[m.tab]),
-      corpo=borboNorm(m.build(v)),nota=0,tituloHit=false;
-  tokens.forEach(function(t){
-   if(titulo.indexOf(t)>=0){nota+=3;tituloHit=true;}
-   else if(meta.indexOf(t)>=0)nota+=2;
-   else if(corpo.indexOf(t)>=0)nota+=1;});
-  if(nota>melhorNota){melhorNota=nota;melhor=m;melhorTitulo=tituloHit;}});
- if(melhor&&(melhorNota>=3||(melhorNota>=2&&melhorTitulo)))return melhor;
- return null;}
+function borboBuscarMsg(q){var lista=ordenarMsgs(MSGS,q);
+ return (lista.length&&pontuaMsg(lista[0],q)>=6)?lista[0]:null;}
 function borboResponder(pergunta){
  var q=borboNorm(pergunta);
  if(/\d{3}\.\d{3}\.\d{3}-\d{2}/.test(pergunta))
@@ -1977,7 +2107,12 @@ function borboResponder(pergunta){
   return{texto:"Não precisa de login nem de ficar conectada comigo no computador.\n\nEu rodo dentro desta página, usando só a base do painel. Abriu o painel no celular ou no computador do trabalho, eu já funciono: sem senha, sem chave, sem custo e sem enviar dado para fora.\n\nMeu limite: só respondo o que está na base do painel. O que não estiver aqui, eu falo que não achei."};
  if(borboTem(q,["ajuda","o que voce faz","o que sabe","quem e voce","como funciona"])||q.split(" ").length<=3&&borboTem(q,["oi","ola","bom dia","boa tarde","boa noite","borboletude"]))
   return{texto:"Oi, sorriso. Sou a borboletude, o agente dentro do Painel Premium da Cassia.\n\nPergunte simples, do seu jeito:\n— qual o telefone do fórum?\n— endereço de Pirapora\n— monta a cobrança do advogado\n— qual a próxima demanda?\n— como orienta reclamação?\n— passo a passo do DOL curador\n— e-mail de documentos\n\nEntrego pronto para copiar e abro o módulo certo. Sem login, sem custo."};
- if(borboTem(q,["proxima demanda","proxima tarefa","demanda do dia","progresso","quanto falta","o que falta hoje","prazo","prazos","agenda hoje","atrasad","vencendo","vencido hoje"]))
+ if(borboTem(q,["sumiu","desapareceu","ignorando","nao responde","nao atende","nao fala"])){
+  if(borboTem(q,["cobrar","cobranca","mensagem para o advogado","falar com o advogado"]))
+   return borboRespMsg(POR_ID.cob2,"Advogado sem responder: montei a 2ª cobrança com os Dados do caso:");
+  return borboRespMsg(POR_ID.recB,"Advogado sumiu/sem contato: peça o relato por escrito das tentativas:");}
+ if(borboTem(q,["proxima demanda","proxima tarefa","demanda do dia","progresso","quanto falta","o que falta hoje","agenda hoje","atrasad","vencendo","vencido hoje"])
+   ||(borboTem(q,["prazo","prazos"])&&!borboTem(q,["cobranca","cobrar","advogado","audiencia"])))
   return borboRespDemanda();
  /* Reclamação: só presencial */
  if(borboTem(q,["reclamacao","reclamar","reclamando"])){
@@ -2014,12 +2149,12 @@ function borboResponder(pergunta){
   if(borboTem(q,["documentos e dias","dias e documentos","os dois","ambos"]))chave="ambos";
   else if(borboTem(q,["lembrete","reforco","de novo"]))chave="reforco";
   else if(borboTem(q,["dias","horarios","horario"]))chave="dias";
-  var modelo=EM_MODELOS[chave];
-  return{texto:"Modelo de e-mail: "+modelo.nome+".\n"+modelo.desc+"\n\nPronto para copiar e colar no Outlook:",
-   copia:"Assunto: "+modelo.assunto+"\n\n"+modelo.corpo()+assinaturaEm(),copiaRotulo:"Copiar e-mail",
+  emState.modelo=chave;var modelo=EM_MODELOS[chave],tEm=textoEmail();
+  return{texto:"Modelo de e-mail: "+modelo.nome+".\n"+modelo.desc+"\nOs Dados do caso entram sozinhos, sem CPF.\n\nPronto para copiar e colar no Outlook:",
+   copia:"Assunto: "+tEm.assunto+"\n\n"+tEm.corpo,copiaRotulo:"Copiar e-mail",
    acoes:[{rotulo:"Abrir E-mail Outlook",tipo:"modulo",valor:"email",emModelo:chave}]};}
  /* Mensagens diretas conhecidas */
- if(borboTem(q,["documentos","documentacao","documento"])){
+ if(borboTem(q,["documentos","documentacao","documento","papel","papeis"])){
   if(borboTem(q,["pirapora"]))return borboRespMsg(POR_ID.doc_pira,"Documentos e endereço de Pirapora (CIC), só às sextas:");
   return borboRespMsg(POR_ID.doc_san,"Documentos e endereço de Santana de Parnaíba:");}
  if(borboTem(q,["avaliacao financeira","avaliacao vencida"]))
@@ -2120,9 +2255,8 @@ function borboResponder(pergunta){
 
 /* ===== Janela da borboletude ===== */
 var borboAberto=false,borboCopias=[],borboAcoes=[];
-var BORBO_SUGESTOES=["Qual o telefone do fórum?","Endereço de Pirapora","Monta a cobrança do advogado",
- "Qual a próxima demanda?","Como orienta reclamação?","Passo a passo DOL curador",
- "E-mail de documentos","Horário de Santana"];
+var BORBO_SUGESTOES=["Advogado sumiu","Quais papéis levar?","Qual o telefone do fórum?","Monta a cobrança do advogado",
+ "Qual a próxima demanda?","Como orienta reclamação?","Passo a passo DOL curador","Horário de Santana"];
 function borboAddBolha(quem,resp){
  var log=$("borboLog"),div=document.createElement("div");
  div.className="bolha "+quem;
@@ -2172,7 +2306,7 @@ $("borboLog").addEventListener("click",function(e){
  if(!ba)return;
  var a=borboAcoes[Number(ba.getAttribute("data-borbo-acao"))];if(!a)return;
  if(a.tipo==="pergunta")borboPerguntar(a.valor);
- else if(a.tipo==="link"){var link=document.createElement("a");link.href=a.valor;document.body.appendChild(link);link.click();link.remove();}
+ else if(a.tipo==="link"){var link=document.createElement("a");link.href=a.valor;if(a.novaAba){link.target="_blank";link.rel="noopener";}document.body.appendChild(link);link.click();link.remove();}
  else if(a.tipo==="modulo"){if(a.emModelo){emState.modelo=a.emModelo;emState.assunto="";}
   borboFechar();abrirModulo(a.valor);}});
 
@@ -2194,9 +2328,13 @@ function tickRelogio(){var d=new Date(),h=d.getHours();
  var dt=d.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"});
  $("dataTopo").textContent=dt;}
 tickRelogio();setInterval(tickRelogio,1000);
-function ajustaBusca(){$("buscaGlobal").placeholder=window.innerWidth<=640?"Buscar mensagens e contatos":"Buscar mensagens, contatos e tarefas";}
+function ajustaBusca(){$("buscaGlobal").placeholder=window.innerWidth<=640?"Buscar: sumiu, papéis, fórum…":"Buscar: sumiu, documentos, telefone do fórum…";}
 ajustaBusca();window.addEventListener("resize",ajustaBusca);
 window.addEventListener("scroll",function(){$("navMini").classList.toggle("visivel",window.scrollY>460);},{passive:true});
+carregarAuto();
+$("foco").value=estado.foco||"";
+window.addEventListener("beforeunload",function(){clearTimeout(salvarTimer);salvarAuto();});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){clearTimeout(salvarTimer);salvarAuto();}});
 validarCampos();
 render();
 
