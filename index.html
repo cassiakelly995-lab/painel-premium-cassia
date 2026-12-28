@@ -1,0 +1,1792 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Painel Premium da Cassia</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#081a3d;--navy2:#0b2a66;--cobalt:#0b57d0;--cobalt2:#1a73e8;--violet:#6d4bd8;
+  --sky:#e8f0fe;--sky2:#d3e3fd;--red:#b3261e;--red-soft:#fce8e6;
+  --green:#137333;--green-soft:#e6f4ea;--amber:#7a4d00;--amber-soft:#fef7e0;
+  --purple:#5b21b6;--purple-soft:#f0eaff;
+  --bg:#f4f7fc;--card:#ffffff;--surface2:#eef3fb;--ink:#101c30;--muted:#46597a;--line:#d7e2f2;
+  --shadow:0 1px 2px rgba(16,28,48,.06),0 8px 28px rgba(11,45,110,.08);
+  --shadow-lg:0 2px 6px rgba(16,28,48,.08),0 22px 48px rgba(11,45,110,.16);
+  --grad:linear-gradient(120deg,#0b57d0 0%,#1a73e8 52%,#6d4bd8 115%);
+  --radius:24px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#070f22;--card:#101c36;--surface2:#162544;--ink:#eef4ff;--muted:#b3c4e4;--line:#263d68;
+  --sky:#16294f;--sky2:#1d3564;--red-soft:#3a1518;--green-soft:#0f2b1d;--amber-soft:#33270a;--purple-soft:#2a1a4d;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.45),0 24px 52px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:18px;line-height:1.6;letter-spacing:.01em;
+  font-family:"Manrope","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 480px at 88% -8%,rgba(109,75,216,.14),transparent 62%),
+    radial-gradient(1000px 560px at -10% -12%,rgba(26,115,232,.16),transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+h1,h2,h3,.modulo,.assinatura{font-family:"Sora","Manrope","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cobalt2);outline-offset:3px;border-radius:10px}
+::selection{background:var(--sky2)}
+
+/* ===== Barra superior ===== */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:12px 22px;background:color-mix(in srgb,var(--card) 82%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border-bottom:1px solid var(--line)}
+.marca{display:flex;align-items:center;gap:13px;min-width:0}
+.marca .butterfly{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#0b2a66,#0b57d0 60%,#6d4bd8);box-shadow:0 10px 24px rgba(11,87,208,.35)}
+.marca .nome{font-family:"Sora",sans-serif;font-size:23px;font-weight:800;line-height:1.12;white-space:nowrap}
+.marca .nome span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca .sub2{font-size:14.5px;color:var(--muted);font-weight:700;line-height:1.25}
+.busca-topo{flex:1 1 340px;max-width:640px;margin:0 auto;position:relative}
+.busca-topo svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.busca-topo input[type=search]{width:100%;min-height:60px;border:2px solid transparent;border-radius:999px;
+  background:var(--surface2);padding:12px 24px 12px 56px;font-size:18.5px;box-shadow:inset 0 0 0 1px var(--line);
+  transition:background .2s,border-color .2s,box-shadow .2s}
+.busca-topo input[type=search]::placeholder{color:var(--muted)}
+.busca-topo input[type=search]:focus{outline:none;background:var(--card);border-color:var(--cobalt2);
+  box-shadow:0 0 0 4px rgba(26,115,232,.18),var(--shadow)}
+#buscaInfo{font-size:15px;font-weight:800;color:var(--cobalt);text-align:center;min-height:0;margin-top:2px}
+@media(prefers-color-scheme:dark){#buscaInfo{color:#9fc2f7}}
+.relogio-box{text-align:right;flex:0 0 auto}
+.relogio-box .hora{font-family:"Sora",sans-serif;font-size:29px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.relogio-box .dia{font-size:14.5px;color:var(--muted);font-weight:700;text-transform:capitalize;line-height:1.3}
+
+/* ===== Estrutura ===== */
+.app{display:grid;grid-template-columns:424px minmax(0,1fr);align-items:start;max-width:1760px;margin:0 auto}
+aside.painel{position:sticky;top:86px;height:calc(100dvh - 86px);overflow-y:auto;overscroll-behavior:contain;
+  padding:20px 18px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+main.trabalho{min-width:0;padding:24px 28px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.trabalho-in{max-width:1060px;margin:0 auto}
+
+/* ===== Herói / contadores ===== */
+.painel-topo{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:24px 22px 20px;margin-bottom:16px;
+  background:linear-gradient(155deg,#061636 0%,#0b2a66 48%,#0b57d0 88%,#6d4bd8 130%);
+  box-shadow:0 20px 44px rgba(8,26,61,.35)}
+.painel-topo::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-110px;top:-130px;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);pointer-events:none}
+.rotulo{font-size:14px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:#9fc2f7;margin:0 0 10px}
+.identidade{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.identidade .butterfly{width:64px;height:64px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.35);
+  border-radius:20px;display:grid;place-items:center;flex:0 0 auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.identidade h1{margin:0;font-size:31px;line-height:1.1}
+.role{margin:4px 0 0;font-size:15.5px;color:#cfe2ff;line-height:1.4;font-weight:600}
+.data-hoje{margin:16px 0 2px;font-size:18px;font-weight:800;position:relative;z-index:1}
+.lema{margin:0 0 16px;font-size:17px;color:#dbe9ff;position:relative;z-index:1}.lema b{color:#ffb3c0}
+.mini-contadores{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.mini{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);border-radius:18px;padding:12px 6px;text-align:center;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .18s,background .18s}
+.mini:hover{transform:translateY(-2px);background:rgba(255,255,255,.19)}
+.mini .n{font-family:"Sora",sans-serif;font-size:30px;font-weight:800;line-height:1.12}
+.mini .t{font-size:13.5px;color:#dbe9ff;line-height:1.3;font-weight:700}
+.mini.alert{background:linear-gradient(145deg,#d93025,#b3261e);border-color:rgba(255,255,255,.5)}
+
+/* ===== Blocos e cartões ===== */
+.bloco,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card{padding:28px}
+.bloco h2{margin:0 0 4px;font-size:23px;line-height:1.2}
+.card h2{margin:0 0 6px;font-size:31px;line-height:1.16}
+.card h3{margin:30px 0 12px;font-size:23px}
+.sub{margin:0 0 14px;color:var(--muted);font-size:16.5px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],input[type=date],input[type=time],input[type=url],input[type=email],input[type=search],select,textarea{
+  width:100%;min-height:58px;border:2px solid var(--line);border-radius:16px;background:var(--surface2);
+  padding:12px 16px;font-size:18px;transition:border-color .18s,box-shadow .18s,background .18s}
+textarea{min-height:112px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--card);border-color:var(--cobalt2);box-shadow:0 0 0 4px rgba(26,115,232,.16)}
+input.inv{border-color:var(--red)}
+.erro{color:var(--red);font-size:15.5px;font-weight:800}
+@media(prefers-color-scheme:dark){.erro{color:#ff9d97}}
+
+/* ===== Botões Material ===== */
+.btn{min-height:56px;border-radius:999px;border:2px solid transparent;padding:10px 24px;font-size:18.5px;font-weight:800;
+  background:var(--grad);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 8px 20px rgba(11,87,208,.28);transition:transform .16s,box-shadow .16s,background .16s,opacity .16s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(11,87,208,.34)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.ghost{background:var(--sky);color:var(--cobalt);border-color:transparent;box-shadow:none}
+.btn.ghost:hover{background:var(--sky2)}
+@media(prefers-color-scheme:dark){.btn.ghost{color:#a8c7fa}}
+.btn.red{background:linear-gradient(135deg,#d93025,#b3261e);box-shadow:0 8px 20px rgba(179,38,30,.3)}
+.btn.green{background:linear-gradient(135deg,#1e8e3e,#137333);box-shadow:0 8px 20px rgba(19,115,51,.3)}
+.btn.small{min-height:50px;font-size:17px;padding:8px 18px}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px;min-width:0}
+
+/* ===== Navegação premium ===== */
+.atalhos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.atalhos button{min-width:0;min-height:96px;border:1.5px solid var(--line);background:var(--surface2);border-radius:20px;
+  font-size:16.5px;font-weight:800;padding:14px 10px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;line-height:1.25;overflow-wrap:anywhere;
+  transition:transform .16s,background .16s,border-color .16s,box-shadow .16s}
+.atalhos button svg{flex:0 0 auto;width:42px;height:42px;padding:9px;border-radius:14px;background:var(--sky);color:var(--cobalt);transition:background .16s,color .16s}
+@media(prefers-color-scheme:dark){.atalhos button svg{color:#a8c7fa}}
+.atalhos button:hover{transform:translateY(-2px);border-color:var(--sky2);box-shadow:var(--shadow)}
+.atalhos button.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 14px 30px rgba(11,87,208,.35)}
+.atalhos button.on svg{background:rgba(255,255,255,.22);color:#fff}
+.atalhos .badge{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;min-width:32px;height:32px;
+  display:grid;place-items:center;font-size:16px;padding:0 8px;flex:0 0 auto}
+.atalhos button.on .badge{background:#fff;color:var(--red)}
+.atalhos button.destaque{grid-column:1/-1;flex-direction:row;min-height:72px;font-size:19px;background:var(--sky);border-color:var(--sky2)}
+.atalhos button.destaque.on{background:var(--grad)}
+
+/* ===== Telefones rápidos ===== */
+.quick{border:1.5px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;background:var(--surface2);
+  transition:transform .16s,box-shadow .16s,border-color .16s}
+.quick:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--sky2)}
+.quick .q-t{font-weight:800;font-size:16.5px;color:var(--muted)}
+.quick .q-v{font-family:"Sora",sans-serif;font-size:25px;font-weight:800;color:var(--cobalt);overflow-wrap:anywhere;line-height:1.25}
+@media(prefers-color-scheme:dark){.quick .q-v{color:#a8c7fa}}
+.quick .q-a{font-size:16px;color:var(--muted);overflow-wrap:anywhere}
+
+/* ===== Demanda do dia ===== */
+.demanda-topo{display:flex;gap:18px;align-items:center}
+.anel{position:relative;width:104px;height:104px;flex:0 0 auto}
+.anel svg{transform:rotate(-90deg)}
+.anel .trilha{fill:none;stroke:var(--sky);stroke-width:11}
+.anel .valor{fill:none;stroke:url(#gradAnel);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.anel .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:"Sora",sans-serif;font-size:24px;font-weight:800}
+.progress{height:16px;background:var(--sky);border-radius:999px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--grad);border-radius:999px;transition:width .45s ease}
+.proxima{background:linear-gradient(140deg,var(--sky),var(--purple-soft));border:2px solid var(--sky2);border-radius:20px;padding:16px 18px;margin:14px 0}
+.proxima .rot{font-size:14px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--cobalt)}
+@media(prefers-color-scheme:dark){.proxima .rot{color:#a8c7fa}}
+.proxima .txt{font-size:21.5px;font-weight:800;line-height:1.35}
+.tarefa{border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;background:var(--card);
+  transition:transform .16s,box-shadow .16s,opacity .16s}
+.tarefa:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.tarefa.done{opacity:.62}.tarefa.done .tarefa-txt{text-decoration:line-through}
+.tarefa-linha{display:flex;gap:12px;align-items:flex-start}
+.tarefa-num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--sky);color:var(--cobalt);font-weight:800;display:grid;place-items:center;margin-top:2px}
+@media(prefers-color-scheme:dark){.tarefa-num{color:#a8c7fa}}
+.tarefa.done .tarefa-num{background:var(--green);color:#fff}
+.tarefa-txt{flex:1;font-size:19px;font-weight:700;padding-top:5px;overflow-wrap:anywhere;min-width:0}
+.tarefa-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.assinatura{font-weight:800;font-size:18.5px}
+.empty{border:2.5px dashed var(--sky2);border-radius:22px;padding:30px 22px;text-align:center;color:var(--muted);
+  background:linear-gradient(160deg,var(--surface2),var(--card));font-size:17.5px}
+.empty::before{content:"";display:block;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff 0 18%,transparent 19%),var(--grad);opacity:.9;
+  box-shadow:0 10px 22px rgba(11,87,208,.3)}
+.alertbox{background:var(--red-soft);border:2px solid var(--red);border-radius:20px;padding:16px 18px;margin-bottom:18px;font-weight:800}
+.okbox{background:var(--green-soft);border:2px solid var(--green);border-radius:20px;padding:14px 18px;margin-bottom:18px;font-weight:800}
+@media(prefers-color-scheme:dark){.okbox{color:#a6dab5}.alertbox{color:#ffb3ad}}
+
+/* ===== Tela de trabalho ===== */
+.trabalho-topo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:2px 0 20px}
+.trabalho-topo .rot{font-size:14px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--cobalt)}
+@media(prefers-color-scheme:dark){.trabalho-topo .rot{color:#a8c7fa}}
+.trabalho-topo .modulo{font-size:38px;font-weight:800;line-height:1.12}
+.agora{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:999px;padding:11px 20px;font-weight:800;font-size:16.5px;max-width:100%;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.agora::before{content:"";width:11px;height:11px;border-radius:50%;background:#1e8e3e;flex:0 0 auto;box-shadow:0 0 0 5px var(--green-soft)}
+.aviso{border:2px solid var(--sky2);background:var(--sky);border-radius:20px;padding:16px 18px;margin:0 0 18px;font-weight:600}
+.aviso.red{border-color:var(--red);background:var(--red-soft)}
+.aviso.amber{border-color:#e8a100;background:var(--amber-soft)}
+.caso-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:0 16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chips button{min-height:54px;padding:8px 22px;border-radius:999px;border:2px solid var(--line);background:var(--card);
+  font-weight:800;font-size:17.5px;color:var(--ink);transition:transform .15s,background .15s,color .15s,box-shadow .15s}
+.chips button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.chips button.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(11,87,208,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:18px}
+.msgcard{border:1.5px solid var(--line);border-radius:24px;padding:22px;background:var(--card);display:flex;flex-direction:column;
+  box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s}
+.msgcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--sky2)}
+.msgcard.enviada{border-color:var(--green);background:var(--green-soft)}
+.msgcard h3{margin:8px 0 10px;font-size:22px;line-height:1.3}
+.tag{display:inline-block;background:var(--sky);color:var(--cobalt);font-weight:800;border-radius:999px;padding:3px 15px;font-size:15.5px}
+@media(prefers-color-scheme:dark){.tag{color:#a8c7fa}}
+.tag.red{background:var(--red-soft);color:var(--red)}.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.green{background:var(--green-soft);color:var(--green)}.tag.purple{background:var(--purple-soft);color:var(--purple)}
+@media(prefers-color-scheme:dark){.tag.red{color:#ffb3ad}.tag.amber{color:#ffd98a}.tag.green{color:#a6dab5}.tag.purple{color:#cdb8ff}}
+.origem{font-weight:800;color:var(--cobalt);font-size:16px;margin-bottom:8px}
+@media(prefers-color-scheme:dark){.origem{color:#a8c7fa}}
+.pede{background:var(--amber-soft);border-radius:14px;padding:11px 15px;font-size:16.5px;margin:8px 0}
+.faltam{background:var(--red-soft);color:var(--red);border-radius:14px;padding:11px 15px;font-weight:800;font-size:16.5px;margin:8px 0}
+@media(prefers-color-scheme:dark){.faltam{color:#ffb3ad}}
+.msgtxt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:18px;padding:16px;font-size:17.5px;max-height:196px;overflow:hidden;position:relative;line-height:1.62}
+.msgtxt.aberto{max-height:none}
+.msgcard .actions{margin-top:auto;padding-top:16px}
+.star{margin-left:auto;background:none;border:none;font-size:31px;line-height:1;color:var(--muted);padding:4px 8px;transition:transform .15s,color .15s}
+.star:hover{transform:scale(1.15)}.star.on{color:#e8a100}
+.cardhead{display:flex;align-items:center;gap:8px}
+
+/* ===== Contatos em destaque ===== */
+.contato{border:1.5px solid var(--line);border-radius:24px;padding:8px 24px 22px;margin:18px 0;background:var(--card);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.contato:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.contato h3{margin:18px 0 8px;font-size:24px}
+.linha-contato{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1.5px solid var(--line);padding:15px 0}
+.linha-contato .lc-txt{flex:1 1 260px;min-width:0}
+.lc-rot{font-size:15px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.lc-val{font-family:"Sora",sans-serif;font-size:23px;font-weight:800;overflow-wrap:anywhere;line-height:1.35}
+.lc-val.end{font-family:"Manrope",sans-serif;font-size:19.5px}
+.lc-sub{color:var(--muted);font-size:16.5px}
+
+/* ===== Passos, prévias, estatísticas ===== */
+details.proc{border:1.5px solid var(--line);border-radius:24px;margin:16px 0;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+details.proc summary{cursor:pointer;font-size:21.5px;font-weight:800;padding:20px 22px;list-style:none;font-family:"Sora",sans-serif}
+details.proc summary::-webkit-details-marker{display:none}
+details.proc summary::after{content:"▾";float:right;color:var(--cobalt);margin-left:10px}
+details.proc[open] summary::after{content:"▴"}
+details.proc .prog{float:right;background:var(--sky);color:var(--cobalt);border-radius:999px;padding:2px 16px;font-size:17px;margin-left:10px}
+@media(prefers-color-scheme:dark){details.proc .prog{color:#a8c7fa}}
+.proc-body{padding:0 22px 22px}
+.step{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;background:var(--surface2);transition:opacity .16s}
+.step .num{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--sky);color:var(--cobalt);font-weight:800;font-size:20px;display:grid;place-items:center}
+@media(prefers-color-scheme:dark){.step .num{color:#a8c7fa}}
+.step.done .num{background:var(--green);color:#fff}
+.step.done .step-txt{text-decoration:line-through;opacity:.65}
+.step-txt{flex:1;font-size:18.5px;padding-top:9px;overflow-wrap:anywhere;min-width:0}
+.step-txt small{display:block;color:var(--muted);font-size:16.5px}
+.preview{background:var(--sky);border:2px solid var(--sky2);border-radius:20px;padding:20px;white-space:pre-wrap;
+  overflow-wrap:anywhere;min-height:150px;font-size:17.5px;line-height:1.65;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:14px;margin:16px 0}
+.stat{border:1.5px solid var(--line);border-radius:22px;padding:18px 14px;text-align:center;background:var(--surface2);font-weight:700}
+.stat b{display:block;font-family:"Sora",sans-serif;font-size:33px;line-height:1.2}
+.stat.destaque{grid-column:span 2;background:linear-gradient(140deg,var(--sky),var(--purple-soft));border-color:var(--sky2)}
+.stat.destaque b{font-size:25px}
+.stat.alerta{border-color:var(--red);background:var(--red-soft)}
+.meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));gap:16px}
+.mes{border:1.5px solid var(--line);border-radius:20px;padding:14px;background:var(--surface2)}
+.mes-t{font-weight:800;font-size:18.5px;text-align:center;margin-bottom:9px;font-family:"Sora",sans-serif}
+.mes-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:15px}
+.mes-g span{padding:6px 0;border-radius:9px}
+.mes-g .dsem{font-weight:800;color:var(--muted)}
+.mes-g .hol{background:var(--red-soft);color:var(--red);font-weight:800;cursor:pointer}
+.mes-g .hol.ponto{background:var(--amber-soft);color:var(--amber)}
+.mes-g .hol.estadual{background:var(--purple-soft);color:var(--purple)}
+.mes-g .hoje{outline:3px solid var(--cobalt2)}
+.fer-item,.ag-item,.hist-item{border:1.5px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;
+  display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;background:var(--card);box-shadow:var(--shadow);
+  transition:transform .16s,box-shadow .16s,opacity .16s}
+.fer-item:hover,.ag-item:hover,.hist-item:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.fer-item.passado,.ag-item.feito{opacity:.58}
+.ag-item.feito .ag-titulo{text-decoration:line-through}
+.ag-titulo{font-size:20.5px;font-weight:800;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:16.5px}
+.badge{display:inline-block;border-radius:999px;padding:2px 14px;font-size:15px;font-weight:800;background:var(--sky);color:var(--cobalt)}
+.badge.red{background:var(--red-soft);color:var(--red)}.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.green{background:var(--green-soft);color:var(--green)}.badge.purple{background:var(--purple-soft);color:var(--purple)}
+@media(prefers-color-scheme:dark){.badge{color:#a8c7fa}.badge.red{color:#ffb3ad}.badge.amber{color:#ffd98a}.badge.green{color:#a6dab5}.badge.purple{color:#cdb8ff}}
+.grow{flex:1 1 240px;min-width:0}
+#toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(110px);background:linear-gradient(135deg,#0b2a66,#0b57d0);color:#fff;
+  font-size:19px;font-weight:800;padding:16px 30px;border-radius:999px;z-index:60;transition:transform .28s cubic-bezier(.2,.9,.3,1.2);
+  box-shadow:0 18px 40px rgba(8,26,61,.4);max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== Agente borboletude (interno, sem login) ===== */
+.agente-bloco{background:linear-gradient(150deg,var(--sky),var(--purple-soft));border-color:var(--sky2)}
+.agente-bloco h2{display:flex;align-items:center;gap:10px}
+.agente-bloco .btn{width:100%}
+.borbo-fab{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;
+  display:inline-flex;align-items:center;gap:11px;min-height:68px;padding:10px 24px 10px 16px;border:none;border-radius:999px;
+  background:linear-gradient(135deg,#0b2a66,#0b57d0 58%,#6d4bd8);color:#fff;font-size:20px;font-weight:800;
+  box-shadow:0 18px 42px rgba(11,45,110,.42);transition:transform .18s,box-shadow .18s}
+.borbo-fab:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(11,45,110,.48)}
+.borbo-fab:active{transform:scale(.98)}
+.borbo-fab .borbo-fab-sub{display:block;font-size:13.5px;font-weight:700;color:#cfe2ff;line-height:1.2;text-align:left}
+.borbo-fundo{position:fixed;inset:0;background:rgba(6,18,44,.42);z-index:57;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.borbo-fundo.aberto{opacity:1;visibility:visible}
+.borbo-panel{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);z-index:58;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--card);border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(8,26,61,.3);
+  transform:translateX(106%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.85,.3,1),visibility .32s}
+.borbo-panel.aberto{transform:none;visibility:visible}
+.borbo-head{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:20px 20px 16px;color:#fff;
+  background:linear-gradient(145deg,#061636,#0b2a66 52%,#0b57d0 92%,#6d4bd8 135%)}
+.borbo-head .butterfly{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.14);
+  border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;flex:0 0 auto}
+.borbo-head h2{margin:0;font-size:27px;line-height:1.12}
+.borbo-head p{margin:3px 0 0;font-size:15.5px;font-weight:700;color:#cfe2ff;line-height:1.35}
+.borbo-fechar{margin-left:auto;flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.13);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center}
+.borbo-fechar:hover{background:rgba(255,255,255,.25)}
+.borbo-aviso{flex:0 0 auto;margin:14px 16px 0;background:var(--green-soft);border:1.5px solid var(--green);
+  border-radius:16px;padding:11px 15px;font-size:15.5px;font-weight:700;line-height:1.45}
+@media(prefers-color-scheme:dark){.borbo-aviso{color:#a6dab5}}
+.borbo-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bolha{max-width:94%;padding:15px 17px;border-radius:22px;font-size:17.5px;line-height:1.58;overflow-wrap:anywhere}
+.bolha .bolha-txt{white-space:pre-wrap}
+.bolha.eu{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:7px;box-shadow:0 10px 24px rgba(11,87,208,.3)}
+.bolha.ela{align-self:flex-start;background:var(--surface2);border:1.5px solid var(--line);border-bottom-left-radius:7px}
+.borbo-copia{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-size:16.5px;line-height:1.6;max-height:240px;overflow-y:auto}
+.bolha .actions{margin-top:12px}
+.bolha .actions .btn{min-height:52px;font-size:17px;padding:8px 19px}
+.borbo-sugestoes{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:6px 16px 4px}
+.borbo-sugestoes button{min-height:50px;padding:7px 12px;border-radius:999px;border:2px solid var(--sky2);
+  background:var(--sky);color:var(--cobalt);font-weight:800;font-size:15.5px;line-height:1.28;transition:transform .15s,background .15s}
+@media(prefers-color-scheme:dark){.borbo-sugestoes button{color:#a8c7fa}}
+.borbo-sugestoes button:hover{transform:translateY(-1px);background:var(--sky2)}
+.borbo-form{flex:0 0 auto;display:flex;gap:10px;align-items:stretch;
+  padding:12px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line)}
+.borbo-form input{flex:1 1 auto;min-width:0;border-radius:999px;padding-left:22px}
+.borbo-form .btn{flex:0 0 auto}
+@media(max-width:640px){
+  .borbo-fab{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:64px;font-size:19px;padding-right:20px}
+  .borbo-panel{top:auto;left:0;right:0;bottom:0;width:auto;height:min(94dvh,900px);border-left:none;overflow:hidden;
+    border-top:1px solid var(--line);border-radius:28px 28px 0 0;transform:translateY(106%)}
+  .borbo-head{padding:16px 16px 13px}
+  .borbo-head h2{font-size:25px}
+  .borbo-aviso{margin:11px 14px 0;font-size:15px;padding:10px 13px}
+  .borbo-log{padding:13px 14px}
+  .borbo-sugestoes{padding:4px 14px 2px}
+  .borbo-sugestoes button{min-height:48px;font-size:15px}
+  .borbo-form{padding:10px 14px calc(13px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .borbo-panel.aberto{transform:none}
+  .bolha{max-width:97%}
+}
+
+/* ===== Celular ===== */
+@media(max-width:1020px){
+  .app{display:block}
+  aside.painel{position:static;height:auto;overflow:visible;padding:16px 14px 4px}
+  main.trabalho{padding:8px 14px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .topbar{position:static;padding:14px 16px;gap:12px}
+  .busca-topo{order:3;flex-basis:100%;max-width:none}
+  .relogio-box{margin-left:auto}
+  .marca .nome{font-size:21px}
+  .trabalho-topo .modulo{font-size:31px}
+  .agora{margin-left:0}
+  .card{padding:22px 18px}.bloco{padding:20px 18px}
+  .stat.destaque{grid-column:span 1}
+  .atalhos button{min-height:96px}
+  .contato{padding:4px 18px 18px}
+}
+@media(max-width:480px){
+  body{font-size:17.5px}
+  .marca .sub2{display:none}
+  .relogio-box .hora{font-size:24px}
+  .atalhos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .atalhos button{font-size:16px;gap:8px;padding:9px 10px}
+  .atalhos button svg{width:38px;height:38px;padding:8px;border-radius:12px}
+  .demanda-topo{gap:14px}.anel{width:88px;height:88px}
+  .mini .n{font-size:26px}
+  .btn{padding:10px 19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="marca">
+    <div class="butterfly" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M30 30C18 10 4 8 5 20c.8 10 14 14 25 12Z" fill="#7db4f5"/><path d="M34 30c12-20 26-22 25-10-.8 10-14 14-25 12Z" fill="#fff"/><path d="M30 36C20 34 8 38 11 47c2.6 7.6 15 4 19-5Z" fill="#ffb3c0"/><path d="M34 36c10-2 22 2 19 11-2.6 7.6-15 4-19-5Z" fill="#7db4f5"/><rect x="30" y="24" width="4" height="26" rx="2" fill="#0a1f44"/><path d="M31 24c-3-6-8-9-13-10M33 24c3-6 8-9 13-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    <div><div class="nome">Painel Premium da <span>Cassia</span></div>
+    <div class="sub2">Assistência Judiciária · OAB SP 247ª Subseção</div></div>
+  </div>
+  <div class="busca-topo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input type="search" id="buscaGlobal" placeholder="Buscar mensagem, telefone, endereço, e-mail…" autocomplete="off" aria-label="Buscar em tudo">
+    <div id="buscaInfo" aria-live="polite"></div>
+  </div>
+  <div class="relogio-box">
+    <div class="hora" id="relogio">--:--</div>
+    <div class="dia" id="dataTopo"></div>
+  </div>
+</header>
+<div class="app">
+<aside class="painel" aria-label="Painel de controle">
+  <div class="painel-topo">
+    <p class="rotulo">Painel Premium da Cassia</p>
+    <div class="identidade">
+      <div class="butterfly" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M30 30C18 10 4 8 5 20c.8 10 14 14 25 12Z" fill="#7db4f5"/><path d="M34 30c12-20 26-22 25-10-.8 10-14 14-25 12Z" fill="#fff"/><path d="M30 36C20 34 8 38 11 47c2.6 7.6 15 4 19-5Z" fill="#ffb3c0"/><path d="M34 36c10-2 22 2 19 11-2.6 7.6-15 4-19-5Z" fill="#7db4f5"/><rect x="30" y="24" width="4" height="26" rx="2" fill="#0a1f44"/><path d="M31 24c-3-6-8-9-13-10M33 24c3-6 8-9 13-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div><h1>Cassia Kelly</h1><p class="role">Assistência Judiciária<br>OAB SP · 247ª Subseção Santana de Parnaíba</p></div>
+    </div>
+    <p class="data-hoje" id="hojeData"></p>
+    <p class="lema"><span id="saudacao">Bom dia.</span> Atender bem. Organizar tudo. <b>Não deixar prazo passar.</b></p>
+    <div class="mini-contadores">
+      <div class="mini"><div class="n" id="cRestam">0</div><div class="t">tarefas faltando</div></div>
+      <div class="mini" id="cAgendaBox"><div class="n" id="cAgenda">0</div><div class="t">agenda hoje / atrasada</div></div>
+      <div class="mini"><div class="n" id="cMsgs">0</div><div class="t">mensagens prontas</div></div>
+    </div>
+  </div>
+
+  <section class="bloco" aria-label="Módulos de trabalho">
+    <h2>Trabalhar em:</h2>
+    <p class="sub">Toque num módulo. Ele abre na tela de trabalho, sem sair daqui. Para achar qualquer coisa, use a busca no topo.</p>
+    <div class="atalhos" id="atalhos"></div>
+  </section>
+
+  <section class="bloco agente-bloco" aria-label="Agente borboletude">
+    <h2><svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M30 30C18 10 4 8 5 20c.8 10 14 14 25 12Z" fill="#1a73e8"/><path d="M34 30c12-20 26-22 25-10-.8 10-14 14-25 12Z" fill="#6d4bd8"/><path d="M30 36C20 34 8 38 11 47c2.6 7.6 15 4 19-5Z" fill="#e8719a"/><path d="M34 36c10-2 22 2 19 11-2.6 7.6-15 4-19-5Z" fill="#1a73e8"/><rect x="30" y="24" width="4" height="26" rx="2" fill="#0a1f44"/></svg>borboletude</h2>
+    <p class="sub">Agente dentro do painel. Pergunte telefone, endereço, mensagem, cobrança ou próxima demanda. Sem login, sem depender de conexão comigo: ela usa só a base deste painel.</p>
+    <button class="btn" type="button" id="btnBorboBloco">Perguntar à borboletude</button>
+  </section>
+
+  <section class="bloco" aria-label="Telefones e endereços rápidos">
+    <h2>Telefones e endereços</h2>
+    <p class="sub">Os principais, sempre visíveis. Copiar ou ligar num toque.</p>
+    <div id="quickContatos"></div>
+    <div class="actions"><button class="btn" type="button" data-ir="contatos" style="flex:1">Ver todos os telefones e endereços</button></div>
+  </section>
+
+  <div id="alertaAgenda"></div>
+
+  <section class="bloco" aria-label="Demanda do dia">
+    <h2>Demanda do dia</h2>
+    <p class="sub">Sua ordem é sua. O painel não muda a ordem sozinho.</p>
+    <div class="demanda-topo">
+      <div class="anel" aria-hidden="true">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <defs><linearGradient id="gradAnel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0b57d0"/><stop offset=".55" stop-color="#1a73e8"/><stop offset="1" stop-color="#6d4bd8"/>
+          </linearGradient></defs>
+          <circle class="trilha" cx="52" cy="52" r="44"/>
+          <circle class="valor" id="anelValor" cx="52" cy="52" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/>
+        </svg>
+        <div class="pct" id="anelPct">0%</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:20px;font-weight:800" id="progressoTxt">0% do dia feito</div>
+        <div class="progress"><div id="progressoBarra" style="width:0%"></div></div>
+        <p class="sub" style="margin:0">Uma tarefa de cada vez, na sua ordem.</p>
+      </div>
+    </div>
+    <div id="proximaTarefa"></div>
+    <label for="foco">Foco do dia</label>
+    <input type="text" id="foco" placeholder="Ex.: fechar a triagem da manhã">
+    <label for="novaPrio">Nova tarefa da demanda</label>
+    <input type="text" id="novaPrio" placeholder="Escreva a tarefa">
+    <div class="actions"><button class="btn" type="button" id="addPrio" style="flex:1">Adicionar à demanda</button></div>
+    <div id="listaDemanda"></div>
+    <div class="actions" id="acoesDemanda"></div>
+  </section>
+
+  <section class="bloco">
+    <div class="assinatura">Feito por Cassia Kelly Lins Reis</div>
+    <p class="sub" style="margin:6px 0 12px">Dados do caso e CPF não são gravados. Agenda, histórico e demanda ficam nesta sessão: guarde com o backup e abra o backup para voltar.</p>
+    <div class="actions" style="margin:0">
+      <button class="btn ghost small" id="btnBackup" type="button">Baixar backup</button>
+      <button class="btn ghost small" id="btnAbrir" type="button">Abrir backup</button>
+      <input type="file" id="fileBackup" accept="application/json,.json" hidden>
+    </div>
+  </section>
+</aside>
+
+<main class="trabalho" aria-label="Tela de trabalho">
+  <div class="trabalho-in">
+    <div class="trabalho-topo">
+      <div><div class="rot">Tela de trabalho</div><div class="modulo" id="moduloAtual">Telefones e endereços</div></div>
+      <div class="agora" id="agoraTxt"></div>
+    </div>
+
+    <section class="card" id="casoCard" aria-label="Dados do caso">
+      <h2 style="font-size:26px">Dados do caso</h2>
+      <p class="sub">Preencha uma vez: entra sozinho nas mensagens de Advogados, Cobrança e Fórum. Não são gravados. CPF nunca entra no backup.</p>
+      <div class="caso-grid">
+        <div><label for="cs-adv">Advogado(a)</label><input type="text" id="cs-adv" data-k="adv" placeholder="Nome completo"></div>
+        <div><label for="cs-oab">Nº OAB</label><input type="text" id="cs-oab" data-k="oab" placeholder="123.456/SP" inputmode="numeric"><div class="erro" id="err-oab"></div></div>
+        <div><label for="cs-ass">Assistido(a)</label><input type="text" id="cs-ass" data-k="ass" placeholder="Nome completo"></div>
+        <div><label for="cs-cpf">CPF do assistido</label><input type="text" id="cs-cpf" data-k="cpf" placeholder="000.000.000-00" inputmode="numeric"><div class="erro" id="err-cpf"></div></div>
+        <div><label for="cs-proc">Nº do processo</label><input type="text" id="cs-proc" data-k="proc" placeholder="0000000-00.0000.0.00.0000" inputmode="numeric"><div class="erro" id="err-proc"></div></div>
+        <div><label for="cs-vara">Vara / comarca</label><input type="text" id="cs-vara" data-k="vara" placeholder="Ex.: 2ª Vara Cível"></div>
+        <div><label for="cs-tipo">Audiência ou prazo</label><select id="cs-tipo" data-k="tipo"><option value="">— escolha —</option><option>audiência</option><option>prazo processual</option></select></div>
+        <div><label for="cs-data">Data</label><input type="date" id="cs-data" data-k="data"></div>
+        <div><label for="cs-prazo">Prazo para resposta</label><input type="text" id="cs-prazo" data-k="prazo" placeholder="Ex.: 5 dias úteis"></div>
+      </div>
+      <div class="actions"><button class="btn ghost" type="button" id="btnNovoCaso">Novo caso (limpar tudo)</button></div>
+    </section>
+
+    <div id="conteudoTrabalho"></div>
+  </div>
+</main>
+</div>
+<button class="borbo-fab" type="button" id="borboFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="borboPanel">
+  <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M30 30C18 10 4 8 5 20c.8 10 14 14 25 12Z" fill="#7db4f5"/><path d="M34 30c12-20 26-22 25-10-.8 10-14 14-25 12Z" fill="#fff"/><path d="M30 36C20 34 8 38 11 47c2.6 7.6 15 4 19-5Z" fill="#ffb3c0"/><path d="M34 36c10-2 22 2 19 11-2.6 7.6-15 4-19-5Z" fill="#7db4f5"/><rect x="30" y="24" width="4" height="26" rx="2" fill="#0a1f44"/><path d="M31 24c-3-6-8-9-13-10M33 24c3-6 8-9 13-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span>borboletude<span class="borbo-fab-sub">pergunte aqui · sem login</span></span>
+</button>
+<div class="borbo-fundo" id="borboFundo"></div>
+<section class="borbo-panel" id="borboPanel" role="dialog" aria-modal="true" aria-labelledby="borboTitulo" aria-hidden="true">
+  <div class="borbo-head">
+    <div class="butterfly" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M30 30C18 10 4 8 5 20c.8 10 14 14 25 12Z" fill="#7db4f5"/><path d="M34 30c12-20 26-22 25-10-.8 10-14 14-25 12Z" fill="#fff"/><path d="M30 36C20 34 8 38 11 47c2.6 7.6 15 4 19-5Z" fill="#ffb3c0"/><path d="M34 36c10-2 22 2 19 11-2.6 7.6-15 4-19-5Z" fill="#7db4f5"/><rect x="30" y="24" width="4" height="26" rx="2" fill="#0a1f44"/><path d="M31 24c-3-6-8-9-13-10M33 24c3-6 8-9 13-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    <div><h2 id="borboTitulo">borboletude</h2><p>Agente dentro do Painel Premium da Cassia</p></div>
+    <button class="borbo-fechar" type="button" id="borboFechar" aria-label="Fechar a borboletude">×</button>
+  </div>
+  <p class="borbo-aviso">Rodo aqui dentro da página, com a base do painel: telefones, endereços, 28 mensagens, demanda e prazos. Sem login e sem enviar nada para fora. Não me passe CPF.</p>
+  <div class="borbo-log" id="borboLog" aria-live="polite"></div>
+  <div class="borbo-sugestoes" id="borboSugestoes" aria-label="Perguntas rápidas"></div>
+  <form class="borbo-form" id="borboForm">
+    <input type="text" id="borboInput" placeholder="Pergunte simples: telefone do fórum…" autocomplete="off" aria-label="Perguntar à borboletude">
+    <button class="btn" type="submit">Enviar</button>
+  </form>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pad(n){return String(n).padStart(2,"0");}
+function hojeISO(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function addDias(iso,n){var p=iso.split("-").map(Number);var x=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return x.getUTCFullYear()+"-"+pad(x.getUTCMonth()+1)+"-"+pad(x.getUTCDate());}
+function diffDias(a,b){var x=a.split("-").map(Number),y=b.split("-").map(Number);return Math.round((Date.UTC(y[0],y[1]-1,y[2])-Date.UTC(x[0],x[1]-1,x[2]))/86400000);}
+function fmtData(iso){if(!iso)return"";var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function diaSemana(iso,opts){var p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("pt-BR",opts||{weekday:"long"});}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
+function copiar(texto,msg){
+  function fim(){toast(msg||"Copiado! Agora é só colar.");}
+  function fb(){var ta=document.createElement("textarea");ta.value=texto;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);fim();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(fim,fb);}else fb();
+}
+function baixar(nome,conteudo,tipo){var b=new Blob([conteudo],{type:tipo||"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1500);}
+
+/* ===== Dados do caso (só na tela, nunca gravados) ===== */
+var CAMPOS={adv:"cs-adv",oab:"cs-oab",ass:"cs-ass",cpf:"cs-cpf",proc:"cs-proc",vara:"cs-vara",tipo:"cs-tipo",data:"cs-data",prazo:"cs-prazo"};
+var ROTULO={adv:"advogado(a)",oab:"nº OAB",ass:"assistido(a)",cpf:"CPF",proc:"nº do processo",vara:"vara/comarca",tipo:"audiência ou prazo",data:"data",prazo:"prazo"};
+var PH={adv:"[advogado(a)]",oab:"[nº OAB]",ass:"[assistido(a)]",cpf:"[CPF]",proc:"[nº do processo]",vara:"[vara/comarca]",tipo:"[audiência/prazo]",data:"[data]",prazo:"[prazo]"};
+function bruto(k){var el=$(CAMPOS[k]);return el?el.value.trim():"";}
+function V(){var v={};Object.keys(CAMPOS).forEach(function(k){var x=bruto(k);if(k==="data"&&x)x=fmtData(x);v[k]=x||PH[k];});return v;}
+function faltam(needs){return (needs||[]).filter(function(k){return !bruto(k);}).map(function(k){return ROTULO[k];});}
+function fmtCPF(s){var d=s.replace(/\D/g,"").slice(0,11),r=d.slice(0,3);if(d.length>3)r+="."+d.slice(3,6);if(d.length>6)r+="."+d.slice(6,9);if(d.length>9)r+="-"+d.slice(9,11);return r;}
+function fmtCNJ(s){var d=s.replace(/\D/g,"").slice(0,20),partes=[[0,7,"-"],[7,9,"."],[9,13,"."],[13,14,"."],[14,16,"."],[16,20,""]],r="";partes.forEach(function(p){if(d.length>p[0])r+=d.slice(p[0],Math.min(p[1],d.length))+(d.length>p[1]?p[2]:"");});return r;}
+function fmtOAB(s){var d=s.replace(/\D/g,"").slice(0,6);if(!d)return"";return (d.length>3?d.slice(0,d.length-3)+"."+d.slice(-3):d)+"/SP";}
+function cpfValido(c){var d=c.replace(/\D/g,"");if(d.length!==11||/^(\d)\1+$/.test(d))return false;for(var t=9;t<11;t++){var s=0;for(var i=0;i<t;i++)s+=Number(d[i])*(t+1-i);if(((s*10)%11)%10!==Number(d[t]))return false;}return true;}
+var FMT={cpf:fmtCPF,oab:fmtOAB,proc:fmtCNJ};
+var REGRAS={cpf:[function(v){return !v||cpfValido(v);},"CPF inválido. Confira os 11 números."],
+ oab:[function(v){if(!v)return true;var d=v.replace(/\D/g,"");return d.length>=4&&d.length<=6;},"OAB deve ter de 4 a 6 números."],
+ proc:[function(v){return !v||/^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/.test(v);},"Processo fora do padrão: 0000000-00.0000.0.00.0000."]};
+function validarCampos(){Object.keys(REGRAS).forEach(function(k){var ok=REGRAS[k][0](bruto(k));$("err-"+k).textContent=ok?"":REGRAS[k][1];$(CAMPOS[k]).classList.toggle("inv",!ok);});}
+
+const FECHO = "\n\nFico à disposição.";
+const ASS_F = "\n\nAtenciosamente,\nCássia\nAssistência Judiciária — OAB SP · Subseção Santana de Parnaíba\n(11) 4154-5191";
+const END_SANT = "Av. Tenente Marques, 5297 — Jardim do Luar (Fazendinha), Santana de Parnaíba/SP, dentro do Poupatempo";
+const END_RECL = "Rua Alberto Frediani, 770 — Jardim Frediani, Santana de Parnaíba/SP — CEP 06502-155";
+const END_PIRA = "R. Bom Jesus, 106 — Centro, Pirapora do Bom Jesus/SP, CEP 06550-000";
+const DOCS = "— RG original e CPF\n— Comprovante de residência atualizado (água, luz, gás, telefone ou aluguel)\n— Comprovante de renda de todos os membros da família:\n   • Trabalhador registrado: os 3 últimos holerites\n   • Não registrado: carteira de trabalho, extrato bancário dos últimos 3 meses, declaração do empregador ou carta de próprio punho reconhecida em cartório\n— Comprovante de patrimônio, se houver (certidão de valor venal, IPTU, veículos, extrato de poupança)\n— Em casos de alimentos: documento da criança e endereço da parte contrária\n— Em casos de divórcio: certidão de casamento atualizada";
+
+function saudaAdv(){ const n=bruto('adv'); return 'Olá, ' + (n ? 'Dr(a). '+n : 'Dr(a).') + ', tudo bem? '; }
+function APRES_ADV(){ return saudaAdv() + 'Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.'; }
+const APRES_JUIZO = "Prezada(o) Meritíssima(o),\n\nAqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.\n\n";
+const APRES_GERAL = "Prezada(o),\n\nAqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.\n\n";
+
+
+const MSGS = [
+  /* ---------- ATENDIMENTO ---------- */
+  {id:'bv', tab:'atend', cat:'Início', pin:true, titulo:'Boas-vindas (apresentação)', tc:'tag', needs:[], build:()=>
+`Olá, tudo bem? Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.
+
+Seja bem-vindo(a). Como posso te ajudar hoje? Me conte sua necessidade e eu te oriento. Se o assunto for de outro setor, explico o caminho certo.`},
+
+  {id:'doc_san', tab:'atend', cat:'Documentos', pede:'Documentação completa e presença no atendimento', titulo:'Endereço e documentos — Santana de Parnaíba', tc:'tag-verde', needs:[], build:()=>
+`Segue o endereço e a documentação para o atendimento.
+
+Endereço: ${END_SANT}
+Atendimento: segunda a sexta-feira, das 9h às 12h. Distribuímos até 30 senhas por dia, no local, sem agendamento.
+Telefone: (11) 4154-5191
+
+Documentos necessários:
+${DOCS}
+
+Sem a documentação completa, o atendimento não é realizado.` + FECHO},
+
+  {id:'doc_pira', tab:'atend', cat:'Documentos', pede:'Documentação completa e presença na sexta-feira', titulo:'Endereço e documentos — Pirapora (CIC)', tc:'tag-roxo', needs:[], build:()=>
+`Em Pirapora do Bom Jesus, o atendimento é somente às sextas-feiras, das 9h às 12h, no CIC, com até 30 senhas por dia, distribuídas no local.
+
+Endereço: ${END_PIRA}
+
+Documentos necessários:
+${DOCS}
+
+Nos demais dias da semana não há atendimento no local.` + FECHO},
+
+  {id:'aval', tab:'atend', cat:'Pendência', pede:'Documentos atualizados e comparecimento presencial', titulo:'Avaliação financeira vencida', tc:'tag-vermelho', needs:[], build:()=>
+`Verifiquei que a sua avaliação financeira está vencida. A validade é de 1 (um) ano, e a renovação é feita presencialmente.
+
+Endereço: ${END_SANT}
+Atendimento: segunda a sexta-feira, das 9h às 12h (até 30 senhas por dia)
+
+Documentos necessários:
+${DOCS}
+
+Depois da renovação, a indicação do advogado segue normalmente.` + FECHO},
+
+  {id:'aguardo', tab:'atend', cat:'Orientação', titulo:'Aguardando retorno', tc:'tag-roxo', needs:[], build:()=>
+`Recebi o seu contato e estou verificando as informações. Assim que tiver o retorno, te aviso.` + FECHO},
+
+  {id:'audio', tab:'atend', cat:'Orientação', titulo:'Não recebemos áudio', tc:'tag-amarelo', needs:[], build:()=>
+`Por este canal não conseguimos ouvir mensagens de áudio. Pode enviar a sua dúvida por escrito, em texto, imagem ou documento, que eu te oriento.` + FECHO},
+
+  /* ---------- RECLAMAÇÃO ---------- */
+  {id:'rec1', tab:'recl', cat:'Passo 1', pede:'CPF do assistido', titulo:'Pedir o CPF para verificar a nomeação', tc:'tag', needs:[], build:()=>
+`Olá, tudo bem? Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.
+
+Para verificar a nomeação do seu caso, preciso do seu CPF. Pode me enviar, por favor?` + FECHO},
+
+  {id:'recA', tab:'recl', cat:'Caso A', pede:'Nova triagem presencial com documentos', titulo:'Nomeação recusada — nova triagem', tc:'tag-amarelo', needs:[], build:()=>
+`Olá, tudo bem? Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.
+
+Verifiquei que a nomeação do seu caso consta como recusada pelo advogado. Por isso, será necessária uma nova triagem presencial.
+
+Endereço: ${END_SANT}
+Atendimento: segunda a sexta-feira, das 9h às 12h
+
+Documentos necessários:
+${DOCS}` + FECHO},
+
+  {id:'recB', tab:'recl', cat:'Caso B', pede:'Relato por escrito das tentativas de contato', titulo:'Sem contato com o advogado — relato por escrito', tc:'tag-roxo', needs:[], build:()=>
+`Olá, tudo bem? Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.
+
+Verifiquei que há nomeação válida no seu processo, e sinto muito pela dificuldade de contato. Para encaminhar o caso, preciso que me envie, por escrito, um relato com:
+— os meios que você usou para tentar contato (telefone, WhatsApp, e-mail, escritório);
+— as datas ou períodos das tentativas;
+— se houve alguma resposta, mesmo parcial, e qual foi;
+— se há audiência, prazo ou ato processual próximo.
+
+Com essas informações, comunico o advogado e peço o retorno a você.` + FECHO},
+
+  {id:'recC', tab:'recl', cat:'Caso C', pede:'Reclamação escrita, nº do processo, senha, RG e CPF', titulo:'Reclamação presencial — orientação', tc:'tag-vermelho', needs:[], build:()=>
+`Olá, tudo bem? Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba.
+
+Entendo que você queira formalizar uma reclamação, e quero te orientar com cuidado. Esse registro só pode ser feito presencialmente. Não aceitamos reclamações por WhatsApp, e-mail, áudio ou outro meio eletrônico.
+
+Ao comparecer, leve:
+— reclamação escrita de próprio punho, descrevendo os fatos;
+— número do processo;
+— senha do processo (se não tiver, ela é gerada no atendimento presencial);
+— RG e CPF;
+— demais documentos do caso.
+
+Atendimento: segunda a sexta-feira, das 9h às 12h
+Endereço: ${END_RECL}
+Telefone: (11) 4154-5191` + FECHO},
+
+  /* ---------- ADVOGADOS ---------- */
+  {id:'adv_cad', tab:'advs', cat:'Cadastro', pede:'Número da OAB', titulo:'Consulta de cadastro', tc:'tag-amarelo', needs:[], build:()=>
+`${APRES_ADV()}
+
+Para consultar o seu cadastro, preciso do número da sua OAB. Pode me informar, por favor?` + FECHO},
+
+  {id:'adv_insc', tab:'advs', cat:'Inscrição', pede:'CPF e nome completo', titulo:'Andamento de inscrição', tc:'tag-amarelo', needs:[], build:()=>
+`${APRES_ADV()}
+
+Para verificar o andamento do seu pedido de inscrição, preciso do seu CPF e do seu nome completo. Pode me enviar, por favor?` + FECHO},
+
+  {id:'adv_insc_pp', tab:'advs', cat:'Inscrição', titulo:'Inscrição na OAB SP — passo a passo', tc:'tag', needs:[], build:()=>
+`${APRES_ADV()}
+
+Segue o passo a passo do pedido de inscrição:
+
+1. Acesse www2.oabsp.org.br e clique em "Pedido de Inscrição Online".
+2. Preencha a pré-inscrição com seus dados pessoais e do diploma.
+3. Gere e pague o boleto da taxa de inscrição.
+4. Agende o atendimento presencial em oabsp.org.br/servicos/agendamento-online.
+5. Compareça com os documentos originais e as cópias solicitados.
+6. Aguarde a análise e a aprovação pelo Conselho Seccional.
+
+A veracidade dos documentos é de responsabilidade do interessado.` + FECHO},
+
+  {id:'adv_cert', tab:'advs', cat:'Certificado', titulo:'Certificado digital — orientação', tc:'tag-roxo', needs:[], build:()=>
+`${APRES_ADV()}
+
+Segue a orientação sobre o certificado digital:
+
+1. Acesse oabsp.org.br e vá em Serviços → Certificado Digital.
+2. Escolha a certificadora parceira (Certdata ou Certisign).
+3. A compra e o agendamento da validação são feitos somente no site da certificadora escolhida.
+4. A validação pode ser presencial, por videoconferência ou online (esta última apenas para renovação de certificado ainda válido).
+
+A Subseção não realiza o agendamento de certificado digital.` + FECHO},
+
+  {id:'adv_token', tab:'advs', cat:'Certificado', pede:'Documento com foto e o número do pedido feito no site', titulo:'Retirada do token', tc:'tag-roxo', needs:[], build:()=>
+`${APRES_ADV()}
+
+Depois da compra pelo site da certificadora, o token é retirado na Subseção, mediante identificação e o número do pedido.
+
+Para retirar, leve:
+— documento de identificação com foto;
+— o número do pedido gerado no site da certificadora.` + FECHO},
+
+  {id:'adv_anu', tab:'advs', cat:'Anuidade', pede:'Verificar a dúvida e retornar', titulo:'Dúvida sobre anuidade — um momento', tc:'tag-amarelo', needs:[], build:()=>
+`${APRES_ADV()}
+
+Recebi a sua dúvida sobre a anuidade. Um momento, por favor: vou verificar essa informação e retorno em seguida.` + FECHO},
+
+  /* ---------- COBRANÇA ---------- */
+  {id:'cob1', tab:'cobr', cat:'Cordial', pede:'Retorno do advogado ao assistido', titulo:'1ª cobrança — pedido de retorno', tc:'tag', needs:['adv','ass','proc'], build:v=>
+`${APRES_ADV()}
+
+Informo que o(a) assistido(a) ${v.ass}, processo nº ${v.proc}, relatou dificuldade para falar com o(a) senhor(a). Peço que entre em contato com ele(a) em breve.` + FECHO + ASS_F},
+
+  {id:'cob2', tab:'cobr', cat:'Reforço', pede:'Resposta à cobrança anterior', titulo:'2ª cobrança — sem resposta', tc:'tag-roxo', needs:['adv','ass','proc'], build:v=>
+`${APRES_ADV()}
+
+Já entramos em contato solicitando retorno ao(à) assistido(a) ${v.ass}, processo nº ${v.proc}, e ainda não identificamos resposta. Reitero a solicitação e aguardo seu posicionamento com a maior brevidade possível.` + FECHO + ASS_F},
+
+  {id:'cob3', tab:'cobr', cat:'Urgente', pede:'Contato imediato com o assistido', titulo:'Urgente — audiência ou prazo próximo', tc:'tag-vermelho', needs:['adv','ass','proc','tipo','data'], build:v=>
+`${APRES_ADV()}
+
+Entro em contato com caráter de urgência. O(a) assistido(a) ${v.ass}, processo nº ${v.proc}, tem ${v.tipo} marcado(a) para ${v.data} e ainda não conseguiu contato com o(a) senhor(a).
+
+Peço que retorne ao assistido com a máxima brevidade. Se houver algum impedimento, comunique-nos para que possamos ajudar.` + ASS_F},
+
+  {id:'cob4', tab:'cobr', cat:'Formal', pede:'Contato com o assistido dentro do prazo informado', titulo:'Notificação formal — última etapa', tc:'tag-vermelho', needs:['adv','ass','proc','prazo'], build:v=>
+`${APRES_ADV()}
+
+Por meio desta comunicação formal, informo a situação do(a) assistido(a) ${v.ass}, processo nº ${v.proc}. Conforme os registros desta Subseção, o(a) assistido(a) relatou ausência de contato ou retorno, apesar de tentativas por diferentes meios.
+
+Solicito que adote as providências necessárias e entre em contato com o(a) assistido(a) no prazo de ${v.prazo}, sob pena de encaminhamento do caso às instâncias competentes da OAB SP.
+
+Este comunicado será registrado no histórico do caso.` + ASS_F},
+
+  /* ---------- FÓRUM ---------- */
+  {id:'f_nom', tab:'forum', cat:'Nomeação', pede:'Dados do caso preenchidos no topo', titulo:'Confirmação de nomeação ao juízo', tc:'tag-verde', needs:['proc','vara','adv','oab','data'], build:v=>
+`${APRES_JUIZO}Em atenção ao ofício recebido, informo que foi realizada a indicação de advogado(a) conveniado(a) para o processo nº ${v.proc}, perante a ${v.vara}.
+
+Advogado(a): ${v.adv}
+Inscrição OAB: ${v.oab}
+Data da indicação: ${v.data}
+
+O ofício de indicação será encaminhado ao(à) advogado(a) pela Defensoria Pública, nos termos do Convênio DPESP/OAB-SP.` + ASS_F},
+
+  {id:'f_cur_ativa', tab:'forum', cat:'Curador', pede:'Nome, OAB e data da nomeação ativa', titulo:'Curador especial — nomeação ativa', tc:'tag-amarelo', needs:['proc','adv','oab','data'], build:v=>
+`${APRES_JUIZO}Em atenção ao ofício recebido, após consulta ao sistema DOL, verifiquei que, no processo nº ${v.proc}, já consta advogado(a) nomeado(a) como curador(a) especial:
+
+Advogado(a): ${v.adv}
+Inscrição OAB: ${v.oab}
+Data da indicação: ${v.data}
+
+O sistema não permite nova indicação enquanto a nomeação estiver ativa. Assim, o(a) advogado(a) acima atuará como curador(a) especial de todos os requeridos que necessitem de curador neste processo.
+
+Caso o Juízo entenda necessária a substituição, solicito comunicação formal para verificarmos as providências junto à Assessoria de Convênios.` + ASS_F},
+
+  {id:'f_cur_canc', tab:'forum', cat:'Curador', pede:'Nº do processo', titulo:'Curador especial — nomeação cancelada', tc:'tag-roxo', needs:['proc'], build:v=>
+`${APRES_JUIZO}Em atenção ao ofício recebido, informo que, no processo nº ${v.proc}, a nomeação anterior de curador(a) especial foi cancelada e não há advogado(a) ativo(a) indicado(a).
+
+Diante disso, encaminhamos nova solicitação de indicação à Assessoria de Convênios da Defensoria Pública, que emitirá o ofício ao(à) advogado(a) indicado(a).` + ASS_F},
+
+  {id:'f_cur_dados', tab:'forum', cat:'Curador', pede:'Nº completo do processo, dados da parte e cópia do despacho', titulo:'Solicitar dados para verificar curador', tc:'tag-amarelo', needs:[], build:()=>
+`${APRES_JUIZO}Em atenção ao ofício recebido, para verificar a existência de curador(a) especial já nomeado(a) e dar o encaminhamento adequado, solicito:
+
+— número completo do processo;
+— nome completo e dados da parte a ser assistida;
+— cópia do despacho ou decisão que determinou a nomeação.
+
+Após o recebimento, realizaremos a consulta e daremos retorno.` + ASS_F},
+
+  {id:'f_cur_envio', tab:'forum', cat:'Curador', pede:'Anexar o ofício de indicação gerado no DOL', titulo:'Envio de ofício de curador especial', tc:'tag-verde', needs:['proc'], build:v=>
+`${APRES_GERAL}Em atendimento à demanda de V. Sa., segue em anexo o Ofício de Indicação de Curador Especial referente ao processo nº ${v.proc}, para as devidas providências.` + ASS_F},
+
+  {id:'f_inv', tab:'forum', cat:'Inventário', pede:'CPF do falecido, herdeiros, comarca e vara', titulo:'Dados para inventário ou alvará', tc:'tag-roxo', needs:['proc','vara'], build:v=>
+`${APRES_JUIZO}Em atenção ao ofício recebido, para dar andamento à indicação no processo nº ${v.proc}, informo que, nos casos de inventário ou alvará, precisamos de:
+
+— CPF do(a) falecido(a);
+— identificação completa dos herdeiros;
+— número completo do processo, comarca e vara.
+
+Assim que recebermos os dados, daremos seguimento ao encaminhamento.` + ASS_F},
+
+  {id:'f_aval', tab:'forum', cat:'Impedimento', pede:'Comparecimento do assistido para renovar a avaliação', titulo:'Avaliação financeira vencida — intimação', tc:'tag-amarelo', needs:['proc','ass'], build:v=>
+`${APRES_JUIZO}Em atenção ao ofício recebido, informo que a avaliação financeira do(a) assistido(a) ${v.ass}, referente ao processo nº ${v.proc}, está vencida (validade de 1 ano), o que impede a indicação neste momento.
+
+Solicito que o(a) assistido(a) seja intimado(a) a comparecer presencialmente a:
+${END_SANT}
+Horário: segunda a sexta-feira, das 9h às 12h (até 30 senhas por dia, sem agendamento)
+
+Documentos necessários:
+${DOCS}
+
+Após a renovação, a indicação será providenciada.` + ASS_F},
+
+  {id:'f_acuse', tab:'forum', cat:'Geral', titulo:'Acuse de recebimento', tc:'tag-verde', needs:['proc'], build:v=>
+`${APRES_GERAL}Acuso o recebimento do ofício referente ao processo nº ${v.proc}, encaminhado ao setor competente para as providências cabíveis. Qualquer atualização será comunicada oportunamente.` + ASS_F},
+];
+const POR_ID = Object.fromEntries(MSGS.map(m=>[m.id,m]));
+const NOME_ABA = {atend:'Atendimento', recl:'Reclamação', advs:'Advogados', cobr:'Cobrança', forum:'Fórum'};
+
+
+var TAGCLS={"tag":"","tag-verde":"green","tag-vermelho":"red","tag-amarelo":"amber","tag-roxo":"purple"};
+
+/* ===== E-mail padronizado ===== */
+var emState={dest:"",para:"",assunto:"",modelo:"docs",assinatura:"formal"};
+function saudacaoEm(){return emState.dest?"Prezada(o) "+emState.dest+",":"Prezada(o),";}
+function assinaturaEm(){var fecho=emState.assinatura==="cordial"?"Com carinho e à disposição,":"Atenciosamente,";return "\n\n"+fecho+"\nCássia\nAssistência Judiciária — OAB SP · Subseção Santana de Parnaíba\n(11) 4154-5191";}
+const EM_DOCS_CORPO = () =>
+`${saudacaoEm()}
+
+Espero que esteja bem.
+
+Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba. Segue a relação de documentos necessários para o atendimento:
+
+${DOCS}
+
+Endereço para atendimento presencial:
+${END_SANT}
+
+O atendimento é realizado de segunda a sexta-feira, das 9h às 12h, com distribuição de até 30 senhas por dia, no local e sem agendamento. O atendimento só é realizado com a documentação completa.
+
+Caso tenha dúvidas, fico à disposição.`;
+
+const EM_DIAS_CORPO = () =>
+`${saudacaoEm()}
+
+Espero que esteja bem.
+
+Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba. Seguem os dias e horários de atendimento ao público:
+
+Santana de Parnaíba
+Endereço: ${END_SANT}
+Dias: segunda a sexta-feira
+Horário: das 9h às 12h
+Senhas: até 30 por dia, distribuídas no local, sem agendamento
+Telefone: (11) 4154-5191
+
+Pirapora do Bom Jesus (CIC)
+Endereço: ${END_PIRA}
+Dia: somente às sextas-feiras
+Horário: das 9h às 12h
+Senhas: até 30 por dia, distribuídas no local
+
+Caso tenha dúvidas, fico à disposição.`;
+
+const EM_AMBOS_CORPO = () =>
+`${saudacaoEm()}
+
+Espero que esteja bem.
+
+Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba. Seguem as informações sobre a documentação necessária e os dias de atendimento ao público.
+
+1. DOCUMENTAÇÃO NECESSÁRIA
+
+${DOCS}
+
+2. DIAS E HORÁRIOS DE ATENDIMENTO
+
+Santana de Parnaíba
+Endereço: ${END_SANT}
+Dias: segunda a sexta-feira
+Horário: das 9h às 12h
+Senhas: até 30 por dia, distribuídas no local, sem agendamento
+Telefone: (11) 4154-5191
+
+Pirapora do Bom Jesus (CIC)
+Endereço: ${END_PIRA}
+Dia: somente às sextas-feiras
+Horário: das 9h às 12h
+Senhas: até 30 por dia, distribuídas no local
+
+O atendimento só é realizado com a documentação completa.
+
+Caso tenha dúvidas, fico à disposição.`;
+
+const EM_REFORCO_CORPO = () =>
+`${saudacaoEm()}
+
+Espero que esteja bem.
+
+Aqui é a Cássia, da Assistência Judiciária da OAB SP, Subseção Santana de Parnaíba. Retomo o contato sobre a documentação necessária para o atendimento, já informada anteriormente.
+
+Pedimos que traga, no dia do atendimento:
+
+${DOCS}
+
+Endereço: ${END_SANT}
+Atendimento: segunda a sexta-feira, das 9h às 12h, com até 30 senhas por dia.
+
+Se já tiver providenciado os documentos, pode desconsiderar este lembrete. Caso tenha dúvidas, fico à disposição.`;
+
+
+var EM_MODELOS={
+ docs:{nome:"Documentação necessária",desc:"Lista de documentos e endereço para o atendimento.",assunto:"Documentação necessária para atendimento na Assistência Judiciária",corpo:EM_DOCS_CORPO},
+ dias:{nome:"Dias e horários de atendimento",desc:"Atendimento ao público em Santana de Parnaíba e Pirapora.",assunto:"Dias e horários de atendimento ao público — Assistência Judiciária",corpo:EM_DIAS_CORPO},
+ ambos:{nome:"Documentação e dias de atendimento",desc:"Os dois assuntos em um único e-mail.",assunto:"Documentação e dias de atendimento — Assistência Judiciária",corpo:EM_AMBOS_CORPO},
+ reforco:{nome:"Lembrete de documentação",desc:"Reforço para quem já recebeu a orientação e ainda não enviou.",assunto:"Lembrete: documentação para atendimento — Assistência Judiciária",corpo:EM_REFORCO_CORPO}};
+function textoEmail(){var m=EM_MODELOS[emState.modelo];return{para:emState.para,assunto:emState.assunto||m.assunto,corpo:m.corpo()+assinaturaEm()};}
+
+const PROC = [
+  {key:'dep', aberto:true, titulo:'Depoimento Especial (Lei 13.431/17)',
+   quando:'Quando indicar: vítima de violência, acolhida institucionalmente ou em internação; proteção de identidade de gênero com oposição dos responsáveis. Não exige avaliação financeira.',
+   tenha:['Ofício ou despacho do juiz','Número completo do processo','CPF, nome ou nº de identificação DPESP da vítima','Nº OAB do advogado da triagem (para validação)','Documentos da audiência, para anexar'],
+   passos:[
+    '<b>Cadastro:</b> pesquise por CPF, nome ou nº de identificação DPESP e clique na seta (›) à direita.',
+    '<b>Histórico DPESP → Inserir novo problema:</b> Área <b>Criminal — Criminal (Vara Singular)</b>; Problema <b>Depoimento Especial da Vítima</b>.',
+    '<b>Envolvidos (ícone de pessoas):</b> posição <b>Autor/a</b>; marque <b>Usuário</b> e <b>Representado pela Defensoria</b>; Salvar; Fechar janela.',
+    '<b>Encaminhamento:</b> marque <b>Convênio OAB</b>, informe e valide o nº OAB, preencha o responsável conveniado e Salvar.',
+    '<b>Encaminhamento DPESP-OAB:</b> nº do processo, instância/comarca/foro/vara, justificativa (ex.: vítima em acolhimento institucional), anexe despacho ou ofício e documentos da audiência. Salvar.',
+    '<b>Confirmação:</b> a mensagem "Solicitação encaminhada com sucesso" indica o envio. A análise é da Assessoria de Convênios, e o resultado chega por e-mail. Se deferido, o ofício é gerado automaticamente.'
+   ]},
+  {key:'inv', aberto:false, titulo:'Inventário / Arrolamento e Alvará de pessoa falecida (CAJ 017/2023)',
+   quando:'Atenção: o falecido deve ser incluído como envolvido, senão o sistema bloqueia a conclusão. Ele não aparece no ofício final, e isso é normal.',
+   tenha:['Dados do herdeiro principal (CPF, nome ou nº DPESP)','CPF do falecido','Número completo do processo','Comarca e vara','Avaliação financeira do herdeiro válida (1 ano)','Tipo: inventário/arrolamento ou alvará'],
+   passos:[
+    '<b>Cadastro:</b> localize o herdeiro principal (CPF, nome ou nº DPESP). Se não existir, clique em "Não encontrou? Cadastre aqui".',
+    '<b>Histórico DPESP → Inserir novo problema:</b> Área <b>Cível — Família e Sucessões</b>; Problema <b>Inventário/Arrolamento</b> (ou o tipo de alvará).',
+    '<b>Envolvidos — herdeiros:</b> posição <b>Autor/a</b>; marque <b>Usuário</b> e <b>Representado pela Defensoria</b>; Salvar. Cada herdeiro assistido entra separadamente.',
+    '<b>Envolvido falecido (obrigatório):</b> "Inserir novo envolvido", pesquise pelo <b>CPF do falecido</b>, clique em "Envolver" e escolha a posição <b>Falecido</b>. <b>Não</b> marque Usuário nem Representado pela Defensoria. Salvar.',
+    '<b>Verificação:</b> confirme os herdeiros (Autor/a, com avaliação financeira válida) e o falecido (Falecido). Fechar janela.',
+    '<b>Convênio OAB:</b> marque a opção e Salvar.',
+    '<b>Encaminhamento:</b> Tipo <b>Propositura</b>; nº do processo; instância/comarca/foro/vara. Clique em "Solicitar Indicação". O ofício é gerado automaticamente.',
+    '<b>Advogado já nomeado:</b> se aparecer "Já existe advogado indicado — Clique aqui", consulte os dados. Se nenhum nome ou data aparecer, a nomeação anterior foi cancelada e é possível indicar de novo.'
+   ]},
+  {key:'cur', aberto:false, titulo:'Curador Especial',
+   quando:'Regra: se já existe nomeação ativa no processo, o sistema não permite nova indicação. O advogado nomeado atua como curador de todos os requeridos. Nova indicação só quando a anterior estiver cancelada.',
+   tenha:['Número completo do processo informado no ofício','Acesso ao DOL','Resultado da consulta: sem nomeação, ativa ou cancelada','Se ativa: nome, OAB e data da nomeação'],
+   passos:[
+    'Anote o número completo do processo informado no ofício.',
+    'Consulte no DOL, na aba <b>Encaminhamento DPESP-OAB</b>.',
+    'Identifique o resultado: sem nomeação, nomeação ativa ou nomeação cancelada.',
+    '<b>Se ativa:</b> anote nome, OAB e data. Use a mensagem "Curador especial — nomeação ativa".',
+    '<b>Se cancelada:</b> use "Curador especial — nomeação cancelada" e encaminhe a nova indicação.',
+    '<b>Se faltar o nº do processo:</b> use "Solicitar dados para verificar curador".',
+    'Depois de gerado o ofício de indicação, envie com "Envio de ofício de curador especial".'
+   ]}
+];
+
+const FERIADOS = [
+  ['2027-01-01','Confraternização Universal','nacional'],
+  ['2027-02-08','Segunda-feira de Carnaval','ponto'],
+  ['2027-02-09','Terça-feira de Carnaval','ponto'],
+  ['2027-02-10','Quarta-feira de Cinzas','ponto'],
+  ['2027-03-26','Sexta-feira Santa','nacional'],
+  ['2027-04-21','Tiradentes','nacional'],
+  ['2027-05-01','Dia do Trabalho','nacional'],
+  ['2027-05-27','Corpus Christi','ponto'],
+  ['2027-07-09','Revolução Constitucionalista','estadual'],
+  ['2027-09-07','Independência do Brasil','nacional'],
+  ['2027-10-12','Nossa Senhora Aparecida','nacional'],
+  ['2027-11-02','Finados','nacional'],
+  ['2027-11-15','Proclamação da República','nacional'],
+  ['2027-11-20','Dia Nacional de Zumbi e da Consciência Negra','nacional'],
+  ['2027-12-25','Natal','nacional'],
+];
+/* Feriados municipais: preencher no formato ['AAAA-MM-DD','Nome','municipal'] com o calendário oficial das prefeituras */
+const MUNICIPAIS = [];
+const TODOS_FER = [...FERIADOS, ...MUNICIPAIS].sort((a,b)=>a[0].localeCompare(b[0]));
+const FER_MAP = Object.fromEntries(TODOS_FER.map(([iso,nome,tipo])=>[iso,{nome,tipo}]));
+const TIPO_LBL = {nacional:'Nacional', estadual:'Estadual (SP)', ponto:'Ponto facultativo', municipal:'Municipal'};
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+
+/* ===== Telefones e endereços (fonte: painel de atendimento da Cassia) ===== */
+var CONTATOS=[
+ {grupo:"OAB — Assistência Judiciária",itens:[
+  {rot:"Telefone OAB",val:"(11) 4154-5191",tipo:"tel"},
+  {rot:"Atendimento — Santana de Parnaíba",val:END_SANT,tipo:"end",sub:"Segunda a sexta, das 9h às 12h · até 30 senhas por dia, no local, sem agendamento"},
+  {rot:"Reclamação contra advogado — presencial",val:END_RECL,tipo:"end",sub:"Segunda a sexta, das 9h às 12h · telefone (11) 4154-5191"},
+  {rot:"Atendimento — Pirapora do Bom Jesus (CIC)",val:END_PIRA,tipo:"end",sub:"Somente às sextas-feiras, das 9h às 12h · até 30 senhas por dia, no local"}]},
+ {grupo:"Fórum de Santana de Parnaíba",itens:[
+  {rot:"Endereço do Fórum",val:"R. Prof. Eugênio Teani, 215 — Jardim Prof. Benoa, Santana de Parnaíba/SP",tipo:"end",sub:"Atendimento ao público: seg. a sex., 13h às 17h · Advogado (com carteira OAB): seg. a sex., 9h às 17h"},
+  {rot:"1ª e 2ª Vara Cível",val:"(11) 4322-9839",tipo:"tel"},
+  {rot:"Juizado Especial Cível",val:"(11) 4322-9822",tipo:"tel"},
+  {rot:"Criminal",val:"(11) 4322-9830",tipo:"tel"},
+  {rot:"Distribuição judicial",val:"(11) 4322-9841",tipo:"tel"},
+  {rot:"Mandados",val:"(11) 4322-9824",tipo:"tel"},
+  {rot:"Administração",val:"(11) 4322-9836",tipo:"tel"},
+  {rot:"E-mail UPJ Cível",val:"parnaiba1cv@tjsp.jus.br",tipo:"email"},
+  {rot:"E-mail UPJ Cível",val:"parnaiba2cv@tjsp.jus.br",tipo:"email"},
+  {rot:"E-mail UPJ Família",val:"parnaibafam@tjsp.jus.br",tipo:"email"},
+  {rot:"E-mail UPJ 1ª e 2ª Família",val:"upj1e2famparnaiba@tjsp.jus.br",tipo:"email"}]},
+ {grupo:"Defensoria Pública — Assessoria de Convênios DPESP",itens:[
+  {rot:"Telefone DPESP",val:"(11) 4802-9622",tipo:"tel"},
+  {rot:"Telefone DPESP",val:"(11) 4802-9623",tipo:"tel"},
+  {rot:"E-mail DPESP",val:"ssi@defensoria.sp.def.br",tipo:"email"}]}
+];
+
+/* ===== Estado da sessão ===== */
+var estado={foco:"",prioridades:[],agenda:[],enviadas:[],envios:[],favoritas:[],passos:{},triagemFeitos:[],cotacaoFeitos:[],notas:[]};
+var moduloAtual="contatos", buscaQ="", ferFiltro="todos", agFiltro="todas", agQ="", agEditId=null, salvarObs=true;
+var catFiltro={atend:"Todas",recl:"Todas",advs:"Todas",cobr:"Todas",forum:"Todas"};
+var abertos={}, editandoPrio=null, proximoId=1000, textoGerado="", msgCotacao="", confirmarLimparHist=false;
+var TRIAGEM=[["Ouvir a pessoa","Anotar o pedido com palavras simples. Sem interromper."],["Conferir os documentos","Documento pessoal e documentos do caso."],["Ver o que falta","Listar o documento que falta e explicar como trazer."],["Explicar o próximo passo","Um passo de cada vez. Sem prometer resultado."],["Anotar prazo e retorno","Data certa, escrita na frente da pessoa."],["Encaminhar para quem decide","Triagem não decide o caso. Encaminhar e registrar."],["Confirmar que entendeu","Perguntar: ficou claro o próximo passo?"]];
+var COTACAO=[["Montar a lista do que precisa","Item, quantidade e medida."],["Pedir a cotação","Preço, prazo de entrega e frete, por escrito."],["Comparar as opções","Preço total, não só o item."],["Enviar só o link para a chefe aprovar","Não contratar antes da aprovação."],["Esperar o ok da chefe","Sem ok, não segue."],["Depois do ok, seguir e guardar o comprovante","Guardar link, valor e data."]];
+var MODULOS=[
+ ["contatos","Telefones e endereços","M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"],
+ ["atend","Atendimento","M4 5h16v11H9l-5 4z"],
+ ["recl","Reclamação","M12 3v18M5 21h14M12 6l-5 0m5 0l5 0M7 6l-2.5 6a3.5 3.5 0 0 0 5 0L7 6zm10 0l-2.5 6a3.5 3.5 0 0 0 5 0L17 6z"],
+ ["advs","Advogados","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0"],
+ ["cobr","Cobrança advogado","M3 6h18v12H3zM3 7l9 6 9-6"],
+ ["forum","Fórum · Nomeações","M3 21h18M5 21V10m4.5 11V10m5 11V10M19 21V10M3 10l9-6 9 6z"],
+ ["email","E-mail Outlook","M3 5h18v14H3zM3 6l9 7 9-7"],
+ ["agenda","Agenda","M5 5h14v16H5zM5 10h14M8 3v4M16 3v4"],
+ ["fer","Feriados 2027","M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 7v5l3 3"],
+ ["hist","Histórico de envios","M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"],
+ ["ferramentas","Triagem · Cotação · Notas","M14 7a4 4 0 0 1 5.6-3.4L16 7.2 17.8 9l3.6-3.6A4 4 0 0 1 17.5 11L8 20.5a2.1 2.1 0 0 1-3-3L14 7z"]];
+function nomeModulo(m){if(m==="busca")return"Resultados da busca";for(var i=0;i<MODULOS.length;i++)if(MODULOS[i][0]===m)return MODULOS[i][1];return m;}
+function acha(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null;}
+function bindLista(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),function(b){b.addEventListener("click",function(){var a=Array.prototype.filter.call(b.attributes,function(x){return x.name.indexOf("data-")===0;})[0];fn(a.value,b);});});}
+function bindIr(){Array.prototype.forEach.call(document.querySelectorAll("[data-ir]"),function(b){b.addEventListener("click",function(){abrirModulo(b.getAttribute("data-ir"));});});}
+function abrirModulo(m){moduloAtual=m;if(m!=="busca"){$("buscaGlobal").value="";buscaQ="";$("buscaInfo").textContent="";}render();var t=document.querySelector("main.trabalho");if(window.innerWidth>900)t.scrollTop=0;else t.scrollIntoView();}
+
+/* rascunhos dos campos da tela de trabalho */
+var rascunhos={},ignorarRascunho={};
+function capturarRascunhos(){Array.prototype.forEach.call(document.querySelectorAll("#conteudoTrabalho input[id],#conteudoTrabalho textarea[id],#conteudoTrabalho select[id]"),function(el){if(el.type==="file")return;if(ignorarRascunho[el.id]){delete ignorarRascunho[el.id];delete rascunhos[el.id];return;}rascunhos[el.id]=el.value;});}
+function restaurarRascunhos(){Object.keys(rascunhos).forEach(function(id){var el=$(id);if(el&&el.type!=="file")el.value=rascunhos[id];});}
+function limparRascunho(ids){ids.forEach(function(id){ignorarRascunho[id]=true;delete rascunhos[id];});}
+
+/* ===== Painel esquerdo ===== */
+function agendaUrgente(){var h=hojeISO();return estado.agenda.filter(function(x){return !x.feito&&x.data<=h;});}
+function proxima(){for(var i=0;i<estado.prioridades.length;i++)if(!estado.prioridades[i].feito)return estado.prioridades[i];return null;}
+function linhaQuick(rot,val,sub,tipo){
+ var acao=tipo==="tel"?'<a class="btn small" href="tel:+55'+val.replace(/\D/g,"")+'">Ligar</a>':"";
+ return '<div class="quick"><div class="q-t">'+esc(rot)+'</div><div class="'+(tipo==="tel"?"q-v":"q-a")+'" style="'+(tipo==="tel"?"":"font-size:17.5px;color:var(--ink);font-weight:700")+'">'+esc(val)+'</div>'
+  +(sub?'<div class="q-a">'+esc(sub)+'</div>':"")
+  +'<div class="actions" style="margin-top:10px"><button class="btn ghost small" type="button" data-copy="'+esc(val)+'">Copiar</button>'+acao+"</div></div>";
+}
+function renderPainel(){
+ var d=new Date(),dt=d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("hojeData").textContent=dt.charAt(0).toUpperCase()+dt.slice(1)+" • Santana de Parnaíba, SP";
+ var total=estado.prioridades.length,feitas=estado.prioridades.filter(function(p){return p.feito;}).length,restam=total-feitas;
+ var pct=total?Math.round(feitas/total*100):0,urg=agendaUrgente().length;
+ $("cRestam").textContent=restam;$("cAgenda").textContent=urg;$("cMsgs").textContent=MSGS.length;
+ $("cAgendaBox").className="mini"+(urg>0?" alert":"");
+ $("progressoTxt").textContent=total?(pct+"% do dia feito — "+feitas+" de "+total+" tarefas"):"0% do dia feito";
+ $("progressoBarra").style.width=pct+"%";
+ var anel=$("anelValor");if(anel){anel.style.strokeDashoffset=(276.5*(1-pct/100)).toFixed(1);$("anelPct").textContent=pct+"%";}
+ var prox=proxima();
+ $("proximaTarefa").innerHTML=!total?'<div class="proxima"><div class="rot">Próxima tarefa</div><div class="txt">Monte a demanda do dia aqui embaixo.</div></div>'
+  :prox?'<div class="proxima"><div class="rot">Próxima tarefa</div><div class="txt">'+esc(prox.texto)+'</div><div class="actions"><button class="btn small" type="button" data-prio-feito="'+prox.id+'">Concluir esta</button></div></div>'
+  :'<div class="proxima"><div class="rot">Demanda do dia</div><div class="txt">Tudo feito. Dia cumprido.</div></div>';
+ $("agoraTxt").textContent=prox?("Agora: "+prox.texto):(total?"Demanda do dia cumprida":"Sem tarefa na demanda ainda");
+ $("alertaAgenda").innerHTML=urg?'<div class="alertbox">Agenda: '+urg+" demanda(s) para hoje ou atrasada(s)."+'<div class="actions"><button class="btn red small" type="button" data-ir="agenda">Abrir agenda</button></div></div>'
+  :'<div class="okbox">Nenhuma demanda da agenda vencendo hoje.</div>';
+ $("quickContatos").innerHTML=
+  linhaQuick("Telefone OAB — Assistência Judiciária","(11) 4154-5191","","tel")
+  +linhaQuick("Santana de Parnaíba — atendimento",END_SANT,"Seg. a sex., 9h às 12h · até 30 senhas/dia","end")
+  +linhaQuick("Reclamação — só presencial",END_RECL,"Seg. a sex., 9h às 12h","end")
+  +linhaQuick("Pirapora do Bom Jesus — CIC",END_PIRA,"Sextas, 9h às 12h · até 30 senhas/dia","end")
+  +linhaQuick("Fórum de Santana de Parnaíba","R. Prof. Eugênio Teani, 215 — Jardim Prof. Benoa","Público seg.–sex. 13h–17h · Advogado 9h–17h","end");
+ $("atalhos").innerHTML=MODULOS.map(function(m){
+  var badge=(m[0]==="agenda"&&urg>0)?'<span class="badge">'+urg+"</span>":"";
+  return '<button type="button" data-modulo="'+m[0]+'" class="'+(m[0]==="contatos"?"destaque ":"")+(moduloAtual===m[0]?"on":"")+'" aria-pressed="'+(moduloAtual===m[0])+'">'
+   +'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+m[2]+'"/></svg>'
+   +m[1]+badge+"</button>";}).join("");
+ Array.prototype.forEach.call($("atalhos").querySelectorAll("button"),function(b){b.addEventListener("click",function(){abrirModulo(b.getAttribute("data-modulo"));});});
+ $("listaDemanda").innerHTML=total?estado.prioridades.map(function(p,i){
+  if(editandoPrio===p.id)return '<div class="tarefa"><label for="editPrioInput">Editar tarefa</label><input type="text" id="editPrioInput" value="'+esc(p.texto)+'"><div class="tarefa-acoes"><button class="btn small" type="button" data-prio-salva="'+p.id+'">Salvar</button><button class="btn ghost small" type="button" id="prioCancela">Cancelar</button></div></div>';
+  return '<div class="tarefa'+(p.feito?" done":"")+'"><div class="tarefa-linha"><div class="tarefa-num">'+(p.feito?"✓":i+1)+'</div><div class="tarefa-txt">'+esc(p.texto)+'</div></div><div class="tarefa-acoes">'
+   +'<button class="btn small '+(p.feito?"ghost":"")+'" type="button" data-prio-feito="'+p.id+'">'+(p.feito?"Desmarcar":"Concluir")+"</button>"
+   +'<button class="btn ghost small" type="button" data-prio-edita="'+p.id+'">Editar</button>'
+   +'<button class="btn ghost small" type="button" data-prio-sobe="'+p.id+'" '+(i===0?"disabled":"")+' aria-label="Subir na ordem">↑</button>'
+   +'<button class="btn ghost small" type="button" data-prio-desce="'+p.id+'" '+(i===total-1?"disabled":"")+' aria-label="Descer na ordem">↓</button>'
+   +'<button class="btn ghost small" type="button" data-prio-apaga="'+p.id+'">Apagar</button></div></div>';}).join("")
+  :'<div class="empty" style="margin-top:14px">Nenhuma tarefa ainda.<br>Escreva a primeira aqui em cima.</div>';
+ $("acoesDemanda").innerHTML=feitas?'<button class="btn ghost small" type="button" id="limpaFeitas">Tirar as concluídas da lista</button>':"";
+ bindLista("[data-prio-feito]",function(id){var p=acha(estado.prioridades,Number(id));p.feito=!p.feito;render();});
+ bindLista("[data-prio-apaga]",function(id){estado.prioridades=estado.prioridades.filter(function(p){return p.id!==Number(id);});render();});
+ function move(id,dir){var arr=estado.prioridades;for(var i=0;i<arr.length;i++)if(arr[i].id===Number(id)){var j=i+dir;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;return;}}
+ bindLista("[data-prio-sobe]",function(id){move(id,-1);render();});
+ bindLista("[data-prio-desce]",function(id){move(id,1);render();});
+ bindLista("[data-prio-edita]",function(id){editandoPrio=Number(id);render();var el=$("editPrioInput");if(el){el.focus();el.select();}});
+ bindLista("[data-prio-salva]",function(id){var v=$("editPrioInput").value.trim();if(v)acha(estado.prioridades,Number(id)).texto=v;editandoPrio=null;render();toast("Tarefa salva.");});
+ var canc=$("prioCancela");if(canc)canc.addEventListener("click",function(){editandoPrio=null;render();});
+ var limpa=$("limpaFeitas");if(limpa)limpa.addEventListener("click",function(){estado.prioridades=estado.prioridades.filter(function(p){return !p.feito;});render();toast("Concluídas tiradas da lista.");});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){b.addEventListener("click",function(){copiar(b.getAttribute("data-copy"),"Copiado: "+b.getAttribute("data-copy"));});});
+}
+
+/* ===== Cartões de mensagem ===== */
+function cardMsg(m,comOrigem){
+ var v=V(),txt=m.build(v),falta=faltam(m.needs);
+ var env=estado.enviadas.indexOf(m.id)>=0,fav=estado.favoritas.indexOf(m.id)>=0,aberto=!!abertos[m.id];
+ return '<article class="msgcard'+(env?" enviada":"")+'">'
+  +(comOrigem?'<div class="origem">Aba: '+NOME_ABA[m.tab]+"</div>":"")
+  +'<div class="cardhead"><span class="tag '+(TAGCLS[m.tc]||"")+'">'+esc(m.cat)+'</span>'
+  +'<button class="star'+(fav?" on":"")+'" type="button" data-fav="'+m.id+'" aria-label="'+(fav?"Remover dos favoritos":"Marcar como favorita")+'">★</button></div>'
+  +"<h3>"+(m.pin?"📌 ":"")+esc(m.titulo)+"</h3>"
+  +(m.pede?'<div class="pede"><b>Pedir:</b> '+esc(m.pede)+"</div>":"")
+  +'<div class="msgtxt'+(aberto?" aberto":"")+'">'+esc(txt)+"</div>"
+  +'<div class="actions" style="margin-top:10px"><button class="btn ghost small" type="button" data-mais="'+m.id+'">'+(aberto?"Recolher":"Ver mensagem completa")+"</button></div>"
+  +(falta.length?'<div class="faltam">Falta preencher nos Dados do caso: '+esc(falta.join(", "))+"</div>":"")
+  +'<div class="actions"><button class="btn" type="button" data-copia-msg="'+m.id+'" style="flex:1">Copiar mensagem</button>'
+  +'<button class="btn small '+(env?"ghost":"green")+'" type="button" data-enviada="'+m.id+'">'+(env?"Enviada ✓ (desmarcar)":"Marcar enviada")+"</button></div></article>";
+}
+function bindCards(){
+ bindLista("[data-copia-msg]",function(id){copiar(POR_ID[id].build(V()),"Mensagem copiada. Cole onde for enviar.");});
+ bindLista("[data-mais]",function(id){abertos[id]=!abertos[id];render();});
+ bindLista("[data-fav]",function(id){var i=estado.favoritas.indexOf(id);if(i>=0)estado.favoritas.splice(i,1);else estado.favoritas.push(id);render();});
+ bindLista("[data-enviada]",function(id){
+  var i=estado.enviadas.indexOf(id);
+  if(i>=0){estado.enviadas.splice(i,1);toast("Marca de enviada retirada.");}
+  else{estado.enviadas.push(id);var m=POR_ID[id],agora=new Date();
+   estado.envios.unshift({id:id,titulo:m.titulo,cat:NOME_ABA[m.tab]+" · "+m.cat,dest:bruto("adv")||bruto("ass")||"",data:hojeISO(),hora:pad(agora.getHours())+":"+pad(agora.getMinutes())});
+   toast("Registrada no Histórico de envios.");}
+  render();});
+}
+var INFO_ABA={
+ atend:["Atendimento ao Assistido","Escolha o assunto ou busque em tudo, no painel. A apresentação completa fica na mensagem de boas-vindas.",'<div class="aviso"><b>Lembrete:</b> consultas de cadastro, andamento de inscrição e anuidade ficam no módulo Advogados.</div>'],
+ recl:["Reclamação contra Advogado","Ordem: pedir o CPF, verificar a nomeação e orientar conforme o caso.",'<div class="aviso red"><b>Reclamação contra advogado só é aceita presencialmente.</b> Não aceitamos por WhatsApp, e-mail, áudio ou outro meio eletrônico.<br>Endereço: '+esc(END_RECL)+" · Telefone: (11) 4154-5191</div>"],
+ advs:["Orientações para Advogados","Consulta de cadastro, andamento de inscrição, inscrição, certificado digital, token e anuidade. Toda mensagem se apresenta ao advogado.",''],
+ cobr:["Contato com Advogado Nomeado","Preencha os Dados do caso aqui em cima. Os campos entram nas mensagens automaticamente, da 1ª cobrança cordial até a notificação formal.",''],
+ forum:["Fórum · Nomeações Especiais","Confira o que tem em mãos, marque cada passo no DOL e use as mensagens. Os Dados do caso ficam aqui em cima.",'']
+};
+function viewMensagens(tab){
+ var info=INFO_ABA[tab],doTab=MSGS.filter(function(m){return m.tab===tab;});
+ var cats=["Todas"];doTab.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat);});
+ var lista=doTab.filter(function(m){return catFiltro[tab]==="Todas"||m.cat===catFiltro[tab];})
+  .sort(function(a,b){return (estado.favoritas.indexOf(b.id)>=0?1:0)-(estado.favoritas.indexOf(a.id)>=0?1:0);});
+ var extra="";
+ if(tab==="forum"){
+  extra="<h3>Passo a passo no DOL</h3>"+PROC.map(function(p){
+   var marc=estado.passos[p.key]||[],feitos=p.passos.filter(function(_,i){return marc[i];}).length;
+   return '<details class="proc"'+(p.aberto?" open":"")+'><summary>'+esc(p.titulo)+'<span class="prog">'+feitos+"/"+p.passos.length+'</span></summary><div class="proc-body">'
+    +'<div class="aviso"><b>Tenha em mãos:</b><ul style="margin:6px 0 0;padding-left:22px">'+p.tenha.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul></div>"
+    +'<p class="sub">'+esc(p.quando)+"</p>"
+    +p.passos.map(function(t,i){return '<div class="step'+(marc[i]?" done":"")+'"><div class="num">'+(marc[i]?"✓":i+1)+'</div><div class="step-txt">'+t+'</div><button class="btn small '+(marc[i]?"ghost":"")+'" type="button" data-passo="'+p.key+":"+i+'">'+(marc[i]?"Desmarcar":"Feito")+"</button></div>";}).join("")
+    +'<div class="actions"><button class="btn ghost" type="button" data-passo-reset="'+p.key+'">Reiniciar passos</button></div></div></details>';}).join("")
+   +"<h3>Mensagens para o Fórum</h3>";
+ }
+ var fim=tab==="forum"?'<h3>Telefones e e-mails do Fórum e da DPESP</h3>'+blocoContatos(CONTATOS.slice(1)):"";
+ return '<div class="card"><h2>'+info[0]+'</h2><p class="sub">'+info[1]+"</p>"+info[2]+extra
+  +'<div class="chips">'+cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(catFiltro[tab]===c?"on":"")+'">'+esc(c)+"</button>";}).join("")+"</div>"
+  +(lista.length?'<div class="grid">'+lista.map(function(m){return cardMsg(m,false);}).join("")+"</div>":'<div class="empty">Nenhuma mensagem nesta categoria.</div>')
+  +fim+"</div>";
+}
+function bindMensagens(tab){
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){b.addEventListener("click",function(){catFiltro[tab]=b.getAttribute("data-cat");render();});});
+ bindCards();bindCopyBtns();
+ bindLista("[data-passo]",function(v){var p=v.split(":");estado.passos[p[0]]=estado.passos[p[0]]||[];estado.passos[p[0]][Number(p[1])]=!estado.passos[p[0]][Number(p[1])];render();});
+ bindLista("[data-passo-reset]",function(k){estado.passos[k]=[];render();toast("Passos reiniciados.");});
+}
+function bindCopyBtns(){Array.prototype.forEach.call(document.querySelectorAll("#conteudoTrabalho [data-copy]"),function(b){b.addEventListener("click",function(){copiar(b.getAttribute("data-copy"),"Copiado: "+b.getAttribute("data-copy"));});});}
+
+/* ===== Contatos ===== */
+function linhaContato(it){
+ var acao="";
+ if(it.tipo==="tel")acao='<a class="btn small" href="tel:+55'+it.val.replace(/\D/g,"")+'">Ligar</a>';
+ if(it.tipo==="email")acao='<a class="btn small" href="mailto:'+esc(it.val)+'">E-mail</a>';
+ return '<div class="linha-contato"><div class="lc-txt"><div class="lc-rot">'+esc(it.rot)+'</div><div class="lc-val'+(it.tipo==="end"?" end":"")+'">'+esc(it.val)+"</div>"
+  +(it.sub?'<div class="lc-sub">'+esc(it.sub)+"</div>":"")+'</div>'
+  +'<button class="btn ghost small" type="button" data-copy="'+esc(it.val)+'">Copiar</button>'+acao+"</div>";
+}
+function blocoContatos(grupos){
+ return grupos.map(function(g){
+  var tudo=g.grupo+"\n"+g.itens.map(function(it){return it.rot+": "+it.val+(it.sub?" ("+it.sub+")":"");}).join("\n");
+  return '<div class="contato"><h3>'+esc(g.grupo)+"</h3>"+g.itens.map(linhaContato).join("")
+   +'<div class="actions"><button class="btn ghost" type="button" data-copy="'+esc(tudo)+'">Copiar tudo deste bloco</button></div></div>';}).join("");
+}
+function viewContatos(){
+ return '<div class="card"><h2>Telefones e endereços</h2>'
+  +'<p class="sub">Tudo num lugar só, letra grande, copiar num toque. Use também a busca no topo: digite 4154, Fórum, Pirapora, DPESP…</p>'
+  +'<div class="aviso"><b>OAB — Assistência Judiciária: (11) 4154-5191</b><br>Santana: seg. a sex., 9h às 12h, até 30 senhas/dia. Pirapora (CIC): só sextas, 9h às 12h, até 30 senhas/dia. Reclamação: só presencial.</div>'
+  +blocoContatos(CONTATOS)+"</div>";
+}
+
+/* ===== Busca global ===== */
+function viewBusca(){
+ var q=buscaQ.toLowerCase(),v=V();
+ var msgs=MSGS.filter(function(m){return (m.titulo+" "+(m.pede||"")+" "+NOME_ABA[m.tab]+" "+m.build(v)).toLowerCase().indexOf(q)>=0;});
+ var conts=[];
+ CONTATOS.forEach(function(g){g.itens.forEach(function(it){if((g.grupo+" "+it.rot+" "+it.val+" "+(it.sub||"")).toLowerCase().indexOf(q)>=0)conts.push({grupo:g.grupo,it:it});});});
+ $("buscaInfo").textContent=(msgs.length+conts.length)+" resultado(s) para “"+buscaQ+"”";
+ return '<div class="card"><h2>Resultados da busca</h2><p class="sub">Mensagens de todas as abas e telefones/endereços que combinam com “'+esc(buscaQ)+'”. Cada cartão mostra a aba de origem.</p>'
+  +(conts.length?"<h3>Telefones, endereços e e-mails</h3>"+conts.map(function(c){return '<div class="contato"><div class="origem">'+esc(c.grupo)+"</div>"+linhaContato(c.it)+"</div>";}).join(""):"")
+  +(msgs.length?"<h3>Mensagens</h3>"+'<div class="grid">'+msgs.map(function(m){return cardMsg(m,true);}).join("")+"</div>":"")
+  +(!msgs.length&&!conts.length?'<div class="empty">Nada encontrado. Tente outra palavra: curador, token, documentos, Fórum, 4154…</div>':"")
+  +"</div>";
+}
+
+/* ===== E-mail ===== */
+function viewEmail(){
+ var t=textoEmail();
+ return '<div class="card"><h2>E-mail padronizado — Outlook</h2>'
+  +'<p class="sub">Escolha o modelo, preencha o destinatário e copie ou abra no Outlook. Confira o texto antes de enviar.</p>'
+  +'<div class="row"><div><label for="emDest">Nome do destinatário (opcional)</label><input type="text" id="emDest" value="'+esc(emState.dest)+'" placeholder="Ex.: Dr(a). Maria da Silva"></div>'
+  +'<div><label for="emPara">E-mail do destinatário (opcional)</label><input type="email" id="emPara" value="'+esc(emState.para)+'" placeholder="nome@exemplo.com"></div></div>'
+  +'<label for="emAssunto">Assunto (opcional, troca o padrão)</label><input type="text" id="emAssunto" value="'+esc(emState.assunto)+'">'
+  +"<h3>Modelo</h3><div class=\"chips\">"+Object.keys(EM_MODELOS).map(function(k){return '<button type="button" data-em-modelo="'+k+'" class="'+(emState.modelo===k?"on":"")+'" title="'+esc(EM_MODELOS[k].desc)+'">'+esc(EM_MODELOS[k].nome)+"</button>";}).join("")+"</div>"
+  +'<p class="sub">'+esc(EM_MODELOS[emState.modelo].desc)+"</p>"
+  +"<h3>Assinatura</h3><div class=\"chips\">"
+  +'<button type="button" data-em-ass="formal" class="'+(emState.assinatura==="formal"?"on":"")+'">Formal — Atenciosamente</button>'
+  +'<button type="button" data-em-ass="cordial" class="'+(emState.assinatura==="cordial"?"on":"")+'">Cordial — Com carinho e à disposição</button></div>'
+  +'<div class="preview" id="emPreview"></div>'
+  +'<div class="actions"><button class="btn" type="button" id="btnCopiaEmail">Copiar e-mail</button>'
+  +'<button class="btn ghost" type="button" id="btnOutlook">Abrir no Outlook</button></div>'
+  +'<p class="sub" style="margin-top:12px">“Abrir no Outlook” usa o programa de e-mail padrão do seu computador.</p></div>';
+}
+function atualizarPreviewEmail(){var t=textoEmail();var el=$("emPreview");if(el)el.textContent="Para: "+(t.para||"(digite o e-mail do destinatário)")+"\nAssunto: "+t.assunto+"\n\n"+t.corpo;}
+function bindEmail(){
+ atualizarPreviewEmail();
+ [["emDest","dest"],["emPara","para"],["emAssunto","assunto"]].forEach(function(p){
+  $(p[0]).addEventListener("input",function(){emState[p[1]]=this.value;atualizarPreviewEmail();});});
+ bindLista("[data-em-modelo]",function(k){emState.modelo=k;emState.assunto="";render();});
+ bindLista("[data-em-ass]",function(k){emState.assinatura=k;render();});
+ $("btnCopiaEmail").addEventListener("click",function(){var t=textoEmail();copiar((t.para?"Para: "+t.para+"\n":"")+"Assunto: "+t.assunto+"\n\n"+t.corpo,"E-mail copiado. Cole no Outlook.");});
+ $("btnOutlook").addEventListener("click",function(){var t=textoEmail();
+  if(t.para&&!/^\S+@\S+\.\S+$/.test(t.para)){toast("Confira o e-mail do destinatário.");return;}
+  var a=document.createElement("a");a.href="mailto:"+(t.para?encodeURIComponent(t.para):"")+"?subject="+encodeURIComponent(t.assunto)+"&body="+encodeURIComponent(t.corpo);document.body.appendChild(a);a.click();a.remove();});
+}
+
+/* ===== Histórico ===== */
+function viewHist(){
+ return '<div class="card"><h2>Histórico de envios</h2>'
+  +'<p class="sub">Registro de cada mensagem marcada como “Enviada”, com data, hora e destinatário (advogado ou assistido dos Dados do caso). Guarde com o backup do painel.</p>'
+  +'<div class="actions" style="margin:0 0 8px"><button class="btn" type="button" id="btnExportHist">Exportar .txt</button>'
+  +(confirmarLimparHist?'<button class="btn red" type="button" id="btnLimparHist2">Confirmar: limpar histórico</button><button class="btn ghost" type="button" id="btnLimparHistNao">Não limpar</button>'
+    :'<button class="btn ghost" type="button" id="btnLimparHist">Limpar histórico</button>')+"</div>"
+  +(estado.envios.length?estado.envios.map(function(e){
+     return '<div class="hist-item"><div class="grow"><div class="ag-titulo">'+esc(e.titulo)+'</div><div class="meta">'+fmtData(e.data)+" às "+esc(e.hora)+" · "+esc(e.cat)+(e.dest?" · Para: "+esc(e.dest):"")+"</div></div></div>";}).join("")
+    :'<div class="empty">Nenhum envio registrado. Ao marcar uma mensagem como “Enviada”, o registro aparece aqui.</div>')
+  +"</div>";
+}
+function bindHist(){
+ $("btnExportHist").addEventListener("click",function(){
+  if(!estado.envios.length){toast("O histórico está vazio.");return;}
+  var linhas=["HISTÓRICO DE ENVIOS — ASSISTÊNCIA JUDICIÁRIA SANTANA DE PARNAÍBA",""];
+  estado.envios.forEach(function(e){linhas.push(fmtData(e.data)+" "+e.hora+" — "+e.titulo+" ("+e.cat+")"+(e.dest?" — Para: "+e.dest:""));});
+  baixar("historico-envios-"+hojeISO()+".txt",linhas.join("\n"));toast("Arquivo gerado.");});
+ var b1=$("btnLimparHist");if(b1)b1.addEventListener("click",function(){if(!estado.envios.length){toast("O histórico já está vazio.");return;}confirmarLimparHist=true;render();});
+ var b2=$("btnLimparHist2");if(b2)b2.addEventListener("click",function(){estado.envios=[];confirmarLimparHist=false;render();toast("Histórico limpo. As mensagens continuam marcadas como enviadas.");});
+ var b3=$("btnLimparHistNao");if(b3)b3.addEventListener("click",function(){confirmarLimparHist=false;render();});
+}
+
+/* ===== Feriados 2027 ===== */
+function quandoFer(iso){var d=diffDias(hojeISO(),iso);if(d<0)return"já passou";if(d===0)return"hoje";return"faltam "+d+" dia"+(d>1?"s":"");}
+function viewFer(){
+ var h=hojeISO(),prox=null;TODOS_FER.forEach(function(f){if(!prox&&f[0]>=h)prox=f;});
+ var cont={nacional:0,estadual:0,ponto:0,municipal:0};TODOS_FER.forEach(function(f){cont[f[2]]++;});
+ var meses=MESES.map(function(nome,mes){
+  var ini=new Date(2027,mes,1).getDay(),dias=new Date(2027,mes+1,0).getDate(),cells="";
+  for(var i=0;i<ini;i++)cells+="<span></span>";
+  for(var d=1;d<=dias;d++){var iso="2027-"+pad(mes+1)+"-"+pad(d),f=FER_MAP[iso];
+   cells+='<span class="'+(f?"hol "+f.tipo:"")+(iso===h?" hoje":"")+'"'+(f?' data-fer="'+iso+'" title="'+esc(f.nome)+'" role="button" tabindex="0"':"")+">"+d+"</span>";}
+  return '<div class="mes"><div class="mes-t">'+nome+'</div><div class="mes-g"><span class="dsem">D</span><span class="dsem">S</span><span class="dsem">T</span><span class="dsem">Q</span><span class="dsem">Q</span><span class="dsem">S</span><span class="dsem">S</span></div><div class="mes-g">'+cells+"</div></div>";}).join("");
+ var lista=TODOS_FER.filter(function(f){return ferFiltro==="todos"||f[2]===ferFiltro;});
+ return '<div class="card"><h2>Feriados e pontos facultativos — 2027</h2>'
+  +'<p class="sub">Nacionais, estadual de São Paulo e pontos facultativos. Os municipais de Santana de Parnaíba e Pirapora do Bom Jesus entram assim que o calendário oficial for cadastrado.</p>'
+  +'<div class="stats"><div class="stat destaque"><span>Próximo feriado</span><b>'+(prox?esc(prox[1]):"Nenhum")+"</b>"+(prox?fmtData(prox[0])+" · "+quandoFer(prox[0]):"")+"</div>"
+  +'<div class="stat"><b>'+TODOS_FER.length+"</b>datas em 2027</div>"
+  +'<div class="stat"><b>'+cont.nacional+"</b>nacionais</div>"
+  +'<div class="stat"><b>'+cont.estadual+"</b>estadual (SP)</div>"
+  +'<div class="stat"><b>'+cont.ponto+"</b>pontos facultativos</div>"
+  +'<div class="stat"><b>'+cont.municipal+"</b>municipais"+(cont.municipal?"":" (a cadastrar)")+"</div></div>"
+  +"<h3>Calendário 2027</h3><p class=\"sub\">Toque num dia marcado para ver o nome.</p>"
+  +'<div class="meses">'+meses+"</div><h3>Lista de datas</h3>"
+  +'<div class="chips">'+[["todos","Todos"],["nacional","Nacionais"],["estadual","Estaduais"],["ponto","Pontos facultativos"],["municipal","Municipais"]].map(function(f){return '<button type="button" data-fer-filtro="'+f[0]+'" class="'+(ferFiltro===f[0]?"on":"")+'">'+f[1]+"</button>";}).join("")+"</div>"
+  +(lista.length?lista.map(function(f){
+     var cls=f[2]==="ponto"?"amber":f[2]==="estadual"?"purple":f[2]==="municipal"?"green":"red";
+     return '<div class="fer-item'+(diffDias(h,f[0])<0?" passado":"")+'"><div class="grow"><div class="ag-titulo">'+esc(f[1])+'</div><div class="meta">'+fmtData(f[0])+" · "+diaSemana(f[0])+" · "+quandoFer(f[0])+'</div></div><span class="badge '+cls+'">'+TIPO_LBL[f[2]]+'</span><button class="btn ghost small" type="button" data-agendar-fer="'+f[0]+'">Agendar</button></div>';}).join("")
+    :'<div class="empty">'+(ferFiltro==="municipal"?"Feriados municipais de Santana de Parnaíba e Pirapora do Bom Jesus ainda não cadastrados. Com o calendário oficial das prefeituras, eles entram aqui.":"Nenhum feriado neste filtro.")+"</div>")
+  +"</div>";
+}
+function bindFer(){
+ bindLista("[data-fer-filtro]",function(f){ferFiltro=f;render();});
+ bindLista("[data-fer]",function(iso){toast(fmtData(iso)+" — "+FER_MAP[iso].nome);});
+ bindLista("[data-agendar-fer]",function(iso){
+  abrirModulo("agenda");
+  rascunhos={agData:iso,agTipo:"Outro",agTitulo:"Sem expediente — "+FER_MAP[iso].nome};
+  render();toast("Preenchido na Agenda. Confira e toque em Adicionar.");});
+}
+
+/* ===== Agenda ===== */
+var AG_FILTROS=[["todas","Todas"],["hoje","Hoje"],["semana","Próximos 7 dias"],["pend","Pendentes"],["atras","Atrasadas"],["feitas","Concluídas"]];
+function passaFiltroAg(it){var h=hojeISO(),fim=addDias(h,7);
+ if(agFiltro==="hoje")return it.data===h;
+ if(agFiltro==="semana")return !it.feito&&it.data>=h&&it.data<=fim;
+ if(agFiltro==="pend")return !it.feito;
+ if(agFiltro==="atras")return !it.feito&&it.data<h;
+ if(agFiltro==="feitas")return it.feito;
+ return true;}
+function avisoDia(data){if(!data)return"";var p=data.split("-").map(Number),dow=new Date(p[0],p[1]-1,p[2]).getDay(),f=FER_MAP[data];
+ if(f)return"Feriado: "+f.nome+". Sem expediente.";
+ if(dow===0||dow===6)return"Fim de semana. Sem expediente forense.";
+ return"";}
+function viewAgenda(){
+ var h=hojeISO(),fim=addDias(h,7),pend=estado.agenda.filter(function(x){return !x.feito;});
+ var atras=pend.filter(function(x){return x.data<h;}).length;
+ var q=agQ.toLowerCase();
+ var lista=estado.agenda.filter(function(x){return passaFiltroAg(x)&&(!q||(x.titulo+" "+(x.obs||"")+" "+x.tipo).toLowerCase().indexOf(q)>=0);})
+  .sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;});
+ var html="",diaAtual="";
+ lista.forEach(function(x){
+  if(x.data!==diaAtual){diaAtual=x.data;var f=FER_MAP[diaAtual];
+   html+='<h3 style="text-transform:capitalize">'+diaSemana(diaAtual,{weekday:"long",day:"2-digit",month:"long"})+(f?' <span class="badge red">Feriado: '+esc(f.nome)+"</span>":"")+"</h3>";}
+  var dias=diffDias(h,x.data);
+  html+='<div class="ag-item'+(x.feito?" feito":"")+'"><div class="grow"><div class="ag-titulo">'+esc(x.titulo)+'</div><div class="meta">'
+   +(x.hora?esc(x.hora)+" · ":"")+esc(x.tipo)
+   +(!x.feito&&x.data<h?' <span class="badge red">Atrasada</span>':"")
+   +(!x.feito&&x.data===h?' <span class="badge">Hoje</span>':"")
+   +(!x.feito&&dias>0&&dias<=3?' <span class="badge amber">Vence em '+dias+" dia"+(dias>1?"s":"")+"</span>":"")
+   +"</div>"+(x.obs?'<div style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(x.obs)+"</div>":"")+"</div>"
+   +'<button class="btn small '+(x.feito?"ghost":"green")+'" type="button" data-ag-feito="'+x.id+'">'+(x.feito?"Desmarcar":"Concluir")+"</button>"
+   +'<button class="btn ghost small" type="button" data-ag-edita="'+x.id+'">Editar</button>'
+   +'<button class="btn ghost small" type="button" data-ag-apaga="'+x.id+'">Remover</button></div>';});
+ return '<div class="card"><h2>Agenda — Demandas da Subseção</h2>'
+  +'<p class="sub">Anote as demandas do calendário da Subseção. Evite CPF e número completo de processo nas observações. Guarde com o backup do painel.</p>'
+  +'<div class="stats"><div class="stat"><b>'+pend.filter(function(x){return x.data===h;}).length+"</b>para hoje</div>"
+  +'<div class="stat"><b>'+pend.filter(function(x){return x.data>h&&x.data<=fim;}).length+"</b>próximos 7 dias</div>"
+  +'<div class="stat'+(atras?" alerta":"")+'"><b>'+atras+"</b>atrasadas</div>"
+  +'<div class="stat"><b>'+estado.agenda.filter(function(x){return x.feito;}).length+"</b>concluídas</div></div>"
+  +'<div class="row"><div><label for="agData">Data</label><input type="date" id="agData"></div>'
+  +'<div><label for="agHora">Horário</label><input type="time" id="agHora"></div>'
+  +'<div><label for="agTipo">Tipo</label><select id="agTipo"><option>Calendário da Subseção</option><option>Prazo</option><option>Audiência</option><option>Reunião</option><option>Outro</option></select></div></div>'
+  +'<label for="agTitulo">Demanda</label><input type="text" id="agTitulo" placeholder="Ex.: Entregar relatório mensal">'
+  +'<label for="agObs">Observações</label><textarea id="agObs" placeholder="Detalhes gerais. Evite CPF e número completo de processo."></textarea>'
+  +'<div id="agAviso"></div>'
+  +'<div class="actions"><button class="btn" type="button" id="btnSalvarAg">'+(agEditId!==null?"Salvar alterações":"+ Adicionar")+"</button>"
+  +(agEditId!==null?'<button class="btn ghost" type="button" id="btnCancelaAg">Cancelar edição</button>':"")
+  +'<button class="btn ghost" type="button" id="btnSalvarObs">'+(salvarObs?"Observações: guardar ✓":"Observações: não guardar")+"</button></div>"
+  +'<label for="agBusca">Pesquisar demanda</label><input type="search" id="agBusca" placeholder="Pesquisar demanda..." value="'+esc(agQ)+'">'
+  +'<div class="chips">'+AG_FILTROS.map(function(f){return '<button type="button" data-ag-filtro="'+f[0]+'" class="'+(agFiltro===f[0]?"on":"")+'">'+f[1]+"</button>";}).join("")+"</div>"
+  +'<div class="actions" style="margin:0 0 6px"><button class="btn ghost small" type="button" id="btnExportAg">Exportar .txt</button>'
+  +'<button class="btn ghost small" type="button" id="btnLimpaConcluidas">Limpar concluídas</button></div>'
+  +(lista.length?html:'<div class="empty">Nenhuma demanda com este filtro.</div>')
+  +"</div>";
+}
+function bindAgenda(){
+ function mostraAviso(){var a=avisoDia($("agData").value);$("agAviso").innerHTML=a?'<div class="aviso amber" style="margin-top:12px">'+esc(a)+"</div>":"";}
+ $("agData").addEventListener("input",mostraAviso);mostraAviso();
+ $("btnSalvarObs").addEventListener("click",function(){salvarObs=!salvarObs;render();toast(salvarObs?"Observações serão guardadas no backup.":"Observações não serão guardadas.");});
+ $("btnSalvarAg").addEventListener("click",function(){
+  var data=$("agData").value,titulo=$("agTitulo").value.trim();
+  if(!data||!titulo){toast("Preencha a data e a demanda.");return;}
+  var campos={data:data,hora:$("agHora").value,tipo:$("agTipo").value,titulo:titulo,obs:salvarObs?$("agObs").value.trim():""};
+  if(agEditId!==null){var it=acha(estado.agenda,agEditId);if(it)Object.assign(it,campos);toast("Demanda atualizada.");}
+  else{estado.agenda.push(Object.assign({id:proximoId++,feito:false},campos));toast("Adicionada à agenda.");}
+  agEditId=null;limparRascunho(["agData","agHora","agTitulo","agObs"]);render();});
+ var canc=$("btnCancelaAg");if(canc)canc.addEventListener("click",function(){agEditId=null;limparRascunho(["agData","agHora","agTitulo","agObs"]);render();});
+ var busca=$("agBusca");busca.addEventListener("input",function(){agQ=this.value;var pos=this.selectionStart;render();var el=$("agBusca");el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}});
+ bindLista("[data-ag-filtro]",function(f){agFiltro=f;render();});
+ bindLista("[data-ag-feito]",function(id){var it=acha(estado.agenda,Number(id));it.feito=!it.feito;render();});
+ bindLista("[data-ag-apaga]",function(id){estado.agenda=estado.agenda.filter(function(x){return x.id!==Number(id);});if(agEditId===Number(id))agEditId=null;render();toast("Removida.");});
+ bindLista("[data-ag-edita]",function(id){var it=acha(estado.agenda,Number(id));if(!it)return;agEditId=it.id;
+  rascunhos={agData:it.data,agHora:it.hora||"",agTipo:it.tipo,agTitulo:it.titulo,agObs:it.obs||""};render();
+  var el=$("agTitulo");if(el)el.focus();});
+ $("btnExportAg").addEventListener("click",function(){
+  if(!estado.agenda.length){toast("A agenda está vazia.");return;}
+  var linhas=["AGENDA — DEMANDAS DA SUBSEÇÃO SANTANA DE PARNAÍBA","Exportada em "+fmtData(hojeISO()),""];
+  estado.agenda.slice().sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;}).forEach(function(x){
+   linhas.push(fmtData(x.data)+(x.hora?" "+x.hora:"")+" ["+x.tipo+"] "+(x.feito?"(concluída) ":"")+x.titulo);
+   if(x.obs)linhas.push("   "+x.obs);});
+  baixar("agenda-"+hojeISO()+".txt",linhas.join("\n"));toast("Arquivo gerado.");});
+ $("btnLimpaConcluidas").addEventListener("click",function(){
+  var n=estado.agenda.filter(function(x){return x.feito;}).length;
+  if(!n){toast("Não há demandas concluídas.");return;}
+  estado.agenda=estado.agenda.filter(function(x){return !x.feito;});render();toast(n+" concluída(s) removida(s).");});
+}
+
+/* ===== Ferramentas: triagem, cotação, notas, texto ===== */
+function checklistHtml(titulo,sub,passos,feitos,chave){
+ var n=feitos.length,pct=Math.round(n/passos.length*100);
+ return "<h3>"+titulo+'</h3><p class="sub">'+sub+"</p><b>"+n+" de "+passos.length+" passos — "+pct+'%</b><div class="progress"><div style="width:'+pct+'%"></div></div>'
+  +passos.map(function(p,i){var done=feitos.indexOf(i)>=0;
+    return '<div class="step'+(done?" done":"")+'"><div class="num">'+(done?"✓":i+1)+'</div><div class="step-txt">'+esc(p[0])+"<small>"+esc(p[1])+'</small></div><button class="btn small '+(done?"ghost":"")+'" type="button" data-check="'+chave+":"+i+'">'+(done?"Desmarcar":"Feito")+"</button></div>";}).join("")
+  +'<div class="actions"><button class="btn ghost" type="button" data-check-reset="'+chave+'">Começar de novo</button></div>';
+}
+function viewFerramentas(){
+ return '<div class="card"><h2>Triagem · Cotação · Notas</h2><p class="sub">O resto do seu dia, sem sair da tela.</p>'
+  +checklistHtml("Triagem — Assistência Judiciária","Um passo de cada vez. Triagem acolhe e encaminha. Não promete resultado.",TRIAGEM,estado.triagemFeitos,"triagem")
+  +'<div class="actions"><button class="btn ghost" type="button" data-ir="atend">Pegar mensagem de atendimento</button></div>'
+  +checklistHtml("Cotação","Você cota e envia o link. Quem aprova é a chefe. Não contratar antes do ok.",COTACAO,estado.cotacaoFeitos,"cotacao")
+  +"<h3>Mensagem para a chefe aprovar a cotação</h3>"
+  +'<label for="ctItem">Item</label><input type="text" id="ctItem" placeholder="Ex.: papel A4, 10 pacotes">'
+  +'<div class="row"><div><label for="ctValor">Valor total</label><input type="text" id="ctValor" placeholder="Ex.: R$ 250,00"></div>'
+  +'<div><label for="ctFornecedor">Fornecedor</label><input type="text" id="ctFornecedor" placeholder="Nome da loja"></div></div>'
+  +'<label for="ctLink">Link da cotação</label><input type="url" id="ctLink" placeholder="Cole o link aqui">'
+  +'<div class="actions"><button class="btn" type="button" id="geraCotacao">Gerar mensagem</button></div>'
+  +'<div class="preview" id="ctPreview">'+esc(msgCotacao||"A mensagem aparece aqui.")+"</div>"
+  +'<div class="actions"><button class="btn" type="button" id="copiaCotacao">Copiar mensagem</button></div>'
+  +"<h3>Gerador de texto — ofício, legenda, anúncio</h3>"
+  +'<label for="txTipo">Tipo de texto</label><select id="txTipo"><option>Ofício</option><option>Legenda</option><option>Anúncio</option></select>'
+  +'<label for="txTitulo">Assunto ou título</label><input type="text" id="txTitulo" placeholder="Ex.: Convite para palestra">'
+  +'<label for="txPara">Para quem</label><input type="text" id="txPara" placeholder="Ex.: Advocacia da Subseção">'
+  +'<label for="txCorpo">Texto principal</label><textarea id="txCorpo" placeholder="Escreva a mensagem principal, do seu jeito."></textarea>'
+  +'<div class="row"><div><label for="txData">Data e hora</label><input type="text" id="txData" placeholder="Ex.: 12 de fevereiro, às 19h"></div>'
+  +'<div><label for="txLocal">Local</label><input type="text" id="txLocal" placeholder="Ex.: Sede da Subseção"></div></div>'
+  +'<div class="actions"><button class="btn" type="button" id="geraTexto">Gerar texto</button></div>'
+  +'<div class="preview" id="txPreview">'+esc(textoGerado||"O texto aparece aqui.")+"</div>"
+  +'<div class="actions"><button class="btn" type="button" id="copiaTexto">Copiar texto</button><button class="btn ghost" type="button" id="baixaTexto">Baixar .txt</button></div>'
+  +"<h3>Notas rápidas</h3><p class=\"sub\">Anote aqui para não guardar tudo na cabeça. Sem dado sigiloso de cliente.</p>"
+  +'<label for="novaNota">Nova nota</label><textarea id="novaNota" placeholder="Escreva a nota"></textarea>'
+  +'<div class="actions"><button class="btn" type="button" id="addNota">Guardar nota</button></div>'
+  +(estado.notas.length?estado.notas.map(function(n){return '<div class="ag-item"><div class="grow"><span class="badge">'+esc(n.quando)+'</span><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px">'+esc(n.texto)+'</div></div><button class="btn small" type="button" data-nota-copia="'+n.id+'">Copiar</button><button class="btn ghost small" type="button" data-nota-apaga="'+n.id+'">Apagar</button></div>';}).join(""):'<div class="empty">Nenhuma nota ainda.</div>')
+  +"<h3>Suas revistas</h3>"
+  +'<div class="actions"><a class="btn ghost" href="https://cassiakelly995-lab.github.io/linksdacassia/revistas/edicao-4-gpt.html" target="_blank" rel="noopener">Revista Edição 4 GPT</a>'
+  +'<a class="btn ghost" href="https://cassiakelly995-lab.github.io/linksdacassia/revistas/casa-no-nome-do-filho.html" target="_blank" rel="noopener">Revista Casa no Nome do Filho</a></div>'
+  +"</div>";
+}
+function bindFerramentas(){
+ bindLista("[data-check]",function(v){var p=v.split(":"),arr=p[0]==="triagem"?estado.triagemFeitos:estado.cotacaoFeitos,i=Number(p[1]),pos=arr.indexOf(i);
+  if(pos>=0)arr.splice(pos,1);else arr.push(i);render();});
+ bindLista("[data-check-reset]",function(k){if(k==="triagem")estado.triagemFeitos=[];else estado.cotacaoFeitos=[];render();toast("Checklist zerado. Pode começar.");});
+ $("geraCotacao").addEventListener("click",function(){
+  var item=$("ctItem").value.trim(),valor=$("ctValor").value.trim(),forn=$("ctFornecedor").value.trim(),link=$("ctLink").value.trim();
+  if(!item||!link){toast("Falta o item ou o link.");return;}
+  msgCotacao="Chefe, segue a cotação para sua aprovação:\nItem: "+item+"\n"+(valor?"Valor total: "+valor+"\n":"")+(forn?"Fornecedor: "+forn+"\n":"")+"Link: "+link+"\nNão contratei nada. Aguardo seu ok para seguir.";
+  $("ctPreview").textContent=msgCotacao;toast("Mensagem pronta. Copie e envie.");});
+ $("copiaCotacao").addEventListener("click",function(){if(!msgCotacao){toast("Gere a mensagem primeiro.");return;}copiar(msgCotacao);});
+ $("geraTexto").addEventListener("click",function(){
+  var tipo=$("txTipo").value,tit=$("txTitulo").value.trim(),para=$("txPara").value.trim(),corpo=$("txCorpo").value.trim(),data=$("txData").value.trim(),local=$("txLocal").value.trim();
+  if(!corpo){toast("Escreva o texto principal primeiro.");return;}
+  var l=[];
+  if(tipo==="Ofício"){l.push("OFÍCIO — OAB Santana de Parnaíba e Pirapora do Bom Jesus");if(tit)l.push("Assunto: "+tit);l.push("");if(para)l.push("Prezado(a) "+para+",");l.push(corpo);if(data||local)l.push("",[data,local].filter(Boolean).join(" • "));l.push("","Atenciosamente,","Cassia Kelly Lins Reis","Auxiliar Administrativa");}
+  else if(tipo==="Legenda"){if(tit)l.push(tit.toUpperCase(),"");l.push(corpo);if(data||local)l.push("",[data,local].filter(Boolean).join(" • "));if(para)l.push("Para: "+para);l.push("","Feito por Cassia Kelly Lins Reis");}
+  else{l.push("COMUNICADO");if(tit)l.push(tit);l.push("");if(para)l.push(para+",");l.push(corpo);if(data)l.push("Data: "+data);if(local)l.push("Local: "+local);l.push("","OAB Santana de Parnaíba e Pirapora do Bom Jesus");}
+  textoGerado=l.join("\n");$("txPreview").textContent=textoGerado;toast("Texto gerado. Confira e copie.");});
+ $("copiaTexto").addEventListener("click",function(){if(!textoGerado){toast("Gere o texto primeiro.");return;}copiar(textoGerado);});
+ $("baixaTexto").addEventListener("click",function(){if(!textoGerado){toast("Gere o texto primeiro.");return;}baixar("texto-cassia-kelly.txt",textoGerado);toast("Arquivo baixado.");});
+ $("addNota").addEventListener("click",function(){var v=$("novaNota").value.trim();if(!v){toast("Escreva a nota primeiro.");return;}
+  var d=new Date();estado.notas.unshift({id:proximoId++,texto:v,quando:d.toLocaleDateString("pt-BR")+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})});
+  limparRascunho(["novaNota"]);render();toast("Nota guardada.");});
+ bindLista("[data-nota-copia]",function(id){copiar(acha(estado.notas,Number(id)).texto);});
+ bindLista("[data-nota-apaga]",function(id){estado.notas=estado.notas.filter(function(n){return n.id!==Number(id);});render();});
+}
+
+/* ===== Render geral ===== */
+function render(){
+ capturarRascunhos();
+ renderPainel();
+ $("moduloAtual").textContent=nomeModulo(moduloAtual);
+ $("casoCard").style.display=(["advs","cobr","forum"].indexOf(moduloAtual)>=0)?"":"none";
+ var html="",bind=null;
+ if(moduloAtual==="contatos"){html=viewContatos();bind=bindCopyBtns;}
+ else if(moduloAtual==="busca"){html=viewBusca();bind=function(){bindCards();bindCopyBtns();};}
+ else if(INFO_ABA[moduloAtual]){var tab=moduloAtual;html=viewMensagens(tab);bind=function(){bindMensagens(tab);};}
+ else if(moduloAtual==="email"){html=viewEmail();bind=bindEmail;}
+ else if(moduloAtual==="hist"){html=viewHist();bind=bindHist;}
+ else if(moduloAtual==="fer"){html=viewFer();bind=bindFer;}
+ else if(moduloAtual==="agenda"){html=viewAgenda();bind=bindAgenda;}
+ else if(moduloAtual==="ferramentas"){html=viewFerramentas();bind=bindFerramentas;}
+ $("conteudoTrabalho").innerHTML=html;
+ if(bind)bind();
+ bindIr();
+ restaurarRascunhos();
+ if(moduloAtual==="agenda"){var a=$("agData");if(a)a.dispatchEvent(new Event("input"));}
+}
+
+/* ===== Ligações fixas ===== */
+Object.keys(CAMPOS).forEach(function(k){
+ var el=$(CAMPOS[k]);
+ el.addEventListener("input",function(){if(FMT[k])el.value=FMT[k](el.value);validarCampos();render();});
+ el.addEventListener("change",function(){validarCampos();render();});
+});
+$("btnNovoCaso").addEventListener("click",function(){
+ Object.keys(CAMPOS).forEach(function(k){$(CAMPOS[k]).value="";});
+ estado.enviadas=estado.enviadas.filter(function(id){var m=POR_ID[id];return !m||(m.tab!=="cobr"&&m.tab!=="forum");});
+ validarCampos();render();toast("Caso limpo. CPF e dados apagados da tela.");});
+$("buscaGlobal").addEventListener("input",function(){
+ buscaQ=this.value.trim();
+ if(!buscaQ){$("buscaInfo").textContent="";if(moduloAtual==="busca")moduloAtual="contatos";render();return;}
+ moduloAtual="busca";render();
+});
+$("foco").addEventListener("input",function(){estado.foco=this.value;});
+function adicionarTarefa(){
+ var v=$("novaPrio").value.trim();if(!v){toast("Escreva a tarefa primeiro.");return;}
+ estado.prioridades.push({id:proximoId++,texto:v,feito:false});$("novaPrio").value="";render();
+ var el=$("novaPrio");if(el)el.focus();toast("Tarefa na demanda do dia.");}
+$("addPrio").addEventListener("click",adicionarTarefa);
+$("novaPrio").addEventListener("keydown",function(e){if(e.key==="Enter")adicionarTarefa();});
+$("btnBackup").addEventListener("click",function(){
+ estado.foco=$("foco").value;
+ var dados={versao:4,data:hojeISO(),foco:estado.foco,prioridades:estado.prioridades,agenda:estado.agenda,
+  enviadas:estado.enviadas,envios:estado.envios,favoritas:estado.favoritas,passos:estado.passos,
+  triagemFeitos:estado.triagemFeitos,cotacaoFeitos:estado.cotacaoFeitos,notas:estado.notas,salvarObs:salvarObs};
+ baixar("backup-painel-premium-cassia-"+hojeISO()+".json",JSON.stringify(dados,null,2),"application/json");
+ toast("Backup baixado. Guarde esse arquivo. Sem CPF nele.");});
+$("btnAbrir").addEventListener("click",function(){$("fileBackup").click();});
+$("fileBackup").addEventListener("change",function(){
+ var f=this.files[0];if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{var d=JSON.parse(reader.result);
+   if(!Array.isArray(d.agenda)&&!Array.isArray(d.prioridades))throw new Error("formato");
+   ["foco","prioridades","agenda","enviadas","envios","favoritas","passos","triagemFeitos","cotacaoFeitos","notas"]
+    .forEach(function(k){if(d[k]!==undefined)estado[k]=d[k];});
+   if(d.salvarObs!==undefined)salvarObs=d.salvarObs;
+   $("foco").value=estado.foco||"";agEditId=null;editandoPrio=null;rascunhos={};render();
+   toast("Backup aberto. Tudo voltou.");
+  }catch(e){toast("Esse arquivo não é um backup do painel.");}};
+ reader.readAsText(f);this.value="";});
+/* ===== Agente borboletude: interno, gratuito, sem login e sem API =====
+   Roda só nesta página, usando a base do painel (CONTATOS, MSGS, PROC,
+   EM_MODELOS, demanda e agenda da sessão). Nada é enviado para fora,
+   nada é gravado e CPF nunca é pedido nem guardado. Se não achar na
+   base, ela diz que não achou — não inventa. */
+function borboNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ .replace(/[^a-z0-9@.]+/g," ").replace(/\s+/g," ").trim();}
+function borboTem(q,lista){for(var i=0;i<lista.length;i++)if(q.indexOf(lista[i])>=0)return true;return false;}
+function borboPalavra(q,palavra){return (" "+q+" ").indexOf(" "+palavra+" ")>=0;}
+function borboSemHtml(s){var d=document.createElement("div");d.innerHTML=s;return d.textContent;}
+function borboContato(grupoParte,rotParte){
+ for(var g=0;g<CONTATOS.length;g++){if(grupoParte&&borboNorm(CONTATOS[g].grupo).indexOf(grupoParte)<0)continue;
+  for(var i=0;i<CONTATOS[g].itens.length;i++)
+   if(borboNorm(CONTATOS[g].itens[i].rot).indexOf(rotParte)>=0)return CONTATOS[g].itens[i];}
+ return null;}
+function borboLinha(it){return it.rot+": "+it.val+(it.sub?"\n"+it.sub:"");}
+function borboActMod(modulo,rotulo){return{rotulo:rotulo||("Abrir "+nomeModulo(modulo)),tipo:"modulo",valor:modulo};}
+function borboRespContatos(texto,itens){
+ var copia=itens.map(borboLinha).join("\n\n"),acoes=[];
+ if(itens.length===1&&itens[0].tipo==="tel")acoes.push({rotulo:"Ligar "+itens[0].val,tipo:"link",valor:"tel:+55"+itens[0].val.replace(/\D/g,"")});
+ if(itens.length===1&&itens[0].tipo==="email")acoes.push({rotulo:"Abrir e-mail",tipo:"link",valor:"mailto:"+itens[0].val});
+ acoes.push(borboActMod("contatos","Abrir telefones e endereços"));
+ return{texto:texto,copia:copia,copiaRotulo:"Copiar",acoes:acoes};}
+function borboRespMsg(m,intro){
+ var falta=faltam(m.needs);
+ var texto=(intro||("Achei na base do painel: "+m.titulo+" (aba "+NOME_ABA[m.tab]+")."))
+  +(falta.length?"\n\nFalta preencher nos Dados do caso: "+falta.join(", ")+". Por enquanto a mensagem vai com [colchetes] nesses pontos.":"")
+  +"\n\nMensagem pronta para copiar:";
+ return{texto:texto,copia:m.build(V()),copiaRotulo:"Copiar mensagem",
+  acoes:[borboActMod(m.tab,"Abrir "+NOME_ABA[m.tab])]};}
+function borboRespDemanda(){
+ var total=estado.prioridades.length,feitas=estado.prioridades.filter(function(p){return p.feito;}).length;
+ var pct=total?Math.round(feitas/total*100):0,prox=proxima(),urg=agendaUrgente();
+ var pend=estado.agenda.filter(function(x){return !x.feito;})
+  .sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;});
+ var linhas=[];
+ if(estado.foco)linhas.push("Foco do dia: "+estado.foco);
+ if(!total)linhas.push("A demanda do dia ainda está vazia. Monte a lista no painel da esquerda, na sua ordem.");
+ else{
+  linhas.push("Demanda do dia: "+feitas+" de "+total+" tarefas feitas ("+pct+"%).");
+  linhas.push(prox?("Próxima demanda: "+prox.texto):"Tudo feito. Demanda do dia cumprida.");
+  var faltando=estado.prioridades.filter(function(p){return !p.feito;});
+  if(faltando.length>1)linhas.push("Depois dela: "+faltando.slice(1,4).map(function(p){return p.texto;}).join(" · "));
+ }
+ if(urg.length)linhas.push("Alerta de prazo: "+urg.length+" demanda(s) da agenda para hoje ou atrasada(s): "
+  +urg.slice(0,3).map(function(x){return x.titulo+" ("+fmtData(x.data)+(x.hora?" às "+x.hora:"")+")";}).join(" · "));
+ else linhas.push("Nenhuma demanda da agenda vencendo hoje.");
+ var futuras=pend.filter(function(x){return x.data>hojeISO();}).slice(0,3);
+ if(futuras.length)linhas.push("Próximos prazos: "+futuras.map(function(x){
+  return x.titulo+" — "+fmtData(x.data)+(x.hora?" às "+x.hora:"");}).join(" · "));
+ return{texto:linhas.join("\n\n"),acoes:[borboActMod("agenda","Abrir agenda")]};}
+function borboBuscarMsg(q){
+ var parar={a:1,o:1,e:1,de:1,da:1,do:1,das:1,dos:1,para:1,pra:1,que:1,qual:1,como:1,me:1,manda:1,mande:1,quero:1,preciso:1,mensagem:1,texto:1,pronta:1,pronto:1,um:1,uma:1,no:1,na:1,em:1,ao:1,aos:1,por:1,com:1,sem:1,se:1};
+ var tokens=q.split(" ").filter(function(t){return t.length>2&&!parar[t];});
+ if(!tokens.length)return null;
+ var v=V(),melhor=null,melhorNota=0,melhorTitulo=false;
+ MSGS.forEach(function(m){
+  var titulo=borboNorm(m.titulo),meta=borboNorm(m.cat+" "+(m.pede||"")+" "+NOME_ABA[m.tab]),
+      corpo=borboNorm(m.build(v)),nota=0,tituloHit=false;
+  tokens.forEach(function(t){
+   if(titulo.indexOf(t)>=0){nota+=3;tituloHit=true;}
+   else if(meta.indexOf(t)>=0)nota+=2;
+   else if(corpo.indexOf(t)>=0)nota+=1;});
+  if(nota>melhorNota){melhorNota=nota;melhor=m;melhorTitulo=tituloHit;}});
+ if(melhor&&(melhorNota>=3||(melhorNota>=2&&melhorTitulo)))return melhor;
+ return null;}
+function borboResponder(pergunta){
+ var q=borboNorm(pergunta);
+ if(/\d{3}\.\d{3}\.\d{3}-\d{2}/.test(pergunta))
+  return{texto:"Não precisa me passar CPF, e eu não gravo CPF. Me pergunte pelo assunto: telefone, endereço, mensagem, cobrança ou próxima demanda."};
+ if(borboTem(q,["login","conectad","depender","dependencia","internet","offline","gratuito","custo","chave","computador ligado","precisa de voce","sem voce"])||borboPalavra(q,"api"))
+  return{texto:"Não precisa de login nem de ficar conectada comigo no computador.\n\nEu rodo dentro desta página, usando só a base do painel. Abriu o painel no celular ou no computador do trabalho, eu já funciono: sem senha, sem chave, sem custo e sem enviar dado para fora.\n\nMeu limite: só respondo o que está na base do painel. O que não estiver aqui, eu falo que não achei."};
+ if(borboTem(q,["ajuda","o que voce faz","o que sabe","quem e voce","como funciona"])||q.split(" ").length<=3&&borboTem(q,["oi","ola","bom dia","boa tarde","boa noite","borboletude"]))
+  return{texto:"Oi, sorriso. Sou a borboletude, o agente dentro do Painel Premium da Cassia.\n\nPergunte simples, do seu jeito:\n— qual o telefone do fórum?\n— endereço de Pirapora\n— monta a cobrança do advogado\n— qual a próxima demanda?\n— como orienta reclamação?\n— passo a passo do DOL curador\n— e-mail de documentos\n\nEntrego pronto para copiar e abro o módulo certo. Sem login, sem custo."};
+ if(borboTem(q,["proxima demanda","proxima tarefa","demanda do dia","progresso","quanto falta","o que falta hoje","prazo","prazos","agenda hoje","atrasad","vencendo","vencido hoje"]))
+  return borboRespDemanda();
+ /* Reclamação: só presencial */
+ if(borboTem(q,["reclamacao","reclamar","reclamando"])){
+  if(borboTem(q,["pedir cpf","pedir o cpf","primeiro passo"]))return borboRespMsg(POR_ID.rec1,"Reclamação começa pedindo o CPF para verificar a nomeação:");
+  if(borboTem(q,["recusada","recusado","nova triagem"]))return borboRespMsg(POR_ID.recA,"Nomeação recusada pede nova triagem presencial:");
+  if(borboTem(q,["sem contato","nao atende","nao responde","relato"]))return borboRespMsg(POR_ID.recB,"Sem contato com o advogado, peça o relato por escrito:");
+  return borboRespMsg(POR_ID.recC,"Reclamação contra advogado só é aceita presencialmente. Não aceitamos por WhatsApp, e-mail, áudio ou outro meio eletrônico.\n\nEndereço: "+END_RECL+"\nSegunda a sexta, das 9h às 12h · telefone (11) 4154-5191");}
+ /* Cobrança com os Dados do caso */
+ if(borboTem(q,["cobranca","cobrar","cobre","advogado nomeado","notificacao formal"])){
+  var id="cob1",rot="1ª cobrança (cordial)";
+  if(borboTem(q,["urgente","audiencia","prazo proximo","maxima brevidade"])){id="cob3";rot="cobrança urgente (audiência ou prazo próximo)";}
+  else if(borboTem(q,["formal","notificacao","ultima etapa","ultima cobranca"])){id="cob4";rot="notificação formal (última etapa)";}
+  else if(borboTem(q,["segunda","2a","sem resposta","reforco","de novo","novamente"])){id="cob2";rot="2ª cobrança (sem resposta)";}
+  return borboRespMsg(POR_ID[id],"Montei a "+rot+" com os Dados do caso preenchidos no painel:");}
+ /* DOL passo a passo */
+ if(borboPalavra(q,"dol")||borboTem(q,["passo a passo","procedimento"])){
+  var proc=null;
+  if(borboTem(q,["curador"]))proc=PROC[2];
+  else if(borboTem(q,["inventario","arrolamento","alvara"]))proc=PROC[1];
+  else if(borboTem(q,["depoimento","vitima"]))proc=PROC[0];
+  if(!proc)return{texto:"No DOL o painel tem 3 procedimentos. Qual você quer?",
+   acoes:[{rotulo:"DOL curador especial",tipo:"pergunta",valor:"passo a passo DOL curador"},
+          {rotulo:"DOL inventário/alvará",tipo:"pergunta",valor:"passo a passo DOL inventário"},
+          {rotulo:"DOL depoimento especial",tipo:"pergunta",valor:"passo a passo DOL depoimento"},
+          borboActMod("forum","Abrir Fórum · Nomeações")]};
+  var texto=proc.titulo+"\n\n"+proc.quando+"\n\nTenha em mãos:\n"
+   +proc.tenha.map(function(t){return "— "+t;}).join("\n")
+   +"\n\nPassos:\n"+proc.passos.map(function(p,i){return (i+1)+". "+borboSemHtml(p);}).join("\n");
+  return{texto:texto,copia:texto,copiaRotulo:"Copiar passo a passo",
+   acoes:[borboActMod("forum","Abrir Fórum · Nomeações")]};}
+ /* E-mail padronizado */
+ if(borboTem(q,["e mail","email","outlook"])&&!borboTem(q,["upj","dpesp","defensoria"])){
+  var chave="docs";
+  if(borboTem(q,["documentos e dias","dias e documentos","os dois","ambos"]))chave="ambos";
+  else if(borboTem(q,["lembrete","reforco","de novo"]))chave="reforco";
+  else if(borboTem(q,["dias","horarios","horario"]))chave="dias";
+  var modelo=EM_MODELOS[chave];
+  return{texto:"Modelo de e-mail: "+modelo.nome+".\n"+modelo.desc+"\n\nPronto para copiar e colar no Outlook:",
+   copia:"Assunto: "+modelo.assunto+"\n\n"+modelo.corpo()+assinaturaEm(),copiaRotulo:"Copiar e-mail",
+   acoes:[{rotulo:"Abrir E-mail Outlook",tipo:"modulo",valor:"email",emModelo:chave}]};}
+ /* Mensagens diretas conhecidas */
+ if(borboTem(q,["documentos","documentacao","documento"])){
+  if(borboTem(q,["pirapora"]))return borboRespMsg(POR_ID.doc_pira,"Documentos e endereço de Pirapora (CIC), só às sextas:");
+  return borboRespMsg(POR_ID.doc_san,"Documentos e endereço de Santana de Parnaíba:");}
+ if(borboTem(q,["avaliacao financeira","avaliacao vencida"]))
+  return borboRespMsg(borboTem(q,["forum","juizo","juiz","intima"])?POR_ID.f_aval:POR_ID.aval);
+ if(borboTem(q,["audio"]))return borboRespMsg(POR_ID.audio);
+ if(borboTem(q,["boas vindas","apresentacao","primeira mensagem"]))return borboRespMsg(POR_ID.bv);
+ if(borboTem(q,["aguardando","aguardo","esperando retorno"]))return borboRespMsg(POR_ID.aguardo);
+ if(borboTem(q,["token","retirar token","retirada"]))return borboRespMsg(POR_ID.adv_token);
+ if(borboTem(q,["certificado"]))return borboRespMsg(POR_ID.adv_cert);
+ if(borboTem(q,["anuidade"]))return borboRespMsg(POR_ID.adv_anu);
+ if(borboTem(q,["andamento de inscricao","andamento da inscricao"]))return borboRespMsg(POR_ID.adv_insc);
+ if(borboTem(q,["inscricao","inscrever"]))return borboRespMsg(POR_ID.adv_insc_pp);
+ if(borboTem(q,["consulta de cadastro","consultar cadastro","cadastro do advogado"]))return borboRespMsg(POR_ID.adv_cad);
+ if(borboTem(q,["curador"])){
+  if(borboTem(q,["cancelada","cancelado"]))return borboRespMsg(POR_ID.f_cur_canc);
+  if(borboTem(q,["ativa","ativo","ja tem","ja consta"]))return borboRespMsg(POR_ID.f_cur_ativa);
+  if(borboTem(q,["envio","enviar oficio","anexo"]))return borboRespMsg(POR_ID.f_cur_envio);
+  if(borboTem(q,["dados","solicitar","falta"]))return borboRespMsg(POR_ID.f_cur_dados);
+  return{texto:"Curador especial tem regra fixa: se já existe nomeação ativa no processo, o sistema não permite nova indicação. O advogado nomeado atua como curador de todos os requeridos. Nova indicação só quando a anterior estiver cancelada.\n\nQual situação é a sua?",
+   acoes:[{rotulo:"Nomeação ativa",tipo:"pergunta",valor:"curador nomeação ativa"},
+          {rotulo:"Nomeação cancelada",tipo:"pergunta",valor:"curador nomeação cancelada"},
+          {rotulo:"Passo a passo DOL",tipo:"pergunta",valor:"passo a passo DOL curador"},
+          borboActMod("forum","Abrir Fórum · Nomeações")]};}
+ if(borboTem(q,["inventario","arrolamento","alvara"]))return borboRespMsg(POR_ID.f_inv);
+ if(borboTem(q,["confirmacao de nomeacao","confirmar nomeacao","nomeacao ao juizo"]))return borboRespMsg(POR_ID.f_nom);
+ if(borboTem(q,["acuse","recebimento do oficio"]))return borboRespMsg(POR_ID.f_acuse);
+ if(borboTem(q,["triagem"])){
+  var tri="Triagem — Assistência Judiciária, um passo de cada vez:\n\n"
+   +TRIAGEM.map(function(p,i){return (i+1)+". "+p[0]+" — "+p[1];}).join("\n")
+   +"\n\nTriagem acolhe e encaminha. Não promete resultado.";
+  return{texto:tri,copia:tri,copiaRotulo:"Copiar triagem",acoes:[borboActMod("ferramentas","Abrir Triagem · Cotação · Notas")]};}
+ if(borboTem(q,["cotacao","cotar"])){
+  var cot="Cotação: você cota e envia o link. Quem aprova é a chefe. Não contratar antes do ok.\n\n"
+   +COTACAO.map(function(p,i){return (i+1)+". "+p[0]+" — "+p[1];}).join("\n");
+  return{texto:cot,copia:cot,copiaRotulo:"Copiar cotação",acoes:[borboActMod("ferramentas","Abrir Triagem · Cotação · Notas")]};}
+ if(borboTem(q,["feriado","feriados"])){
+  var h=hojeISO(),proxFer=null;
+  TODOS_FER.forEach(function(f){if(!proxFer&&f[0]>=h)proxFer=f;});
+  return{texto:proxFer?("Próximo feriado de 2027: "+proxFer[1]+" — "+fmtData(proxFer[0])+" ("+diaSemana(proxFer[0])+"), "+quandoFer(proxFer[0])+".")
+   :"Não há mais feriados de 2027 na lista do painel.",
+   acoes:[borboActMod("fer","Abrir Feriados 2027")]};}
+ /* Telefones, endereços e horários */
+ if(borboTem(q,["upj"])){
+  var upjs=CONTATOS[1].itens.filter(function(it){return borboNorm(it.rot).indexOf("upj")>=0;});
+  return borboRespContatos("E-mails UPJ do Fórum de Santana de Parnaíba:",upjs);}
+ if(borboTem(q,["dpesp","defensoria"])){
+  return borboRespContatos("Defensoria Pública — Assessoria de Convênios DPESP:",CONTATOS[2].itens);}
+ if(borboTem(q,["forum","vara","juizado","criminal","distribuicao","mandados"])){
+  var especifico=null;
+  if(borboTem(q,["vara civel","varas civeis","1a vara","2a vara","primeira vara","segunda vara"]))especifico=borboContato("forum","vara civel");
+  else if(borboTem(q,["juizado"]))especifico=borboContato("forum","juizado");
+  else if(borboTem(q,["criminal"]))especifico=borboContato("forum","criminal");
+  else if(borboTem(q,["distribuicao"]))especifico=borboContato("forum","distribuicao");
+  else if(borboTem(q,["mandados"]))especifico=borboContato("forum","mandados");
+  else if(borboTem(q,["administracao"]))especifico=borboContato("forum","administracao");
+  if(especifico)return borboRespContatos("Achei na base do painel:",[especifico]);
+  if(borboTem(q,["endereco","onde fica","onde e"]))
+   return borboRespContatos("Endereço do Fórum de Santana de Parnaíba:",[borboContato("forum","endereco do forum")]);
+  if(borboTem(q,["horario","que horas","abre","fecha"]))
+   return borboRespContatos("Horário do Fórum: público de segunda a sexta, das 13h às 17h. Advogado com carteira OAB, das 9h às 17h.",
+    [borboContato("forum","endereco do forum")]);
+  var telsForum=CONTATOS[1].itens.filter(function(it){return it.tipo==="tel";});
+  return borboRespContatos("Telefones do Fórum de Santana de Parnaíba (R. Prof. Eugênio Teani, 215):",telsForum);}
+ if(borboTem(q,["pirapora"])||borboPalavra(q,"cic")){
+  return borboRespContatos("Pirapora do Bom Jesus (CIC): atendimento somente às sextas-feiras, das 9h às 12h, até 30 senhas por dia, no local. Nos demais dias não há atendimento no local.",
+   [borboContato("oab","pirapora")]);}
+ if(borboTem(q,["santana","poupatempo","fazendinha","tenente marques"])){
+  return borboRespContatos("Santana de Parnaíba: segunda a sexta, das 9h às 12h, até 30 senhas por dia, no local e sem agendamento.",
+   [borboContato("oab","santana"),borboContato("oab","telefone oab")]);}
+ if(borboTem(q,["4154"])||(borboTem(q,["telefone","numero","ligar"])&&borboTem(q,["oab","assistencia"])))
+  return borboRespContatos("Telefone da OAB — Assistência Judiciária:",[borboContato("oab","telefone oab")]);
+ if(borboTem(q,["endereco","onde fica","onde e"])){
+  return borboRespContatos("Endereços principais do painel:",[
+   borboContato("oab","santana"),borboContato("oab","reclamacao"),
+   borboContato("oab","pirapora"),borboContato("forum","endereco do forum")]);}
+ if(borboTem(q,["horario","que horas","abre","fecha","senha","senhas"])){
+  return borboRespContatos("Horários de atendimento:\nSantana de Parnaíba: segunda a sexta, das 9h às 12h, até 30 senhas por dia.\nPirapora do Bom Jesus (CIC): somente às sextas, das 9h às 12h, até 30 senhas por dia.",
+   [borboContato("oab","santana"),borboContato("oab","pirapora")]);}
+ if(borboTem(q,["telefone","numero","ligar","contato"])){
+  return borboRespContatos("Telefones principais. Se for de um setor específico, me fala qual: fórum, vara, juizado, criminal, DPESP…",[
+   borboContato("oab","telefone oab"),borboContato("forum","vara civel"),borboContato("dpesp","telefone dpesp")]);}
+ /* Abrir módulos pelo nome */
+ var modulosNome=[["agenda","agenda"],["historico","hist"],["notas","ferramentas"],["ferramentas","ferramentas"],
+  ["atendimento","atend"],["advogados","advs"],["contatos","contatos"],["telefones","contatos"]];
+ for(var mi=0;mi<modulosNome.length;mi++)
+  if(q.indexOf(modulosNome[mi][0])>=0)
+   return{texto:"Isso fica no módulo "+nomeModulo(modulosNome[mi][1])+". Toque para abrir na tela de trabalho:",
+    acoes:[borboActMod(modulosNome[mi][1])]};
+ /* Busca nas 28 mensagens */
+ var achada=borboBuscarMsg(q);
+ if(achada)return borboRespMsg(achada);
+ return{texto:"Não achei isso na base do painel, e não vou inventar.\n\nEu sei: telefones, endereços e horários, as 28 mensagens prontas, cobrança com os Dados do caso, DOL passo a passo, e-mail modelo, reclamação presencial, próxima demanda e prazos.\n\nTente de outro jeito, ou toque numa pergunta rápida:",
+  acoes:[{rotulo:"Telefone do fórum",tipo:"pergunta",valor:"qual o telefone do fórum?"},
+         {rotulo:"Endereço de Pirapora",tipo:"pergunta",valor:"endereço de Pirapora"},
+         {rotulo:"Montar cobrança",tipo:"pergunta",valor:"monta a cobrança do advogado"},
+         {rotulo:"Próxima demanda",tipo:"pergunta",valor:"qual a próxima demanda?"}]};
+}
+
+/* ===== Janela da borboletude ===== */
+var borboAberto=false,borboCopias=[],borboAcoes=[];
+var BORBO_SUGESTOES=["Qual o telefone do fórum?","Endereço de Pirapora","Monta a cobrança do advogado",
+ "Qual a próxima demanda?","Como orienta reclamação?","Passo a passo DOL curador",
+ "E-mail de documentos","Horário de Santana"];
+function borboAddBolha(quem,resp){
+ var log=$("borboLog"),div=document.createElement("div");
+ div.className="bolha "+quem;
+ if(typeof resp==="string"){div.innerHTML='<div class="bolha-txt">'+esc(resp)+"</div>";}
+ else{
+  var html='<div class="bolha-txt">'+esc(resp.texto)+"</div>";
+  if(resp.copia)html+='<div class="borbo-copia">'+esc(resp.copia)+"</div>";
+  var botoes="";
+  if(resp.copia){borboCopias.push(resp.copia);
+   botoes+='<button class="btn" type="button" data-borbo-copia="'+(borboCopias.length-1)+'">'+esc(resp.copiaRotulo||"Copiar")+"</button>";}
+  (resp.acoes||[]).forEach(function(a){borboAcoes.push(a);
+   botoes+='<button class="btn ghost" type="button" data-borbo-acao="'+(borboAcoes.length-1)+'">'+esc(a.rotulo)+"</button>";});
+  if(botoes)html+='<div class="actions">'+botoes+"</div>";
+  div.innerHTML=html;}
+ log.appendChild(div);log.scrollTop=log.scrollHeight;}
+function borboPerguntar(texto){
+ var t=String(texto||"").trim();if(!t)return;
+ borboAddBolha("eu",t);
+ borboAddBolha("ela",borboResponder(t));}
+function borboAbrir(){
+ borboAberto=true;
+ $("borboPanel").classList.add("aberto");$("borboPanel").setAttribute("aria-hidden","false");
+ $("borboFundo").classList.add("aberto");$("borboFab").setAttribute("aria-expanded","true");
+ var log=$("borboLog");log.scrollTop=log.scrollHeight;
+ setTimeout(function(){$("borboInput").focus();},80);}
+function borboFechar(){
+ if(!borboAberto)return;borboAberto=false;
+ $("borboPanel").classList.remove("aberto");$("borboPanel").setAttribute("aria-hidden","true");
+ $("borboFundo").classList.remove("aberto");$("borboFab").setAttribute("aria-expanded","false");
+ $("borboFab").focus();}
+$("borboSugestoes").innerHTML=BORBO_SUGESTOES.map(function(s){
+ return '<button type="button" data-borbo-sug="'+esc(s)+'">'+esc(s)+"</button>";}).join("");
+borboAddBolha("ela","Oi, sorriso. Sou a borboletude, dentro do Painel Premium da Cassia.\n\nPergunte simples: telefone do fórum, endereço de Pirapora, monta a cobrança, próxima demanda… Eu entrego pronto para copiar, usando só a base do painel. Sem login.");
+$("borboFab").addEventListener("click",borboAbrir);
+$("btnBorboBloco").addEventListener("click",borboAbrir);
+$("borboFechar").addEventListener("click",borboFechar);
+$("borboFundo").addEventListener("click",borboFechar);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")borboFechar();});
+$("borboForm").addEventListener("submit",function(e){
+ e.preventDefault();var v=$("borboInput").value;$("borboInput").value="";borboPerguntar(v);});
+$("borboSugestoes").addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("[data-borbo-sug]"):null;
+ if(b)borboPerguntar(b.getAttribute("data-borbo-sug"));});
+$("borboLog").addEventListener("click",function(e){
+ var bc=e.target.closest?e.target.closest("[data-borbo-copia]"):null;
+ if(bc){copiar(borboCopias[Number(bc.getAttribute("data-borbo-copia"))],"Copiado! Agora é só colar.");return;}
+ var ba=e.target.closest?e.target.closest("[data-borbo-acao]"):null;
+ if(!ba)return;
+ var a=borboAcoes[Number(ba.getAttribute("data-borbo-acao"))];if(!a)return;
+ if(a.tipo==="pergunta")borboPerguntar(a.valor);
+ else if(a.tipo==="link"){var link=document.createElement("a");link.href=a.valor;document.body.appendChild(link);link.click();link.remove();}
+ else if(a.tipo==="modulo"){if(a.emModelo){emState.modelo=a.emModelo;emState.assunto="";}
+  borboFechar();abrirModulo(a.valor);}});
+
+function tickRelogio(){var d=new Date(),h=d.getHours();
+ $("relogio").textContent=pad(h)+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+ var dt=d.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"});
+ $("dataTopo").textContent=dt+" · Santana de Parnaíba, SP";
+ $("saudacao").textContent=h<12?"Bom dia.":h<18?"Boa tarde.":"Boa noite.";}
+tickRelogio();setInterval(tickRelogio,1000);
+validarCampos();
+render();
+
+</script>
+</body>
+</html>
