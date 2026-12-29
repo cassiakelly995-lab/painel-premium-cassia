@@ -4,37 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0B1F4A">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='57' fill='%23fdfdfa' stroke='%23171713' stroke-width='4'/><path d='M58 52C45 25 23 13 13.5 23.5 5 32.5 14 52 34 58.5c10 3.2 20 2.4 24-.5z' fill='%23045c3f'/><path d='M62 52c13-27 35-39 44.5-28.5C115 32.5 106 52 86 58.5c-10 3.2-20 2.4-24-.5z' fill='%230a7a55'/><path d='M57 64c-15-4.5-33-.5-35 13.5-1.8 13.5 13.5 21.5 25 11.5 7-6 10-16 10-25z' fill='%237fb8a0'/><path d='M63 64c15-4.5 33-.5 35 13.5C99.8 91 84.5 99 73 89c-7-6-10-16-10-25z' fill='%23a8cdb8'/><circle cx='24' cy='38' r='5' fill='%23fdfdfa'/><circle cx='96' cy='38' r='5' fill='%23fdfdfa'/><path d='M57 39C49 27 41 21 33 19M63 39c8-12 16-18 24-20' stroke='%23171713' stroke-width='4' stroke-linecap='round' fill='none'/><circle cx='31' cy='18' r='5' fill='%23b30f2a'/><circle cx='89' cy='18' r='5' fill='%23b30f2a'/><ellipse cx='60' cy='67' rx='5' ry='20' fill='%23171713'/><circle cx='60' cy='43' r='7' fill='%23171713'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Public+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <title>Painel Premium da Cassia</title>
 <style>
 :root{
   color-scheme:light;
-  --bg:#ffffff; --paper:#ffffff; --surface2:#f4f6f9; --ink:#16283c; --muted:#5d6d7f;
-  --line:#dde3ea; --navy:#0b2a44; --navy2:#123a5c; --navy-ink:#ffffff;
-  --emerald:#0a6b4a; --emerald-vivo:#0d8560; --emerald-soft:#e0f0e7;
-  --red:#b3261e; --red-soft:#fbe9e7; --salmon:#e07856;
-  --amber:#8a5a00; --amber-soft:#f7ecd2;
-  --green:#0a6b4a; --green-soft:#e0f0e7;
-  --pastel-azul:#e2ebf7; --pastel-verde:#e1f0e5; --pastel-pessego:#f8e9dc;
-  --pastel-rosa:#f7e4e6; --pastel-lilas:#e8e6f5; --pastel-areia:#f3ecd9;
-  --shadow:0 1px 2px rgba(11,42,68,.05),0 8px 24px rgba(11,42,68,.06);
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --sans:"Public Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --bg:#FFFFFF; --paper:#FFFFFF; --surface2:#F2F7FE; --ink:#10233F; --muted:#5B6B82;
+  --line:#D7E2F0; --navy:#0B1F4A; --navy2:#0057D9; --microsoft:#0067C0; --navy-ink:#ffffff;
+  --emerald:#107C41; --emerald-vivo:#107C41; --emerald-soft:#E3F3E8;
+  --red:#C50F1F; --red-soft:#FDECEA; --salmon:#F7630C;
+  --amber:#8A3D00; --amber-soft:#FFF0DB;
+  --green:#107C41; --green-soft:#E3F3E8;
+  --pastel-azul:#E1EEFF; --pastel-verde:#E3F3E8; --pastel-pessego:#FFEEDD;
+  --pastel-rosa:#FDECEA; --pastel-lilas:#E8EAF6; --pastel-areia:#FFF4D6;
+  --shadow:0 1px 2px rgba(11,31,74,.05),0 8px 24px rgba(11,31,74,.06);
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:var(--sans);
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.55;font-family:var(--sans)}
-h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:0}
+h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:var(--navy2)}
+a{color:var(--microsoft)}
 
-:focus-visible{outline:3px solid var(--emerald-vivo);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--navy2);outline-offset:2px;border-radius:6px}
 ::selection{background:var(--pastel-azul)}
 
 /* ===== Topo: menu, Início, data, busca ===== */
@@ -52,26 +53,26 @@ a{color:var(--navy2)}
 /* ===== Hero azul-marinho ===== */
 .hero{max-width:1420px;margin:0 auto;padding:18px 20px 0}
 .hero-in{position:relative;overflow:hidden;border-radius:20px;color:#fff;
-  background:linear-gradient(115deg,#081f33 0%,var(--navy) 55%,var(--navy2) 100%);
+  background:linear-gradient(115deg,var(--navy) 0%,var(--navy) 48%,var(--microsoft) 100%);
   padding:30px 34px 32px;box-shadow:var(--shadow)}
 .hero .predio{position:absolute;right:0;top:0;height:100%;opacity:.5;pointer-events:none}
 .hero-conteudo{position:relative;max-width:760px}
-.hero .olho{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#cfe0ef}
+.hero .olho{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#BFD9F5}
 .hero .olho::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--salmon)}
 .hero .emblema{width:40px;height:40px;flex:0 0 auto}
 .hero .emblema svg{width:100%;height:100%;display:block}
 .hero h1{margin:10px 0 6px;font-size:clamp(26px,3.4vw,38px);line-height:1.14;font-weight:700}
-.hero h1 em{font-style:italic;font-weight:600}
-.hero .sub-hero{margin:0;color:#d7e5f2;font-size:17px;max-width:56ch}
+.hero h1 em{font-style:normal;font-weight:800}
+.hero .sub-hero{margin:0;color:#DCEBFF;font-size:17px;max-width:56ch}
 .hero .saudacao-linha{margin:12px 0 0;color:#fff;font-weight:700;font-size:16px}
-.hero .saudacao-linha .detalhe{color:#cfe0ef;font-weight:600}
+.hero .saudacao-linha .detalhe{color:#DCEBFF;font-weight:600}
 .busca-topo{position:relative;margin-top:20px;max-width:680px}
 .busca-topo>svg{position:absolute;left:18px;top:25px;transform:translateY(-50%);color:#5d6d7f;pointer-events:none}
 .busca-topo input[type=search]{width:100%;min-height:50px;border:none;border-radius:14px;background:#fff;color:#16283c;
   padding:10px 20px 10px 50px;font-size:16.5px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .busca-topo input[type=search]::placeholder{color:#6b7c8f}
-.busca-topo input[type=search]:focus{outline:3px solid var(--salmon);outline-offset:1px}
-#buscaInfo{font-size:14.5px;font-weight:800;color:#ffd9c9;min-height:0}
+.busca-topo input[type=search]:focus{outline:3px solid #FFB25E;outline-offset:1px}
+#buscaInfo{font-size:14.5px;font-weight:800;color:#FFD9B0;min-height:0}
 #buscaInfo:not(:empty){margin-top:8px}
 @media(max-width:640px){.hero{padding:12px 12px 0}.hero-in{padding:22px 20px 24px}.hero .predio{opacity:.28}}
 
@@ -119,7 +120,7 @@ main.trabalho{min-width:0;padding-bottom:calc(64px + max(env(safe-area-inset-bot
 .demanda .hoje{display:block;color:var(--muted);font-weight:600;font-size:14.5px;margin-top:2px}
 .progresso-linha{display:flex;align-items:center;gap:12px;margin:16px 0 14px;font-size:15px;color:var(--muted);font-weight:600}
 .progress{flex:1;height:8px;background:var(--surface2);border-radius:999px;overflow:hidden}
-.progress>div{height:100%;background:var(--navy2);border-radius:999px;transition:width .45s ease}
+.progress>div{height:100%;background:var(--microsoft);border-radius:999px;transition:width .45s ease}
 .progresso-linha .pct-txt{font-weight:800;color:var(--ink);min-width:44px;text-align:right}
 .proxima{background:var(--surface2);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
 .proxima .rot{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald)}
@@ -149,7 +150,7 @@ main.trabalho{min-width:0;padding-bottom:calc(64px + max(env(safe-area-inset-bot
 .quick .q-end{color:var(--ink);font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .quick .actions{margin-top:8px}
 .painel-rodape{margin-top:18px;color:var(--muted);font-size:14px;line-height:1.55;padding:0 2px}
-.painel-rodape .assinatura{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:17px;margin-bottom:2px}
+.painel-rodape .assinatura{font-family:var(--sans);font-style:normal;font-weight:800;color:var(--ink);font-size:17px;margin-bottom:2px}
 
 /* ===== Trabalho ===== */
 .migalhas{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:14.5px;font-weight:600;color:var(--muted)}
@@ -179,9 +180,9 @@ main.trabalho{min-width:0;padding-bottom:calc(64px + max(env(safe-area-inset-bot
 .selo-recl,.selo-cobr{background:var(--pastel-rosa);color:var(--red)}
 .selo-atend{background:var(--pastel-azul)}
 .selo-contatos,.selo-ferramentas,.selo-triagem{background:var(--pastel-verde);color:var(--emerald)}
-.selo-agenda,.selo-fer{background:var(--pastel-pessego);color:#9a5a33}
-.selo-advs,.selo-caso,.selo-notas{background:var(--pastel-lilas);color:#4c4a8a}
-.selo-forum,.selo-hist,.selo-email{background:var(--pastel-areia);color:#7a6420}
+.selo-agenda,.selo-fer{background:var(--pastel-pessego);color:#8A3D00}
+.selo-advs,.selo-caso,.selo-notas{background:var(--pastel-lilas);color:#3F4AA8}
+.selo-forum,.selo-hist,.selo-email{background:var(--pastel-areia);color:#7A4A00}
 .selo-cotacao{background:var(--pastel-verde);color:var(--emerald)}
 .selo-demanda{background:var(--pastel-azul)}
 
@@ -224,11 +225,13 @@ textarea{min-height:96px;resize:vertical;line-height:1.55}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 3px var(--pastel-azul)}
 input.inv{border-color:var(--red)}
 .erro{color:var(--red);font-size:14px;font-weight:700}
+.erro:not(:empty)::before{content:"\26A0  "}
 .caso-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .btn{min-height:46px;border-radius:12px;border:1.5px solid var(--navy);padding:8px 20px;font-size:16px;font-weight:700;
   background:var(--navy);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;
   transition:background .15s,color .15s,transform .12s}
 .btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.microsoft{background:var(--microsoft);border-color:var(--microsoft)}
 .btn:active{transform:scale(.985)}
 .btn.ghost{background:var(--paper);border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--navy2);background:var(--surface2)}
@@ -261,7 +264,7 @@ input.inv{border-color:var(--red)}
 .tag.red{background:var(--pastel-rosa);color:var(--red)}
 .tag.amber{background:var(--amber-soft);color:var(--amber)}
 .tag.green{background:var(--pastel-verde);color:var(--emerald)}
-.tag.rosa{background:var(--pastel-lilas);color:#4c4a8a}
+.tag.rosa{background:var(--pastel-lilas);color:#3F4AA8}
 
 .origem{font-weight:800;color:var(--red);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
 .pede{background:var(--amber-soft);border-radius:10px;padding:9px 12px;font-size:14.5px;margin:6px 0}
@@ -331,36 +334,36 @@ details.proc .prog{float:right;background:var(--pastel-verde);color:var(--emeral
 .badge.red{background:var(--pastel-rosa);color:var(--red)}
 .badge.amber{background:var(--amber-soft);color:var(--amber)}
 .badge.green{background:var(--pastel-verde);color:var(--emerald)}
-.badge.rosa{background:var(--pastel-lilas);color:#4c4a8a}
+.badge.rosa{background:var(--pastel-lilas);color:#3F4AA8}
 
 .grow{flex:1 1 220px;min-width:0}
 .rodape{margin-top:20px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:18px;
   box-shadow:var(--shadow);color:var(--muted);font-size:14.5px;line-height:1.6}
-.rodape .assinatura{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:18px}
+.rodape .assinatura{font-family:var(--sans);font-style:normal;font-weight:800;color:var(--ink);font-size:18px}
 #toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translateX(-50%) translateY(24px);opacity:0;visibility:hidden;pointer-events:none;background:var(--navy);color:#fff;
-  font-size:16px;font-weight:700;padding:13px 24px;border-radius:999px;z-index:70;transition:transform .28s ease,opacity .28s ease,visibility .28s;
-  box-shadow:0 14px 34px rgba(11,42,68,.35);max-width:92vw;text-align:center}
+  font-size:16px;font-weight:700;padding:13px 24px;border-radius:18px;z-index:70;transition:transform .28s ease,opacity .28s ease,visibility .28s;
+  box-shadow:0 14px 34px rgba(11,31,74,.35);max-width:92vw;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 
 /* ===== borboletude ===== */
 .borbo-fab{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;
   display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:6px 20px 6px 8px;border:none;border-radius:999px;
-  background:var(--navy);color:#fff;font-size:16px;font-weight:800;box-shadow:0 14px 32px rgba(11,42,68,.35);transition:transform .15s}
+  background:var(--navy);color:#fff;font-size:16px;font-weight:800;box-shadow:0 14px 32px rgba(11,31,74,.35);transition:transform .15s}
 .borbo-fab .emblema{width:40px;height:40px}
 .borbo-fab .emblema svg{width:100%;height:100%;display:block}
 .borbo-fab:hover{transform:translateY(-2px)}
 .borbo-fab:active{transform:scale(.98)}
-.borbo-fundo{position:fixed;inset:0;background:rgba(8,31,51,.55);z-index:57;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.borbo-fundo{position:fixed;inset:0;background:rgba(11,31,74,.55);z-index:57;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .borbo-fundo.aberto{opacity:1;visibility:visible}
 .borbo-panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:58;display:flex;flex-direction:column;overflow:hidden;
-  background:var(--paper);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(11,42,68,.3);
+  background:var(--paper);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(11,31,74,.3);
   transform:translateX(106%);visibility:hidden;transition:transform .3s ease,visibility .3s}
 .borbo-panel.aberto{transform:none;visibility:visible}
 .borbo-head{flex:0 0 auto;display:flex;align-items:center;gap:13px;padding:16px 18px;color:#fff;background:var(--navy)}
 .borbo-head .emblema{width:48px;height:48px}
 .borbo-head .emblema svg{width:100%;height:100%;display:block}
-.borbo-head h2{margin:0;font-size:24px;line-height:1.1;font-style:italic}
+.borbo-head h2{margin:0;font-size:24px;line-height:1.1;font-style:normal}
 .borbo-head p{margin:2px 0 0;font-size:13.5px;font-weight:600;opacity:.8;line-height:1.35}
 .borbo-fechar{margin-left:auto;flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);
   background:none;color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
@@ -414,7 +417,7 @@ details.proc .prog{float:right;background:var(--pastel-verde);color:var(--emeral
 .side-btn{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:7px 10px;
   border:none;border-radius:11px;background:none;color:var(--ink);font-size:15px;font-weight:600;text-align:left}
 .side-btn:hover{background:var(--surface2)}
-.side-btn.on{background:var(--pastel-azul);color:var(--navy2);font-weight:800}
+.side-btn.on{background:var(--pastel-azul);color:var(--navy);font-weight:800}
 
 .side-btn .selo{width:30px;height:30px;border-radius:9px;background:transparent}
 .side-btn .selo svg{width:19px;height:19px}
@@ -461,7 +464,7 @@ details.proc .prog{float:right;background:var(--pastel-verde);color:var(--emeral
 .hero-foto{position:absolute;top:0;right:0;bottom:0;width:54%;pointer-events:none}
 .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:74% center;display:block}
 .hero-foto::after{content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,#0b2a44 0%,rgba(11,42,68,.72) 26%,rgba(11,42,68,.14) 62%,rgba(11,42,68,.30) 100%)}
+ background:linear-gradient(90deg,#0B1F4A 0%,rgba(11,31,74,.72) 26%,rgba(11,31,74,.14) 62%,rgba(11,31,74,.30) 100%)}
 .hero-conteudo{z-index:1;max-width:640px}
 .side-btn .conta[hidden]{display:none}
 .nova-tarefa input{font-size:15px;padding:9px 11px}
@@ -471,14 +474,14 @@ details.proc .prog{float:right;background:var(--pastel-verde);color:var(--emeral
 @media(max-width:640px){
  .hero-foto{width:100%}
  .hero-foto img{object-position:80% center}
- .hero-foto::after{background:linear-gradient(90deg,rgba(8,31,51,.94) 8%,rgba(8,31,51,.78) 52%,rgba(8,31,51,.45) 100%)}
+ .hero-foto::after{background:linear-gradient(90deg,rgba(11,31,74,.94) 8%,rgba(11,31,74,.78) 52%,rgba(11,31,74,.45) 100%)}
  .menu-areas button{font-size:12.5px;letter-spacing:-.01em;padding:6px 1px}
  .menu-areas button span{max-width:100%;overflow-wrap:anywhere}
 }
 
 .demanda-cab h2{font-size:22px;white-space:nowrap}
 @media(max-width:640px){
- .hero-foto::after{background:linear-gradient(90deg,rgba(8,31,51,.97) 0%,rgba(8,31,51,.92) 58%,rgba(8,31,51,.74) 100%)}
+ .hero-foto::after{background:linear-gradient(90deg,rgba(11,31,74,.97) 0%,rgba(11,31,74,.92) 58%,rgba(11,31,74,.74) 100%)}
  .borbo-fab{padding:6px;border-radius:50%}
  .borbo-fab>span:last-child{display:none}
  .topbar .dir{font-size:14px;white-space:nowrap}
@@ -517,10 +520,48 @@ html,body,.shell,.conteudo{background:#ffffff}
 .alerta-prazo ul{margin:6px 0 0;padding-left:20px;font-weight:700}
 .salvo-auto{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:10px;line-height:1.45}
 .mais-provavel{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;margin-bottom:8px}
-.btn.whats{background:#128c4a;border-color:#128c4a;color:#fff}
-.btn.whats:hover{background:#0d6e39;border-color:#0d6e39}
+.btn.whats{background:#107C41;border-color:#107C41;color:#fff}
+.btn.whats:hover{background:#0B5C2E;border-color:#0B5C2E}
 .modelo-linha{flex-wrap:wrap}
 @media(max-width:640px){.msgcard .actions .btn{flex:1 1 42%}.modelo-linha .btn{flex:1 1 42%}}
+/* ===== Segurança neste aparelho + cortina de privacidade ===== */
+.seg-box{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:16px;margin-top:14px}
+.seg-box h2{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.seg-lista{margin:0;padding-left:20px;color:var(--ink)}
+.seg-lista li{margin:5px 0}
+.seg-aviso{background:var(--amber-soft);border:1px solid var(--salmon);border-radius:12px;padding:11px 14px;margin:12px 0 0;font-weight:700;color:var(--ink)}
+.seg-controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:14px;align-items:end}
+.seg-controles label{margin-top:0}
+.seg-confirm{border:1.5px solid var(--red);background:var(--red-soft);border-radius:12px;padding:13px 15px;margin-top:12px;font-weight:700;color:var(--ink)}
+.seg-confirm[hidden]{display:none}
+.demanda-aviso{font-size:13.5px;color:var(--amber);font-weight:700;margin-top:8px;line-height:1.4}
+.tela-bloqueio{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;
+  background:linear-gradient(150deg,var(--navy) 0%,var(--navy) 55%,var(--microsoft) 100%);color:#fff}
+.tela-bloqueio[hidden]{display:none}
+.bloqueio-card{max-width:460px;width:100%;background:#fff;color:var(--ink);border-radius:20px;padding:28px 24px;box-shadow:0 24px 60px rgba(11,31,74,.45);text-align:left}
+.bloqueio-card .cadeado{width:54px;height:54px;border-radius:16px;background:var(--pastel-azul);color:var(--navy);display:grid;place-items:center;margin-bottom:14px}
+.bloqueio-card h2{margin:0 0 8px;font-size:26px;color:var(--navy)}
+.bloqueio-card p{margin:0 0 12px;color:var(--muted);font-weight:600}
+.bloqueio-card .btn{width:100%}
+.seg-cab{display:flex;align-items:center;gap:11px}
+.seg-cab .cadeado{width:42px;height:42px;flex:0 0 auto;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.seg-cab h2{margin:0}
+.seg-cab p{margin:1px 0 0;color:var(--muted);font-weight:600;font-size:14.5px}
+.seg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.seg-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);
+  border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink)}
+.seg-chip i{width:10px;height:10px;border-radius:50%;background:var(--emerald);flex:0 0 auto}
+.seg-chip.depois i{background:var(--salmon)}
+.caso-selo{display:flex;align-items:center;gap:8px;background:var(--emerald-soft);border:1px solid var(--emerald);
+  color:var(--ink);border-radius:12px;padding:9px 13px;font-size:14px;font-weight:700;margin:0 0 4px}
+.caso-selo svg{flex:0 0 auto;color:var(--emerald)}
+@media print{
+  .sidebar,.topbar,.barra,.borbo-fab,.borbo-panel,.borbo-fundo,.tela-bloqueio,#toast,
+  #casoCard,.seg-controles,.seg-confirm,.actions,.nova-tarefa{display:none!important}
+  .shell,.app{display:block}
+  aside.esquerda,aside.direita{position:static;max-height:none;overflow:visible}
+  body{font-size:14pt}
+}
 </style>
 </head>
 <body>
@@ -532,6 +573,9 @@ html,body,.shell,.conteudo{background:#ffffff}
     <span id="topoTitulo">Início</span>
     <div class="dir">
       <span class="relogio-box"><span class="hora" id="relogio">--:--</span><span id="dataTopo"></span></span>
+      <button class="icone-btn" type="button" id="btnBloquearTopo" aria-label="Bloquear a tela agora">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+      </button>
       <button class="icone-btn" type="button" id="btnBuscaTopo" aria-label="Ir para a busca">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
@@ -558,6 +602,7 @@ html,body,.shell,.conteudo{background:#ffffff}
   <button type="button" class="side-btn" data-side="ferramentas"><span class="selo selo-notas" data-selo="notas"></span>Roteiros e notas</button>
   <button type="button" class="side-btn" data-side="hist"><span class="selo selo-hist" data-selo="hist"></span>Backup e histórico</button>
   <button type="button" class="side-btn" id="sideBorbo"><span class="selo selo-atend" data-selo="atend"></span>borboletude</button>
+  <button type="button" class="side-btn" id="sideBloquear"><span class="selo selo-caso" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="21" width="24" height="19" rx="3" stroke="currentColor" stroke-width="2.6"/><path d="M17 21v-4a7 7 0 0 1 14 0v4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Bloquear tela</button>
   <div class="side-pe"><span class="aj" aria-hidden="true">AJ</span>
     <div><b>Equipe de atendimento</b><span>247ª Subseção · OAB SP</span></div></div>
 </aside>
@@ -602,12 +647,13 @@ html,body,.shell,.conteudo{background:#ffffff}
       <div id="proximaTarefa"></div>
       <div id="alertaAgenda"></div>
       <div class="nova-tarefa">
-        <input type="text" id="novaPrio" placeholder="Escrever tarefa" aria-label="Escrever nova tarefa">
+        <input type="text" id="novaPrio" autocomplete="off" maxlength="300" placeholder="Escrever tarefa (sem CPF)" aria-label="Escrever nova tarefa">
         <button class="btn" type="button" id="addPrio">+ Adicionar</button>
       </div>
+      <p class="demanda-aviso">Não escreva CPF nem número completo de processo na demanda, na agenda ou nas notas. Isso fica só nos Dados do caso, que não são gravados.</p>
       <div id="focoWrap" hidden>
         <label for="foco">Foco do dia</label>
-        <input type="text" id="foco" placeholder="Ex.: fechar a triagem da manhã">
+        <input type="text" id="foco" autocomplete="off" maxlength="300" placeholder="Ex.: fechar a triagem da manhã">
         <p class="sub" style="margin:8px 0 0">Sua ordem é sua. O painel não muda a ordem sozinho.</p>
       </div>
       <div id="listaDemanda"></div>
@@ -632,27 +678,73 @@ html,body,.shell,.conteudo{background:#ffffff}
     <footer class="rodape">
       <div class="assinatura">Feito por Cassia Kelly Lins Reis</div>
       <p>Demanda, agenda, histórico, favoritas, recentes, notas e checklists salvam sozinhos neste aparelho. Dados do caso e CPF não são gravados. O backup continua para trocar de aparelho ou guardar uma cópia.</p>
-      <div class="actions">
-        <button class="btn ghost" id="btnBackup" type="button">Baixar backup</button>
-        <button class="btn ghost" id="btnAbrir" type="button">Abrir backup</button>
-        <input type="file" id="fileBackup" accept="application/json,.json" hidden>
-      </div>
+      <section class="seg-box" aria-label="Segurança neste aparelho">
+        <div class="seg-cab">
+          <span class="cadeado" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+          <div><h2>Segurança neste aparelho</h2><p>Proteção que já funciona aqui, sem fingir login.</p></div>
+        </div>
+        <div class="seg-chips" aria-label="Proteções ativas">
+          <span class="seg-chip"><i></i>CPF não grava</span>
+          <span class="seg-chip"><i></i>Backup conferido e limpo</span>
+          <span class="seg-chip"><i></i>Dados não saem daqui</span>
+          <span class="seg-chip depois"><i></i>Login e nuvem: depois, no Firebase</span>
+        </div>
+        <ul class="seg-lista">
+          <li><b>CPF e dados do caso nunca são gravados</b> — nem no salvar automático, nem no backup.</li>
+          <li>Se um CPF ou número completo de processo cair na demanda, agenda, notas ou histórico — <b>com ou sem pontuação, só os números seguidos</b> — ele é <b>removido antes de gravar</b> e antes de baixar o backup.</li>
+          <li>Backup aberto de arquivo é conferido e limpo antes de entrar: texto vira texto, nada vira código na tela.</li>
+          <li>Sem senha, sem chave e sem envio de dados para fora: a borboletude roda só dentro desta página, e a página não carrega fonte nem script de fora.</li>
+          <li>Login de verdade e dados na nuvem entram depois, no Firebase. Aqui é proteção deste aparelho.</li>
+        </ul>
+        <p class="seg-aviso">Dado sigiloso de cliente não vai na demanda, na agenda nem nas notas. Use só os Dados do caso, que somem ao bloquear a tela.</p>
+        <div class="seg-controles">
+          <div>
+            <label for="selInatividade">Bloquear a tela sozinho se ficar sem uso</label>
+            <select id="selInatividade">
+              <option value="0">Desligado</option>
+              <option value="5">Depois de 5 minutos</option>
+              <option value="10">Depois de 10 minutos</option>
+              <option value="15">Depois de 15 minutos</option>
+            </select>
+          </div>
+          <button class="btn microsoft" id="btnBloquear" type="button">Bloquear tela agora</button>
+          <button class="btn ghost" id="btnBackup" type="button">Baixar backup</button>
+          <button class="btn ghost" id="btnAbrir" type="button">Abrir backup</button>
+          <button class="btn ghost" id="btnApagarDados" type="button">Apagar dados locais</button>
+          <input type="file" id="fileBackup" accept="application/json,.json" hidden>
+        </div>
+        <div class="seg-confirm" id="backupConfirm" hidden>
+          <span id="backupConfirmTxt">Abrir este backup troca os dados atuais deste aparelho pelos do arquivo.</span>
+          <div class="actions">
+            <button class="btn red" id="btnBackupSim" type="button">Confirmar: abrir backup</button>
+            <button class="btn ghost" id="btnBackupNao" type="button">Não abrir</button>
+          </div>
+        </div>
+        <div class="seg-confirm" id="apagarConfirm" hidden>
+          Apagar demanda, agenda, histórico, favoritas, notas e checklists deste aparelho? Não tem volta. Se quiser guardar, baixe o backup antes.
+          <div class="actions">
+            <button class="btn red" id="btnApagarSim" type="button">Confirmar: apagar tudo</button>
+            <button class="btn ghost" id="btnApagarNao" type="button">Não apagar</button>
+          </div>
+        </div>
+      </section>
     </footer>
 </main>
 <aside class="direita" aria-label="Dados do caso e telefones rápidos">
     <section class="card caso-card" id="casoCard" aria-label="Dados do caso">
       <h2><span data-selo="caso"></span>Dados do caso</h2>
       <p class="sub">Preencha uma vez: entra sozinho nas mensagens, na cobrança, no e-mail e na resposta ao Fórum. Não são gravados. CPF nunca entra no salvar automático nem no backup.</p>
+      <p class="caso-selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Só nesta tela · não grava · some ao bloquear</p>
       <div class="caso-grid">
-        <div><label for="cs-adv">Advogado(a)</label><input type="text" id="cs-adv" data-k="adv" placeholder="Nome completo"></div>
-        <div><label for="cs-oab">Nº OAB</label><input type="text" id="cs-oab" data-k="oab" placeholder="123.456/SP" inputmode="numeric"><div class="erro" id="err-oab"></div></div>
-        <div><label for="cs-ass">Assistido(a)</label><input type="text" id="cs-ass" data-k="ass" placeholder="Nome completo"></div>
-        <div><label for="cs-cpf">CPF do assistido</label><input type="text" id="cs-cpf" data-k="cpf" placeholder="000.000.000-00" inputmode="numeric"><div class="erro" id="err-cpf"></div></div>
-        <div><label for="cs-proc">Nº do processo</label><input type="text" id="cs-proc" data-k="proc" placeholder="0000000-00.0000.0.00.0000" inputmode="numeric"><div class="erro" id="err-proc"></div></div>
-        <div><label for="cs-vara">Vara / comarca</label><input type="text" id="cs-vara" data-k="vara" placeholder="Ex.: 2ª Vara Cível"></div>
+        <div><label for="cs-adv">Advogado(a)</label><input type="text" id="cs-adv" autocomplete="off" spellcheck="false" data-k="adv" placeholder="Nome completo"></div>
+        <div><label for="cs-oab">Nº OAB</label><input type="text" id="cs-oab" autocomplete="off" spellcheck="false" data-k="oab" placeholder="123.456/SP" inputmode="numeric"><div class="erro" id="err-oab"></div></div>
+        <div><label for="cs-ass">Assistido(a)</label><input type="text" id="cs-ass" autocomplete="off" spellcheck="false" data-k="ass" placeholder="Nome completo"></div>
+        <div><label for="cs-cpf">CPF do assistido</label><input type="text" id="cs-cpf" autocomplete="off" spellcheck="false" data-k="cpf" placeholder="000.000.000-00" inputmode="numeric"><div class="erro" id="err-cpf"></div></div>
+        <div><label for="cs-proc">Nº do processo</label><input type="text" id="cs-proc" autocomplete="off" spellcheck="false" data-k="proc" placeholder="0000000-00.0000.0.00.0000" inputmode="numeric"><div class="erro" id="err-proc"></div></div>
+        <div><label for="cs-vara">Vara / comarca</label><input type="text" id="cs-vara" autocomplete="off" spellcheck="false" data-k="vara" placeholder="Ex.: 2ª Vara Cível"></div>
         <div><label for="cs-tipo">Audiência ou prazo</label><select id="cs-tipo" data-k="tipo"><option value="">— escolha —</option><option>audiência</option><option>prazo processual</option></select></div>
         <div><label for="cs-data">Data</label><input type="date" id="cs-data" data-k="data"></div>
-        <div><label for="cs-prazo">Prazo para resposta</label><input type="text" id="cs-prazo" data-k="prazo" placeholder="Ex.: 5 dias úteis"></div>
+        <div><label for="cs-prazo">Prazo para resposta</label><input type="text" id="cs-prazo" autocomplete="off" spellcheck="false" data-k="prazo" placeholder="Ex.: 5 dias úteis"></div>
       </div>
       <div class="actions"><button class="btn ghost" type="button" id="btnNovoCaso">Novo caso (limpar tudo)</button></div>
     </section>
@@ -667,6 +759,15 @@ html,body,.shell,.conteudo{background:#ffffff}
 
 </div>
 </div>
+<section class="tela-bloqueio" id="telaBloqueio" role="dialog" aria-modal="true" aria-labelledby="bloqueioTitulo" hidden>
+  <div class="bloqueio-card">
+    <div class="cadeado" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
+    <h2 id="bloqueioTitulo">Painel bloqueado</h2>
+    <p>Os dados do caso e o CPF foram apagados da tela. Demanda e agenda continuam guardadas neste aparelho.</p>
+    <p>Esta é uma cortina de privacidade para ninguém olhar sua tela. Não é login nem senha — o login de verdade entra depois, no Firebase.</p>
+    <button class="btn" type="button" id="btnDesbloquear">Voltar ao painel</button>
+  </div>
+</section>
 <button class="borbo-fab" type="button" id="borboFab" aria-label="Abrir a borboletude" aria-haspopup="dialog" aria-expanded="false" aria-controls="borboPanel"><span class="emblema" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#fdfdfa" stroke="#171713" stroke-width="2.4"/><circle cx="60" cy="60" r="51.5" stroke="#045c3f" stroke-width="1.2"/><path d="M58 52C45 25 23 13 13.5 23.5 5 32.5 14 52 34 58.5c10 3.2 20 2.4 24-.5z" fill="#045c3f"/><path d="M62 52c13-27 35-39 44.5-28.5C115 32.5 106 52 86 58.5c-10 3.2-20 2.4-24-.5z" fill="#0a7a55"/><path d="M57 64c-15-4.5-33-.5-35 13.5-1.8 13.5 13.5 21.5 25 11.5 7-6 10-16 10-25z" fill="#7fb8a0"/><path d="M63 64c15-4.5 33-.5 35 13.5C99.8 91 84.5 99 73 89c-7-6-10-16-10-25z" fill="#a8cdb8"/><path d="M56 54C44 40 30 30 18 27M64 54c12-14 26-24 38-27M55 66c-11 1-21 5-27 12M65 66c11 1 21 5 27 12" stroke="#fdfdfa" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="38" r="4.6" fill="#fdfdfa"/><circle cx="96" cy="38" r="4.6" fill="#fdfdfa"/><circle cx="36" cy="49" r="3" fill="#b30f2a"/><circle cx="84" cy="49" r="3" fill="#b30f2a"/><circle cx="34" cy="79" r="3.6" fill="#045c3f"/><circle cx="86" cy="79" r="3.6" fill="#045c3f"/><circle cx="45" cy="71" r="2.2" fill="#b30f2a"/><circle cx="75" cy="71" r="2.2" fill="#b30f2a"/><path d="M57 39C49 27 41 21 33 19M63 39c8-12 16-18 24-20" stroke="#171713" stroke-width="2.6" stroke-linecap="round"/><circle cx="31.5" cy="18.5" r="3.6" fill="#b30f2a"/><circle cx="88.5" cy="18.5" r="3.6" fill="#b30f2a"/><ellipse cx="60" cy="67" rx="4.6" ry="20" fill="#171713"/><path d="M56 58h8M55.8 67h8.4M56.4 76h7.2" stroke="#fdfdfa" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/><circle cx="60" cy="43" r="6.2" fill="#171713"/><circle cx="57.8" cy="41.5" r="1.5" fill="#fdfdfa"/><circle cx="62.2" cy="41.5" r="1.5" fill="#fdfdfa"/><path d="M20 96l1.6 3.4L25 101l-3.4 1.6L20 106l-1.6-3.4L15 101l3.4-1.6zM100 96l1.6 3.4L105 101l-3.4 1.6L100 106l-1.6-3.4L95 101l3.4-1.6z" fill="#b30f2a"/></svg></span>
   <span>borboletude</span>
 </button>
@@ -690,6 +791,33 @@ html,body,.shell,.conteudo{background:#ffffff}
 "use strict";
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+/* ===== Segurança: sigiloso nunca grava, link só da lista segura ===== */
+/* Remove sigiloso com ou sem pontuacao: CPF = 11 digitos seguidos,
+   processo CNJ = 20 digitos seguidos. Sequencia longa de digitos
+   (12 a 19, ou mais de 20) tambem sai inteira, para nao vazar pedaco.
+   Telefone escrito com espacos/parenteses, CEP, data e OAB ficam. */
+function limparSigiloso(t){return String(t==null?"":t)
+ .replace(/\d{7}[-.\s]\d{2}[-.\s]\d{4}[-.\s]\d[-.\s]\d{2}[-.\s]\d{4}/g,"[processo removido]")
+ .replace(/\d{3}[.\s]\d{3}[.\s]\d{3}[-\s]\d{2}/g,"[CPF removido]")
+ .replace(/\d{12,}/g,function(m){return m.length>=20?"[processo removido]":"[numero sigiloso removido]";})
+ .replace(/\d{11}/g,"[CPF removido]");}
+function temSigiloso(t){t=String(t||"");
+ return limparSigiloso(t)!==t
+  ||/\bcpf\b[^0-9]{0,14}\d{3}/i.test(t)
+  ||/\bprocesso\b[^0-9]{0,14}\d{7}/i.test(t);}
+function avisarSigiloso(){toast("Não guarde CPF nem número completo de processo aqui. Use os Dados do caso, que não são gravados.");}
+function emailValido(e){return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(e||"").trim());}
+function linkSeguro(u){u=String(u||"");
+ if(/^https:\/\/wa\.me\//.test(u))return true;
+ if(/^https:\/\/cassiakelly995-lab\.github\.io\//.test(u))return true;
+ if(/^tel:\+55\d{10,11}$/.test(u))return true;
+ if(u.indexOf("mailto:")===0){var dest=u.slice(7).split("?")[0];return dest===""||emailValido(dest);}
+ return false;}
+function abrirLinkSeguro(u,novaAba){
+ if(!linkSeguro(u)){toast("Link bloqueado por segurança. Confira o endereço.");return false;}
+ var a=document.createElement("a");a.href=u;
+ if(novaAba){a.target="_blank";a.rel="noopener noreferrer";}
+ document.body.appendChild(a);a.click();a.remove();return true;}
 function pad(n){return String(n).padStart(2,"0");}
 function hojeISO(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function addDias(iso,n){var p=iso.split("-").map(Number);var x=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return x.getUTCFullYear()+"-"+pad(x.getUTCMonth()+1)+"-"+pad(x.getUTCDate());}
@@ -1224,22 +1352,32 @@ function limparRascunho(ids){ids.forEach(function(id){ignorarRascunho[id]=true;d
 
 /* ===== Salvar automático neste aparelho (sem dados do caso, sem CPF) ===== */
 var CHAVE_AUTO="painel-premium-cassia-v1",salvarTimer=null;
-function enviosSeguros(){return estado.envios.map(function(e){return{id:e.id,titulo:e.titulo,cat:e.cat,data:e.data,hora:e.hora};});}
-function dadosSalvar(){return{versao:5,salvoEm:new Date().toISOString(),foco:estado.foco,prioridades:estado.prioridades,
- agenda:estado.agenda,enviadas:estado.enviadas,envios:enviosSeguros(),favoritas:estado.favoritas,recentes:estado.recentes,
+function enviosSeguros(){return estado.envios.map(function(e){return{id:POR_ID[e.id]?e.id:"",titulo:limparSigiloso(e.titulo),cat:limparSigiloso(e.cat),data:/^\d{4}-\d{2}-\d{2}$/.test(e.data||"")?e.data:hojeISO(),hora:/^\d{2}:\d{2}$/.test(e.hora||"")?e.hora:""};});}
+function dadosSalvar(){return{versao:6,salvoEm:new Date().toISOString(),foco:limparSigiloso(estado.foco),
+ prioridades:estado.prioridades.map(function(x){return{id:x.id,texto:limparSigiloso(x.texto),feito:!!x.feito};}),
+ agenda:estado.agenda.map(function(x){return{id:x.id,data:x.data,hora:x.hora,tipo:limparSigiloso(x.tipo),titulo:limparSigiloso(x.titulo),obs:limparSigiloso(x.obs),feito:!!x.feito};}),
+ enviadas:estado.enviadas.filter(function(id){return !!POR_ID[id];}),envios:enviosSeguros(),favoritas:estado.favoritas.filter(function(id){return !!POR_ID[id];}),recentes:estado.recentes.filter(function(id){return !!POR_ID[id];}).slice(0,8),
  passos:estado.passos,checks:estado.checks,docsFeitos:estado.docsFeitos,triagemFeitos:estado.triagemFeitos,
- cotacaoFeitos:estado.cotacaoFeitos,notas:estado.notas,salvarObs:salvarObs,tomMsg:tomMsg};}
+ cotacaoFeitos:estado.cotacaoFeitos,
+ notas:estado.notas.map(function(x){return{id:x.id,texto:limparSigiloso(x.texto),quando:limparSigiloso(x.quando)};}),
+ salvarObs:salvarObs,tomMsg:tomMsg};}
 function marcarSalvo(txt){var el=$("salvoAuto");if(el)el.textContent=txt;}
-function salvarAuto(){try{localStorage.setItem(CHAVE_AUTO,JSON.stringify(dadosSalvar()));
+var dadosApagados=false;
+function temDadosUsuario(){return !!(estado.foco||estado.prioridades.length||estado.agenda.length
+ ||estado.notas.length||estado.envios.length||estado.favoritas.length||estado.recentes.length);}
+function salvarAuto(){
+ if(dadosApagados&&!temDadosUsuario())return;
+ dadosApagados=false;
+ try{localStorage.setItem(CHAVE_AUTO,JSON.stringify(dadosSalvar()));
  var d=new Date();marcarSalvo("Salvo automaticamente neste aparelho às "+pad(d.getHours())+":"+pad(d.getMinutes())+". Dados do caso e CPF não são gravados.");
  }catch(e){marcarSalvo("Salvar automático indisponível aqui. Use Baixar backup para guardar.");}}
-function agendarSalvar(){clearTimeout(salvarTimer);salvarTimer=setTimeout(salvarAuto,250);}
+function agendarSalvar(){marcarSalvo("Salvando neste aparelho\u2026");clearTimeout(salvarTimer);salvarTimer=setTimeout(salvarAuto,250);}
 function aplicarDados(d){
  if(!d||typeof d!=="object")return false;
  ["prioridades","agenda","enviadas","envios","favoritas","recentes","docsFeitos","triagemFeitos","cotacaoFeitos","notas"]
-  .forEach(function(k){if(Array.isArray(d[k]))estado[k]=d[k];});
- ["passos","checks"].forEach(function(k){if(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))estado[k]=d[k];});
- if(typeof d.foco==="string")estado.foco=d.foco;
+  .forEach(function(k){estado[k]=Array.isArray(d[k])?d[k]:[];});
+ ["passos","checks"].forEach(function(k){estado[k]=(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))?d[k]:{};});
+ estado.foco=(typeof d.foco==="string")?d.foco:"";
  if(typeof d.salvarObs==="boolean")salvarObs=d.salvarObs;
  if(d.tomMsg==="formal"||d.tomMsg==="cordial")tomMsg=d.tomMsg;
  estado.favoritas=estado.favoritas.filter(function(id){return !!POR_ID[id];});
@@ -1249,16 +1387,23 @@ function aplicarDados(d){
  function idSeguro(x){var n=Number(x&&x.id);
   if(!Number.isInteger(n)||n<0||usados[n])n=seq++;
   usados[n]=1;return n;}
- function txt(v){return typeof v==="string"?v:"";}
+ function txt(v,max){return typeof v==="string"?limparSigiloso(v).slice(0,max||500):"";}
+ ["prioridades","agenda","notas","envios"].forEach(function(k){estado[k]=estado[k].slice(0,500);});
+ ["passos","checks"].forEach(function(k){var limpo={};
+  Object.keys(estado[k]).forEach(function(chave){
+   if(/^[a-z0-9-]{1,40}$/i.test(chave)&&Array.isArray(estado[k][chave]))
+    limpo[chave]=estado[k][chave].slice(0,50).map(function(v){return !!v;});});
+  estado[k]=limpo;});
+ estado.foco=txt(estado.foco,300);
  estado.prioridades=estado.prioridades.filter(function(x){return x&&typeof x==="object"&&txt(x.texto);})
-  .map(function(x){return{id:idSeguro(x),texto:txt(x.texto),feito:!!x.feito};});
+  .map(function(x){return{id:idSeguro(x),texto:txt(x.texto,300),feito:!!x.feito};});
  estado.agenda=estado.agenda.filter(function(x){return x&&typeof x==="object"&&txt(x.titulo)&&/^\d{4}-\d{2}-\d{2}$/.test(txt(x.data));})
   .map(function(x){return{id:idSeguro(x),data:txt(x.data),hora:/^\d{2}:\d{2}$/.test(txt(x.hora))?txt(x.hora):"",
-   tipo:txt(x.tipo)||"Outro",titulo:txt(x.titulo),obs:txt(x.obs),feito:!!x.feito};});
+   tipo:txt(x.tipo,60)||"Outro",titulo:txt(x.titulo,300),obs:txt(x.obs,1000),feito:!!x.feito};});
  estado.notas=estado.notas.filter(function(x){return x&&typeof x==="object"&&txt(x.texto);})
-  .map(function(x){return{id:idSeguro(x),texto:txt(x.texto),quando:txt(x.quando)};});
+  .map(function(x){return{id:idSeguro(x),texto:txt(x.texto,2000),quando:txt(x.quando,60)};});
  estado.envios=estado.envios.filter(function(x){return x&&typeof x==="object"&&txt(x.titulo);})
-  .map(function(x){return{id:POR_ID[x.id]?x.id:"",titulo:txt(x.titulo),cat:txt(x.cat),
+  .map(function(x){return{id:POR_ID[x.id]?x.id:"",titulo:txt(x.titulo,200),cat:txt(x.cat,120),
    data:/^\d{4}-\d{2}-\d{2}$/.test(txt(x.data))?txt(x.data):hojeISO(),
    hora:/^\d{2}:\d{2}$/.test(txt(x.hora))?txt(x.hora):""};});
  estado.enviadas=estado.enviadas.filter(function(id){return !!POR_ID[id];});
@@ -1393,7 +1538,9 @@ function renderPainel(){
  bindLista("[data-prio-sobe]",function(id){move(id,-1);render();});
  bindLista("[data-prio-desce]",function(id){move(id,1);render();});
  bindLista("[data-prio-edita]",function(id){editandoPrio=Number(id);render();var el=$("editPrioInput");if(el){el.focus();el.select();}});
- bindLista("[data-prio-salva]",function(id){var v=$("editPrioInput").value.trim();if(v)acha(estado.prioridades,Number(id)).texto=v;editandoPrio=null;render();toast("Tarefa salva.");});
+ bindLista("[data-prio-salva]",function(id){var v=$("editPrioInput").value.trim();
+  if(v&&temSigiloso(v)){avisarSigiloso();return;}
+  if(v)acha(estado.prioridades,Number(id)).texto=v;editandoPrio=null;render();toast("Tarefa salva.");});
  var canc=$("prioCancela");if(canc)canc.addEventListener("click",function(){editandoPrio=null;render();});
  var limpa=$("limpaFeitas");if(limpa)limpa.addEventListener("click",function(){estado.prioridades=estado.prioridades.filter(function(p){return !p.feito;});render();toast("Concluídas tiradas da lista.");});
  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){b.addEventListener("click",function(){copiar(b.getAttribute("data-copy"),"Copiado: "+b.getAttribute("data-copy"));});});
@@ -1421,7 +1568,7 @@ function cardMsg(m,comOrigem,destaque){
 function bindCards(){
  bindLista("[data-copia-msg]",function(id){registrarRecente(id);copiar(textoMsg(POR_ID[id]),"Mensagem copiada. Cole no WhatsApp ou e-mail.");});
  bindLista("[data-whats-msg]",function(id){registrarRecente(id);
-  window.open("https://wa.me/?text="+encodeURIComponent(textoMsg(POR_ID[id]))," _blank".trim(),"noopener");
+  abrirLinkSeguro("https://wa.me/?text="+encodeURIComponent(textoMsg(POR_ID[id])),true);
   toast("WhatsApp aberto com a mensagem pronta. Escolha o contato e confira antes de enviar.");});
  bindLista("[data-mais]",function(id){abertos[id]=!abertos[id];render();});
  bindLista("[data-fav]",function(id){var i=estado.favoritas.indexOf(id);if(i>=0)estado.favoritas.splice(i,1);else estado.favoritas.push(id);render();});
@@ -1430,7 +1577,7 @@ function bindCards(){
   if(i>=0){estado.enviadas.splice(i,1);toast("Marca de enviada retirada.");}
   else{estado.enviadas.push(id);var m=POR_ID[id],agora=new Date();
    registrarRecente(id);
-   estado.envios.unshift({id:id,titulo:m.titulo,cat:NOME_ABA[m.tab]+" · "+m.cat,dest:bruto("adv")||bruto("ass")||"",data:hojeISO(),hora:pad(agora.getHours())+":"+pad(agora.getMinutes())});
+   estado.envios.unshift({id:id,titulo:m.titulo,cat:NOME_ABA[m.tab]+" · "+m.cat,dest:limparSigiloso(bruto("adv")||bruto("ass")||""),data:hojeISO(),hora:pad(agora.getHours())+":"+pad(agora.getMinutes())});
    toast("Registrada no Histórico de envios.");}
   render();});
 }
@@ -1463,7 +1610,7 @@ function docsChecklistHtml(){
 }
 function centralToolsHtml(tab){
  return '<div class="central-tools"><div class="grow"><label for="msgBuscaInput">Buscar pela situação (o que a pessoa fala)</label>'
- +'<input type="search" id="msgBuscaInput" placeholder="1 palavra basta: sumiu, papéis, áudio, cobrar…" value="'+esc(msgBusca[tab]||'')+'"></div>'
+ +'<input type="search" id="msgBuscaInput" autocomplete="off" placeholder="1 palavra basta: sumiu, papéis, áudio, cobrar…" value="'+esc(msgBusca[tab]||'')+'"></div>'
  +'<div><label>Tom da mensagem</label><div class="tom-box">'
  +'<button type="button" data-tom="formal" class="'+(tomMsg==='formal'?'on':'')+'">Formal</button>'
  +'<button type="button" data-tom="cordial" class="'+(tomMsg==='cordial'?'on':'')+'">Cordial</button></div></div></div>'
@@ -1635,7 +1782,7 @@ function bindCopyBtns(){Array.prototype.forEach.call(document.querySelectorAll("
 function linhaContato(it){
  var acao="";
  if(it.tipo==="tel")acao='<a class="btn small" href="tel:+55'+it.val.replace(/\D/g,"")+'">Ligar</a>';
- if(it.tipo==="email")acao='<a class="btn small" href="mailto:'+esc(it.val)+'">E-mail</a>';
+ if(it.tipo==="email"&&emailValido(it.val))acao='<a class="btn small" href="mailto:'+esc(it.val)+'">E-mail</a>';
  return '<div class="linha-contato"><div class="lc-txt"><div class="lc-rot">'+esc(it.rot)+'</div><div class="lc-val'+(it.tipo==="end"?" end":"")+'">'+esc(it.val)+"</div>"
   +(it.sub?'<div class="lc-sub">'+esc(it.sub)+"</div>":"")+'</div>'
   +'<button class="btn ghost small" type="button" data-copy="'+esc(it.val)+'">Copiar</button>'+acao+"</div>";
@@ -1705,8 +1852,8 @@ function bindEmail(){
  bindLista("[data-em-ass]",function(k){emState.assinatura=k;render();});
  $("btnCopiaEmail").addEventListener("click",function(){var t=textoEmail();copiar((t.para?"Para: "+t.para+"\n":"")+"Assunto: "+t.assunto+"\n\n"+t.corpo,"E-mail copiado. Cole no Outlook.");});
  $("btnOutlook").addEventListener("click",function(){var t=textoEmail();
-  if(t.para&&!/^\S+@\S+\.\S+$/.test(t.para)){toast("Confira o e-mail do destinatário.");return;}
-  var a=document.createElement("a");a.href="mailto:"+(t.para?encodeURIComponent(t.para):"")+"?subject="+encodeURIComponent(t.assunto)+"&body="+encodeURIComponent(t.corpo);document.body.appendChild(a);a.click();a.remove();});
+  if(t.para&&!emailValido(t.para)){toast("Confira o e-mail do destinatário.");return;}
+  abrirLinkSeguro("mailto:"+(t.para?t.para:"")+"?subject="+encodeURIComponent(t.assunto)+"&body="+encodeURIComponent(t.corpo),false);});
 }
 
 /* ===== Histórico ===== */
@@ -1725,7 +1872,7 @@ function bindHist(){
  $("btnExportHist").addEventListener("click",function(){
   if(!estado.envios.length){toast("O histórico está vazio.");return;}
   var linhas=["HISTÓRICO DE ENVIOS — ASSISTÊNCIA JUDICIÁRIA SANTANA DE PARNAÍBA",""];
-  estado.envios.forEach(function(e){linhas.push(fmtData(e.data)+" "+e.hora+" — "+e.titulo+" ("+e.cat+")"+(e.dest?" — Para: "+e.dest:""));});
+  estado.envios.forEach(function(e){linhas.push(fmtData(e.data)+" "+e.hora+" — "+limparSigiloso(e.titulo)+" ("+limparSigiloso(e.cat)+")"+(e.dest?" — Para: "+limparSigiloso(e.dest):""));});
   baixar("historico-envios-"+hojeISO()+".txt",linhas.join("\n"));toast("Arquivo gerado.");});
  var b1=$("btnLimparHist");if(b1)b1.addEventListener("click",function(){if(!estado.envios.length){toast("O histórico já está vazio.");return;}confirmarLimparHist=true;render();});
  var b2=$("btnLimparHist2");if(b2)b2.addEventListener("click",function(){estado.envios=[];confirmarLimparHist=false;render();toast("Histórico limpo. As mensagens continuam marcadas como enviadas.");});
@@ -1812,13 +1959,13 @@ function viewAgenda(){
   +'<div class="row"><div><label for="agData">Data</label><input type="date" id="agData"></div>'
   +'<div><label for="agHora">Horário</label><input type="time" id="agHora"></div>'
   +'<div><label for="agTipo">Tipo</label><select id="agTipo"><option>Calendário da Subseção</option><option>Prazo</option><option>Audiência</option><option>Reunião</option><option>Outro</option></select></div></div>'
-  +'<label for="agTitulo">Demanda</label><input type="text" id="agTitulo" placeholder="Ex.: Entregar relatório mensal">'
-  +'<label for="agObs">Observações</label><textarea id="agObs" placeholder="Detalhes gerais. Evite CPF e número completo de processo."></textarea>'
+  +'<label for="agTitulo">Demanda</label><input type="text" id="agTitulo" autocomplete="off" placeholder="Ex.: Entregar relatório mensal">'
+  +'<label for="agObs">Observações</label><textarea id="agObs" autocomplete="off" placeholder="Detalhes gerais. Evite CPF e número completo de processo."></textarea>'
   +'<div id="agAviso"></div>'
   +'<div class="actions"><button class="btn" type="button" id="btnSalvarAg">'+(agEditId!==null?"Salvar alterações":"+ Adicionar")+"</button>"
   +(agEditId!==null?'<button class="btn ghost" type="button" id="btnCancelaAg">Cancelar edição</button>':"")
   +'<button class="btn ghost" type="button" id="btnSalvarObs">'+(salvarObs?"Observações: guardar ✓":"Observações: não guardar")+"</button></div>"
-  +'<label for="agBusca">Pesquisar demanda</label><input type="search" id="agBusca" placeholder="Pesquisar demanda..." value="'+esc(agQ)+'">'
+  +'<label for="agBusca">Pesquisar demanda</label><input type="search" id="agBusca" autocomplete="off" placeholder="Pesquisar demanda..." value="'+esc(agQ)+'">'
   +'<div class="chips">'+AG_FILTROS.map(function(f){return '<button type="button" data-ag-filtro="'+f[0]+'" class="'+(agFiltro===f[0]?"on":"")+'">'+f[1]+"</button>";}).join("")+"</div>"
   +'<div class="actions" style="margin:0 0 6px"><button class="btn ghost small" type="button" id="btnExportAg">Exportar .txt</button>'
   +'<button class="btn ghost small" type="button" id="btnLimpaConcluidas">Limpar concluídas</button></div>'
@@ -1832,6 +1979,7 @@ function bindAgenda(){
  $("btnSalvarAg").addEventListener("click",function(){
   var data=$("agData").value,titulo=$("agTitulo").value.trim();
   if(!data||!titulo){toast("Preencha a data e a demanda.");return;}
+  if(temSigiloso(titulo)||(salvarObs&&temSigiloso($("agObs").value))){avisarSigiloso();return;}
   var campos={data:data,hora:$("agHora").value,tipo:$("agTipo").value,titulo:titulo,obs:salvarObs?$("agObs").value.trim():""};
   if(agEditId!==null){var it=acha(estado.agenda,agEditId);if(it)Object.assign(it,campos);toast("Demanda atualizada.");}
   else{estado.agenda.push(Object.assign({id:proximoId++,feito:false},campos));toast("Adicionada à agenda.");}
@@ -1848,8 +1996,8 @@ function bindAgenda(){
   if(!estado.agenda.length){toast("A agenda está vazia.");return;}
   var linhas=["AGENDA — DEMANDAS DA SUBSEÇÃO SANTANA DE PARNAÍBA","Exportada em "+fmtData(hojeISO()),""];
   estado.agenda.slice().sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;}).forEach(function(x){
-   linhas.push(fmtData(x.data)+(x.hora?" "+x.hora:"")+" ["+x.tipo+"] "+(x.feito?"(concluída) ":"")+x.titulo);
-   if(x.obs)linhas.push("   "+x.obs);});
+   linhas.push(fmtData(x.data)+(x.hora?" "+x.hora:"")+" ["+limparSigiloso(x.tipo)+"] "+(x.feito?"(concluída) ":"")+limparSigiloso(x.titulo));
+   if(x.obs)linhas.push("   "+limparSigiloso(x.obs));});
   baixar("agenda-"+hojeISO()+".txt",linhas.join("\n"));toast("Arquivo gerado.");});
  $("btnLimpaConcluidas").addEventListener("click",function(){
   var n=estado.agenda.filter(function(x){return x.feito;}).length;
@@ -1889,12 +2037,12 @@ function viewFerramentas(){
   +'<div class="preview" id="txPreview">'+esc(textoGerado||"O texto aparece aqui.")+"</div>"
   +'<div class="actions"><button class="btn" type="button" id="copiaTexto">Copiar texto</button><button class="btn ghost" type="button" id="baixaTexto">Baixar .txt</button></div>'
   +'<h3 class="com-icone">'+selo("notas")+"Notas rápidas</h3><p class=\"sub\">Anote aqui para não guardar tudo na cabeça. Sem dado sigiloso de cliente.</p>"
-  +'<label for="novaNota">Nova nota</label><textarea id="novaNota" placeholder="Escreva a nota"></textarea>'
+  +'<label for="novaNota">Nova nota</label><textarea id="novaNota" autocomplete="off" placeholder="Escreva a nota"></textarea>'
   +'<div class="actions"><button class="btn" type="button" id="addNota">Guardar nota</button></div>'
   +(estado.notas.length?estado.notas.map(function(n){return '<div class="ag-item"><div class="grow"><span class="badge">'+esc(n.quando)+'</span><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px">'+esc(n.texto)+'</div></div><button class="btn small" type="button" data-nota-copia="'+n.id+'">Copiar</button><button class="btn ghost small" type="button" data-nota-apaga="'+n.id+'">Apagar</button></div>';}).join(""):'<div class="empty">Nenhuma nota ainda.</div>')
   +"<h3>Suas revistas</h3>"
-  +'<div class="actions"><a class="btn ghost" href="https://cassiakelly995-lab.github.io/linksdacassia/revistas/edicao-4-gpt.html" target="_blank" rel="noopener">Revista Edição 4 GPT</a>'
-  +'<a class="btn ghost" href="https://cassiakelly995-lab.github.io/linksdacassia/revistas/casa-no-nome-do-filho.html" target="_blank" rel="noopener">Revista Casa no Nome do Filho</a></div>'
+  +'<div class="actions"><a class="btn ghost" href="https://cassiakelly995-lab.github.io/linksdacassia/revistas/edicao-4-gpt.html" target="_blank" rel="noopener noreferrer">Revista Edição 4 GPT</a>'
+  +'<a class="btn ghost" href="https://cassiakelly995-lab.github.io/linksdacassia/revistas/casa-no-nome-do-filho.html" target="_blank" rel="noopener noreferrer">Revista Casa no Nome do Filho</a></div>'
   +"</div>";
 }
 function bindFerramentas(){
@@ -1904,6 +2052,7 @@ function bindFerramentas(){
  $("geraCotacao").addEventListener("click",function(){
   var item=$("ctItem").value.trim(),valor=$("ctValor").value.trim(),forn=$("ctFornecedor").value.trim(),link=$("ctLink").value.trim();
   if(!item||!link){toast("Falta o item ou o link.");return;}
+  if(!/^https:\/\/[^\s]+\.[^\s]+$/.test(link)){toast("Confira o link da cotação: precisa começar com https://");return;}
   msgCotacao="Chefe, segue a cotação para sua aprovação:\nItem: "+item+"\n"+(valor?"Valor total: "+valor+"\n":"")+(forn?"Fornecedor: "+forn+"\n":"")+"Link: "+link+"\nNão contratei nada. Aguardo seu ok para seguir.";
   $("ctPreview").textContent=msgCotacao;toast("Mensagem pronta. Copie e envie.");});
  $("copiaCotacao").addEventListener("click",function(){if(!msgCotacao){toast("Gere a mensagem primeiro.");return;}copiar(msgCotacao);});
@@ -1918,9 +2067,10 @@ function bindFerramentas(){
  $("copiaTexto").addEventListener("click",function(){if(!textoGerado){toast("Gere o texto primeiro.");return;}copiar(textoGerado);});
  $("baixaTexto").addEventListener("click",function(){if(!textoGerado){toast("Gere o texto primeiro.");return;}baixar("texto-cassia-kelly.txt",textoGerado);toast("Arquivo baixado.");});
  $("addNota").addEventListener("click",function(){var v=$("novaNota").value.trim();if(!v){toast("Escreva a nota primeiro.");return;}
+  if(temSigiloso(v)){avisarSigiloso();return;}
   var d=new Date();estado.notas.unshift({id:proximoId++,texto:v,quando:d.toLocaleDateString("pt-BR")+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})});
   limparRascunho(["novaNota"]);render();toast("Nota guardada.");});
- bindLista("[data-nota-copia]",function(id){copiar(acha(estado.notas,Number(id)).texto);});
+ bindLista("[data-nota-copia]",function(id){copiar(limparSigiloso(acha(estado.notas,Number(id)).texto));});
  bindLista("[data-nota-apaga]",function(id){estado.notas=estado.notas.filter(function(n){return n.id!==Number(id);});render();});
 }
 
@@ -2016,34 +2166,55 @@ $("btnNovoCaso").addEventListener("click",function(){
  estado.enviadas=estado.enviadas.filter(function(id){var m=POR_ID[id];return !m||(m.tab!=="cobr"&&m.tab!=="forum");});
  validarCampos();render();toast("Caso limpo. CPF e dados apagados da tela.");});
 $("buscaGlobal").addEventListener("input",function(){
- buscaQ=this.value.trim();
+ if(temSigiloso(this.value)){this.value=limparSigiloso(this.value);avisarSigiloso();}
+ buscaQ=limparSigiloso(this.value.trim());
  if(!buscaQ){$("buscaInfo").textContent="";if(moduloAtual==="busca")moduloAtual="inicio";render();return;}
  moduloAtual="busca";render();
 });
-$("foco").addEventListener("input",function(){estado.foco=this.value;agendarSalvar();});
+$("foco").addEventListener("input",function(){estado.foco=limparSigiloso(this.value);agendarSalvar();});
+$("foco").addEventListener("change",function(){
+ if(temSigiloso(this.value)){this.value=limparSigiloso(this.value);estado.foco=this.value;agendarSalvar();avisarSigiloso();}});
 function adicionarTarefa(){
  var v=$("novaPrio").value.trim();if(!v){toast("Escreva a tarefa primeiro.");return;}
+ if(temSigiloso(v)){avisarSigiloso();return;}
  estado.prioridades.push({id:proximoId++,texto:v,feito:false});$("novaPrio").value="";render();
  var el=$("novaPrio");if(el)el.focus();toast("Tarefa na demanda do dia.");}
 $("addPrio").addEventListener("click",adicionarTarefa);
 $("novaPrio").addEventListener("keydown",function(e){if(e.key==="Enter")adicionarTarefa();});
 $("btnBackup").addEventListener("click",function(){
- estado.foco=$("foco").value;
+ estado.foco=limparSigiloso($("foco").value);
  var dados=dadosSalvar();dados.data=hojeISO();
  baixar("backup-painel-premium-cassia-"+hojeISO()+".json",JSON.stringify(dados,null,2),"application/json");
  toast("Backup baixado. Guarde esse arquivo. Sem CPF nele.");});
 $("btnAbrir").addEventListener("click",function(){$("fileBackup").click();});
+var backupPendente=null;
+function aplicarBackup(d){
+ if(!aplicarDados(d))return false;
+ dadosApagados=false;
+ $("foco").value=estado.foco||"";agEditId=null;editandoPrio=null;rascunhos={};render();
+ salvarAuto();toast("Backup aberto. Tudo voltou e já salvou neste aparelho.");
+ return true;}
 $("fileBackup").addEventListener("change",function(){
- var f=this.files[0];if(!f)return;
+ var f=this.files[0];this.value="";if(!f)return;
+ if(f.size>2*1024*1024){toast("Arquivo grande demais para ser backup do painel.");return;}
  var reader=new FileReader();
+ reader.onerror=function(){toast("Não consegui ler esse arquivo.");};
  reader.onload=function(){
   try{var d=JSON.parse(reader.result);
-   if(!Array.isArray(d.agenda)&&!Array.isArray(d.prioridades))throw new Error("formato");
-   if(!aplicarDados(d))throw new Error("formato");
-   $("foco").value=estado.foco||"";agEditId=null;editandoPrio=null;rascunhos={};render();
-   salvarAuto();toast("Backup aberto. Tudo voltou e já salvou neste aparelho.");
+   if(!d||typeof d!=="object"||(!Array.isArray(d.agenda)&&!Array.isArray(d.prioridades)))throw new Error("formato");
+   if(temDadosUsuario()){
+    backupPendente=d;$("backupConfirm").hidden=false;
+    $("backupConfirm").scrollIntoView({behavior:"smooth",block:"center"});
+    toast("Confira: abrir o backup troca os dados atuais.");
+   }else if(!aplicarBackup(d))throw new Error("formato");
   }catch(e){toast("Esse arquivo não é um backup do painel.");}};
- reader.readAsText(f);this.value="";});
+ reader.readAsText(f);});
+$("btnBackupSim").addEventListener("click",function(){
+ $("backupConfirm").hidden=true;
+ if(backupPendente&&!aplicarBackup(backupPendente))toast("Esse arquivo não é um backup do painel.");
+ backupPendente=null;});
+$("btnBackupNao").addEventListener("click",function(){
+ backupPendente=null;$("backupConfirm").hidden=true;toast("Backup não aberto. Seus dados continuam como estavam.");});
 /* ===== Agente borboletude: interno, gratuito, sem login e sem API =====
    Roda só nesta página, usando a base do painel (CONTATOS, MSGS, PROC,
    EM_MODELOS, demanda e agenda da sessão). Nada é enviado para fora,
@@ -2082,26 +2253,26 @@ function borboRespDemanda(){
  var pend=estado.agenda.filter(function(x){return !x.feito;})
   .sort(function(a,b){return (a.data+(a.hora||""))<(b.data+(b.hora||""))?-1:1;});
  var linhas=[];
- if(estado.foco)linhas.push("Foco do dia: "+estado.foco);
+ if(estado.foco)linhas.push("Foco do dia: "+limparSigiloso(estado.foco));
  if(!total)linhas.push("A demanda do dia ainda está vazia. Monte a lista no painel da esquerda, na sua ordem.");
  else{
   linhas.push("Demanda do dia: "+feitas+" de "+total+" tarefas feitas ("+pct+"%).");
-  linhas.push(prox?("Próxima demanda: "+prox.texto):"Tudo feito. Demanda do dia cumprida.");
+  linhas.push(prox?("Próxima demanda: "+limparSigiloso(prox.texto)):"Tudo feito. Demanda do dia cumprida.");
   var faltando=estado.prioridades.filter(function(p){return !p.feito;});
-  if(faltando.length>1)linhas.push("Depois dela: "+faltando.slice(1,4).map(function(p){return p.texto;}).join(" · "));
+  if(faltando.length>1)linhas.push("Depois dela: "+faltando.slice(1,4).map(function(p){return limparSigiloso(p.texto);}).join(" · "));
  }
  if(urg.length)linhas.push("Alerta de prazo: "+urg.length+" demanda(s) da agenda para hoje ou atrasada(s): "
-  +urg.slice(0,3).map(function(x){return x.titulo+" ("+fmtData(x.data)+(x.hora?" às "+x.hora:"")+")";}).join(" · "));
+  +urg.slice(0,3).map(function(x){return limparSigiloso(x.titulo)+" ("+fmtData(x.data)+(x.hora?" às "+x.hora:"")+")";}).join(" · "));
  else linhas.push("Nenhuma demanda da agenda vencendo hoje.");
  var futuras=pend.filter(function(x){return x.data>hojeISO();}).slice(0,3);
  if(futuras.length)linhas.push("Próximos prazos: "+futuras.map(function(x){
-  return x.titulo+" — "+fmtData(x.data)+(x.hora?" às "+x.hora:"");}).join(" · "));
+  return limparSigiloso(x.titulo)+" — "+fmtData(x.data)+(x.hora?" às "+x.hora:"");}).join(" · "));
  return{texto:linhas.join("\n\n"),acoes:[borboActMod("agenda","Abrir agenda")]};}
 function borboBuscarMsg(q){var lista=ordenarMsgs(MSGS,q);
  return (lista.length&&pontuaMsg(lista[0],q)>=6)?lista[0]:null;}
 function borboResponder(pergunta){
  var q=borboNorm(pergunta);
- if(/\d{3}\.\d{3}\.\d{3}-\d{2}/.test(pergunta))
+ if(temSigiloso(pergunta))
   return{texto:"Não precisa me passar CPF, e eu não gravo CPF. Me pergunte pelo assunto: telefone, endereço, mensagem, cobrança ou próxima demanda."};
  if(borboTem(q,["login","conectad","depender","dependencia","internet","offline","gratuito","custo","chave","computador ligado","precisa de voce","sem voce"])||borboPalavra(q,"api"))
   return{texto:"Não precisa de login nem de ficar conectada comigo no computador.\n\nEu rodo dentro desta página, usando só a base do painel. Abriu o painel no celular ou no computador do trabalho, eu já funciono: sem senha, sem chave, sem custo e sem enviar dado para fora.\n\nMeu limite: só respondo o que está na base do painel. O que não estiver aqui, eu falo que não achei."};
@@ -2274,7 +2445,7 @@ function borboAddBolha(quem,resp){
  log.appendChild(div);log.scrollTop=log.scrollHeight;}
 function borboPerguntar(texto){
  var t=String(texto||"").trim();if(!t)return;
- borboAddBolha("eu",t);
+ borboAddBolha("eu",limparSigiloso(t));
  borboAddBolha("ela",borboResponder(t));}
 function borboAbrir(){
  borboAberto=true;
@@ -2306,7 +2477,7 @@ $("borboLog").addEventListener("click",function(e){
  if(!ba)return;
  var a=borboAcoes[Number(ba.getAttribute("data-borbo-acao"))];if(!a)return;
  if(a.tipo==="pergunta")borboPerguntar(a.valor);
- else if(a.tipo==="link"){var link=document.createElement("a");link.href=a.valor;if(a.novaAba){link.target="_blank";link.rel="noopener";}document.body.appendChild(link);link.click();link.remove();}
+ else if(a.tipo==="link"){abrirLinkSeguro(a.valor,!!a.novaAba);}
  else if(a.tipo==="modulo"){if(a.emModelo){emState.modelo=a.emModelo;emState.assunto="";}
   borboFechar();abrirModulo(a.valor);}});
 
@@ -2331,6 +2502,87 @@ tickRelogio();setInterval(tickRelogio,1000);
 function ajustaBusca(){$("buscaGlobal").placeholder=window.innerWidth<=640?"Buscar: sumiu, papéis, fórum…":"Buscar: sumiu, documentos, telefone do fórum…";}
 ajustaBusca();window.addEventListener("resize",ajustaBusca);
 window.addEventListener("scroll",function(){$("navMini").classList.toggle("visivel",window.scrollY>460);},{passive:true});
+/* ===== Cortina de privacidade, inatividade e apagar dados locais =====
+   Não é login: é proteção de tela neste aparelho. Ao bloquear, os Dados
+   do caso (com CPF) e os rascunhos são apagados da tela e da memória. */
+var CHAVE_PREFS="painel-premium-cassia-prefs-v1",inatividadeMin=0,inatividadeTimer=null,ultimaAtividade=0;
+try{var prefsSalvas=JSON.parse(localStorage.getItem(CHAVE_PREFS)||"{}");
+ if([0,5,10,15].indexOf(prefsSalvas.inatividadeMin)>=0)inatividadeMin=prefsSalvas.inatividadeMin;}catch(e){}
+$("selInatividade").value=String(inatividadeMin);
+function salvarPrefs(){try{localStorage.setItem(CHAVE_PREFS,JSON.stringify({inatividadeMin:inatividadeMin}));}catch(e){}}
+function telaBloqueada(){return !$("telaBloqueio").hidden;}
+function agendarBloqueio(){
+ clearTimeout(inatividadeTimer);
+ if(inatividadeMin>0&&!telaBloqueada())
+  inatividadeTimer=setTimeout(function(){bloquearTela(true);},inatividadeMin*60*1000);}
+function registrarAtividade(){
+ if(telaBloqueada())return;
+ var agora=Date.now();if(agora-ultimaAtividade<5000)return;
+ ultimaAtividade=agora;agendarBloqueio();}
+["pointerdown","keydown","touchstart"].forEach(function(ev){
+ document.addEventListener(ev,registrarAtividade,{passive:true});});
+$("selInatividade").addEventListener("change",function(){
+ inatividadeMin=Number(this.value)||0;salvarPrefs();ultimaAtividade=0;registrarAtividade();
+ toast(inatividadeMin?("Tela bloqueia sozinha depois de "+inatividadeMin+" minutos sem uso. Os dados do caso somem ao bloquear.")
+  :"Bloqueio automático desligado. O botão Bloquear tela continua funcionando.");});
+function limparMemoriaSigilosa(){
+ Object.keys(CAMPOS).forEach(function(k){$(CAMPOS[k]).value="";});
+ estado.envios=enviosSeguros();
+ forumObs="";msgCotacao="";textoGerado="";
+ emState.dest="";emState.para="";emState.assunto="";
+ rascunhos={};abertos={};buscaQ="";$("buscaGlobal").value="";$("buscaInfo").textContent="";
+ agQ="";Object.keys(msgBusca).forEach(function(k){msgBusca[k]="";});
+ $("novaPrio").value="";
+ Array.prototype.forEach.call(document.querySelectorAll("#conteudoTrabalho input,#conteudoTrabalho textarea,#conteudoTrabalho select"),
+  function(el){if(el.type!=="file")el.value="";});
+ borboCopias=[];borboAcoes=[];$("borboLog").innerHTML="";
+ borboAddBolha("ela","Oi, sorriso. Sou a borboletude, dentro do Painel Premium da Cassia.\n\nPergunte simples: telefone do fórum, endereço de Pirapora, monta a cobrança, próxima demanda… Eu entrego pronto para copiar, usando só a base do painel. Sem login.");
+ validarCampos();}
+function bloquearTela(automatico){
+ if(telaBloqueada())return;
+ clearTimeout(inatividadeTimer);
+ if(borboAberto)borboFechar();
+ limparMemoriaSigilosa();
+ render();
+ $("telaBloqueio").hidden=false;
+ Array.prototype.forEach.call(document.querySelectorAll(".topbar,.shell,.borbo-fab,.borbo-panel"),
+  function(el){el.inert=true;});
+ $("btnDesbloquear").focus();
+ if(automatico)toast("Tela bloqueada por inatividade. Dados do caso apagados da tela.");}
+function desbloquearTela(){
+ $("telaBloqueio").hidden=true;
+ Array.prototype.forEach.call(document.querySelectorAll(".topbar,.shell,.borbo-fab,.borbo-panel"),
+  function(el){el.inert=false;});
+ ultimaAtividade=0;registrarAtividade();
+ $("btnBloquearTopo").focus();}
+$("btnBloquear").addEventListener("click",function(){bloquearTela(false);});
+$("btnBloquearTopo").addEventListener("click",function(){bloquearTela(false);});
+$("sideBloquear").addEventListener("click",function(){bloquearTela(false);});
+$("btnDesbloquear").addEventListener("click",desbloquearTela);
+$("btnApagarDados").addEventListener("click",function(){
+ $("apagarConfirm").hidden=false;
+ $("apagarConfirm").scrollIntoView({behavior:"smooth",block:"center"});});
+$("btnApagarNao").addEventListener("click",function(){
+ $("apagarConfirm").hidden=true;toast("Nada foi apagado.");});
+$("btnApagarSim").addEventListener("click",function(){
+ $("apagarConfirm").hidden=true;$("backupConfirm").hidden=true;backupPendente=null;
+ estado={foco:"",prioridades:[],agenda:[],enviadas:[],envios:[],favoritas:[],recentes:[],
+  passos:{},checks:{},docsFeitos:[],triagemFeitos:[],cotacaoFeitos:[],notas:[]};
+ agEditId=null;editandoPrio=null;confirmarLimparHist=false;salvarObs=true;
+ inatividadeMin=0;$("selInatividade").value="0";clearTimeout(inatividadeTimer);
+ try{localStorage.removeItem(CHAVE_AUTO);localStorage.removeItem(CHAVE_PREFS);}catch(e){}
+ dadosApagados=true;
+ $("foco").value="";
+ limparMemoriaSigilosa();
+ render();
+ marcarSalvo("Dados locais apagados deste aparelho. Demanda, agenda e notas novas voltam a salvar sozinhas.");
+ toast("Dados locais apagados. O painel continua funcionando.");});
+/* Nenhum campo guarda sugestão do navegador com dado de cliente */
+document.addEventListener("focusin",function(e){
+ var el=e.target;
+ if(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA")&&el.type!=="file")
+  el.setAttribute("autocomplete","off");});
+agendarBloqueio();
 carregarAuto();
 $("foco").value=estado.foco||"";
 window.addEventListener("beforeunload",function(){clearTimeout(salvarTimer);salvarAuto();});
